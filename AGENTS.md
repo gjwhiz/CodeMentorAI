@@ -3,7 +3,7 @@
 ## Scope and workflow
 
 - Read [project status](PROJECT_STATUS.md), [requirements](docs/REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md) and the [backend plan](docs/BACKEND_PLAN.md). Check Git status at the root before editing and preserve unrelated work.
-- Phase 0 verification is accepted. Phase 1.6 covers documentation and the local repository baseline. Wait for implementation approval before scaffolding the backend or frontend, installing product dependencies, running migrations or deploying.
+- Phase 0 verification and Phase 1.6 are accepted. Phase 2.1 covers the local backend and database foundation. Wait for approval before starting authentication, classroom or assignment features, a frontend, or deployment.
 - Preserve existing files and entry points under `engine/` and `ml/`. Put approved product code in the new application directories and use adapters for Phase 0 behavior.
 - Keep [PROJECT_STATUS.md](PROJECT_STATUS.md) current. Distinguish checks run locally from archived results. Preserve archived benchmark outputs. Remote setup and pushes require explicit approval.
 
@@ -17,7 +17,7 @@
 ## Execution, access and repository hygiene
 
 - Keep Piston private. Execute learner code only in the approved isolated runner. Treat the privileged loopback container as a feasibility setup and complete the deployment isolation review before learner traffic.
-- Derive grades from deterministic tests. Use optional Python ML advice with a generic fallback for C and for unsupported, low-confidence or unavailable inference.
+- Derive grades from deterministic tests. Support configurable advisory Python ML feedback for controlled academic demonstrations. Default it off for unrestricted production and retain generic fallback for C and for unsupported, low-confidence or unavailable inference.
 - Resolve assignment versions, tests, visibility and references on the server. Enforce authentication, resource ownership and scoped roles on protected routes. Release only permitted public evidence and aggregates.
 - Keep hidden evidence, reference source, learner source, credentials and sessions out of routine logs and traces. Distinguish infrastructure failures from learner verdicts and bound execution time, output and concurrency.
 - Review staged names, sizes and content before committing. Keep local environments, caches, secrets, temporary files and generated logs out of Git. Retain verified Phase 0 artifacts and the historical held-out report.

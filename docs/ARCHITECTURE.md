@@ -1,6 +1,6 @@
 # Proposed application architecture
 
-Phase 1.6 documents the proposed structure. Implementation awaits approval. Existing `engine/` and `ml/` remain the Phase 0 baseline.
+Phase 2.1 implements the local backend and database foundation. The remaining application components below are proposed. Existing `engine/` and `ml/` remain the Phase 0 baseline.
 
 ## System boundaries
 
@@ -72,4 +72,4 @@ Keep versioned API transport and response types in `api/v1/`. Keep domain rules 
 | Authorization | Learner, instructor and admin roles, combined with ownership, assignment scope and publication rules. Confirm whether course enrollment is needed in the first release. |
 | Python compatibility | The Phase 0 parser is 3.10, and Piston runs Python 3.12. Test 3.12 syntax and use fallback when the frozen diagnostic adapter cannot parse a submission. Pin a supported product interpreter separately. |
 | Verdict and privacy | Preserve fixture compatibility while defining whitespace, limits and error precedence. Store enough evidence for audit and hint reuse, with a retention policy. Keep hidden case details internal. |
-| Model and isolation | Keep advisory diagnostics disabled by default. Set independent quality and production runner isolation gates before opting in or enabling learner traffic. See [requirements](REQUIREMENTS.md) and [backend plan](BACKEND_PLAN.md). |
+| Model and isolation | Support configurable advisory diagnostics for controlled academic demonstrations and keep them disabled by default for unrestricted production. Set independent quality and production runner isolation gates before opting in or enabling learner traffic. See [requirements](REQUIREMENTS.md) and [backend plan](BACKEND_PLAN.md). |

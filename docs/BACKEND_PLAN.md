@@ -1,6 +1,6 @@
 # Backend implementation plan
 
-This plan follows the Phase 1.6 foundation. Implementation starts after review. The proposed stack is FastAPI, PostgreSQL, SQLAlchemy 2.x, psycopg, Alembic and a separate grading worker. The browser uses the versioned API on the same origin. [Architecture and directory layout](ARCHITECTURE.md).
+Phase 2.1 implements the local foundation in step 1. Remaining implementation requires review and approval. The proposed stack is FastAPI, PostgreSQL, SQLAlchemy 2.x, psycopg, Alembic and a separate grading worker. The browser uses the versioned API on the same origin. [Architecture and directory layout](ARCHITECTURE.md).
 
 ## 1. Bootstrap and PostgreSQL schema
 
@@ -53,7 +53,7 @@ Verify the current published assignment version and insert the submission and jo
 ## 5. Frozen inference and progressive hints
 
 - Verify the approved bundle and feature schema before startup of the diagnostic adapter. Use an isolated worker-side import/process boundary, trusted references and a bounded inference call. Keep the API and grader ready during model outages.
-- Gate the candidate by configuration and assignment eligibility, with an off default. Use the archived thresholds and record artifact provenance and fallback reason internally. Skip diagnostics when grading has not produced an eligible Python wrong answer. Support language-appropriate C messaging and generic hints.
+- Gate the candidate by configuration and assignment eligibility for controlled academic demonstrations. Keep the unrestricted production default off. Use the archived thresholds and record artifact provenance and fallback reason internally. Skip diagnostics when grading has not produced an eligible Python wrong answer. Support language-appropriate C messaging and generic hints.
 - Generate hints from saved, sanitized evidence with an explicit response allowlist. Test startup failure, checksum mismatch, missing references, Python syntax drift, concurrent requests and hidden evidence across responses, hints and logs.
 
 ## 6. Pilot readiness

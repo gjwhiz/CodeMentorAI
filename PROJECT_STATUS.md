@@ -1,6 +1,6 @@
 # CodeMentorAI project status
 
-**2026-12-12 · Phase 0 accepted · Phase 1.6 repository foundation**
+**2026-12-12 · Phase 0 and Phase 1.6 accepted · Phase 2.1 verified locally, pending review**
 
 ## Completed milestones
 
@@ -10,7 +10,15 @@
 | Phase 0 inference and hints | Frozen Python Random Forest candidate v0.1.0 with 34 ordered structural features. Inference passed **15/15** checks and the hint engine passed **36/36**. All **13/13** frozen SHA-256 entries verified. |
 | Phase 0 environment and review | Ubuntu 22.04.5 on WSL2, Python 3.10.12 and Docker 29.10.1. All 19 ML dependency pins matched the venv and `pip check` passed. The user accepted the initial verification. |
 | Phase 0 held-out evaluation | Evaluation and evidence are archived. The evaluation missed several acceptance targets. Model quality remains open for learner-facing diagnosis. |
-| Phase 1.6 project foundation | Documented product requirements, application design, backend sequence and artifact policy. Established the local `main` repository and initial source/evidence baseline. The `docs/` directory was empty before this work. |
+| Phase 1.6 project foundation | Documented product requirements, application design, backend sequence and artifact policy. Established the local `main` repository and initial source/evidence baseline. The `docs/` directory was empty before this work. The user approved Phase 1.6. |
+| Phase 2.1 backend and database foundation | FastAPI, isolated dependencies, private PostgreSQL, Pydantic settings, SQLAlchemy, Alembic, and automated tests. Changes are available locally for review. |
+
+## Phase 2.1 verification
+
+- PostgreSQL 17.12 was healthy on `127.0.0.1:55432` with a named volume. SQLAlchemy queried the configured PostgreSQL database. Alembic applied revision `0001`, reported it as head, and detected no pending schema changes. The baseline creates Alembic's version table before domain tables are added.
+- FastAPI served Swagger UI and OpenAPI on `127.0.0.1:8000`. Both health probes returned 200. When the new PostgreSQL service was stopped, liveness stayed at 200 and readiness returned a redacted 503. Readiness recovered to 200 when PostgreSQL returned, and the migration revision persisted.
+- Automated backend tests passed **6/6** against actual PostgreSQL. The Python 3.10 test environment reported upstream FastAPI/OpenTelemetry and Starlette/HTTPX deprecation warnings. All 34 installed dependency pins matched the backend lock and `pip check` passed.
+- Phase 0 regressions passed again for inference **15/15**, hints **36/36**, core grading **18/18**, and frozen SHA-256 **13/13**. The `engine/` and `ml/` digest matched the baseline. Piston retained its container ID, start time, restart count, and loopback port.
 
 ## Actual held-out benchmark
 
@@ -25,12 +33,13 @@ The [archived log](ml/results/independent/benchmark_log.txt), [per-submission re
 | Correct submissions accepted | 10/10 | 10/10 · met |
 | Unsupported errors assigned `unknown` | 8/10 (80%) | 80% · met |
 
-Among accepted supported diagnoses, 31/34 were correct (91.18%). That figure uses a narrower denominator than overall displayed accuracy. Variable-update recall was 3/10. The roughly 97.7% accuracy in the earlier structural experiment describes its own experiment data. The curated held-out sample is small. The frozen candidate is Python-only, reference-dependent and optional. C, unsupported and low-confidence cases receive generic feedback. Grading remains deterministic.
+Among accepted supported diagnoses, 31/34 were correct (91.18%). That figure uses a narrower denominator than overall displayed accuracy. Variable-update recall was 3/10. The roughly 97.7% accuracy in the earlier structural experiment describes its own experiment data. The curated held-out sample is small. The frozen candidate is Python-only, reference-dependent and optional. C, unsupported and low-confidence cases receive generic feedback. Grading remains deterministic. Configurable advisory ML hints are a core feature for controlled academic demonstrations. Keep advisory ML disabled by default for unrestricted production and retain generic fallback feedback.
 
 ## Open concerns
 
 | Concern | Implication |
 | --- | --- |
+| Database roles | The local API and migrations share the development PostgreSQL bootstrap role. Separate least-privilege roles and secret delivery remain deployment work. |
 | Current Piston deployment | The verified container is loopback-bound, privileged and uses a mutable image tag. Learner traffic requires approved private runner isolation, pinned deployment and resource controls. |
 | Blocking prototype execution | The integrated driver calls Piston serially per case and lacks an aggregate deadline or typed infrastructure errors. Bound work in the grading worker. |
 | Inference and language drift | The loader modifies process-global imports and reference state. The Phase 0 parser is Python 3.10 while Piston executes Python 3.12. Isolate the loader and test syntax compatibility and fallback. |
@@ -39,8 +48,7 @@ Among accepted supported diagnoses, 31/34 were correct (91.18%). That figure use
 
 ## Remaining work
 
-1. Review the [proposed architecture](docs/ARCHITECTURE.md) and [backend plan](docs/BACKEND_PLAN.md), including pilot authentication and authorization decisions.
-2. Scaffold the approved backend and establish PostgreSQL, SQLAlchemy, Alembic and CI. Implement authentication and scoped RBAC.
-3. Add versioned assignments, deterministic grading, private Piston integration, the submission API and durable worker jobs.
-4. Integrate advisory frozen inference and progressive hints. Verify failure fallback and hidden-data boundaries.
-5. Build the frontend against the reviewed API contract. Verify performance, recovery, access controls and runner isolation before opening a pilot.
+1. Review the Phase 2.1 changes. The proposed next milestone is Phase 2.2 identity and access, covering the approved identity provider or provisioning model, sessions, scoped RBAC, dedicated database roles and PostgreSQL-backed CI. See the [backend plan](docs/BACKEND_PLAN.md).
+2. Add versioned assignments, deterministic grading, private Piston integration, the submission API and durable worker jobs.
+3. Integrate configurable advisory inference and progressive hints. Verify generic fallback and hidden-data boundaries.
+4. Build the frontend against the reviewed API contract. Verify performance, recovery, access controls and runner isolation before opening a pilot.
