@@ -77,6 +77,7 @@ class AuditEvent(Base):
     action: Mapped[str] = mapped_column(String(40))
     actor_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id"))
     target_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id"))
+    classroom_id: Mapped[UUID | None] = mapped_column(ForeignKey("classrooms.id"), index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
 
 

@@ -98,9 +98,10 @@ def require_roles(*roles: Role):
     return authorize
 
 
-def lock_account_administration(db: Session) -> None:
-    # Serialize account administration, including concurrent last-admin checks.
-    db.execute(text("SELECT pg_advisory_xact_lock(7081748012)"))
+def lock_account_administration(db: Session, *, shared: bool = False) -> None:
+    # Account changes are exclusive. Unrelated classroom writes share the lock.
+    function = "pg_advisory_xact_lock_shared" if shared else "pg_advisory_xact_lock"
+    db.execute(text(f"SELECT {function}(7081748012)"))
 
 
 def authorize_admin_mutation(db: Session, identity: Identity) -> User:

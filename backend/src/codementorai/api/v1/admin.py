@@ -1,17 +1,18 @@
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query, Response
+from fastapi import APIRouter, Depends, Query
 from sqlalchemy import select
 
+from codementorai.api.errors import ApiError, no_cache
+from codementorai.api.validation import MAX_OFFSET
 from codementorai.auth import accounts
-from codementorai.auth.access import DB, Principal, authorize_admin_mutation, require_roles
+from codementorai.auth.access import (
+    DB, Principal, authenticated_user, authorize_admin_mutation, check_role, require_roles,
+)
+from codementorai.auth.security import hash_password, verify_password
 from codementorai.auth.models import Role, User
 from codementorai.auth.schemas import CreateUser, PatchUser, ResetPassword, UserView
-
-
-def no_cache(response: Response) -> None:
-    response.headers["Cache-Control"] = "no-store"
 
 
 router = APIRouter(prefix="/admin/users", tags=["Account administration"], dependencies=[Depends(no_cache)])
@@ -21,15 +22,20 @@ admin_only = [Depends(require_roles(Role.ADMIN))]
 @router.post("", status_code=201)
 def create_user(payload: CreateUser, db: DB, identity: Principal) -> UserView:
     with db.begin():
+        check_role(authenticated_user(db, identity), (Role.ADMIN,))
+    encoded = hash_password(payload.temporary_password.get_secret_value())
+    with db.begin():
         actor = authorize_admin_mutation(db, identity)
-        return UserView.model_validate(accounts.create_user(db, payload, actor_id=actor.id))
+        return UserView.model_validate(accounts.create_user(
+            db, payload, actor_id=actor.id, password_hash=encoded,
+        ))
 
 
 @router.get("", dependencies=admin_only)
 def list_users(
     db: DB,
     limit: Annotated[int, Query(ge=1, le=100)] = 50,
-    offset: Annotated[int, Query(ge=0)] = 0,
+    offset: Annotated[int, Query(ge=0, le=MAX_OFFSET)] = 0,
 ) -> list[UserView]:
     users = db.scalars(select(User).order_by(User.created_at, User.id).offset(offset).limit(limit))
     return [UserView.model_validate(user) for user in users]
@@ -52,6 +58,15 @@ def update_user(user_id: UUID, payload: PatchUser, db: DB, identity: Principal) 
 @router.post("/{user_id}/reset-password", status_code=204)
 def reset_password(user_id: UUID, payload: ResetPassword, db: DB, identity: Principal) -> None:
     with db.begin():
+        check_role(authenticated_user(db, identity), (Role.ADMIN,))
+        previous_hash = accounts.get_user(db, user_id).password_hash
+    password = payload.temporary_password.get_secret_value()
+    encoded = None if verify_password(password, previous_hash) else hash_password(password)
+    with db.begin():
         actor = authorize_admin_mutation(db, identity)
         user = accounts.get_user(db, user_id, lock=True)
-        accounts.set_password(db, user, payload.temporary_password.get_secret_value(), actor=actor, temporary=True)
+        if user.password_hash != previous_hash:
+            raise ApiError(409, "password_changed", "Password changed during the request. Retry the reset.")
+        if encoded is None:
+            raise ApiError(422, "password_reuse", "Choose a different password.")
+        accounts.apply_password_hash(db, user, encoded, actor=actor, temporary=True)

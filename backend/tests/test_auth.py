@@ -1,19 +1,15 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
-from pathlib import Path
-from secrets import token_hex, token_urlsafe
+from secrets import token_hex
 from types import SimpleNamespace
 from uuid import UUID, uuid4
 
 import jwt
-import psycopg
 import pytest
 from alembic import command
-from alembic.config import Config
 from fastapi.testclient import TestClient
-from psycopg import sql
 from pydantic import SecretStr, ValidationError
-from sqlalchemy import create_engine, select, text
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from codementorai import cli
@@ -32,60 +28,6 @@ TEMPORARY = "temporary-test-password-1"
 PERMANENT = "permanent-test-password-2"
 RESET = "temporary-reset-password-3"
 COOKIE = "codementor_refresh"
-
-
-def migration_config(settings):
-    config = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
-    config.attributes["settings"] = settings
-    return config
-
-
-@pytest.fixture(scope="module")
-def disposable_database():
-    local = Settings()
-    suffix = token_hex(5)
-    name = "codementor_test_" + suffix
-    role = name + "_runtime"
-    settings = local.model_copy(update={
-        "postgres_db": name,
-        "postgres_runtime_user": role,
-        "postgres_runtime_password": SecretStr(token_hex(24)),
-        "auth_jwt_secret": SecretStr(token_urlsafe(48)),
-        "auth_origin": ORIGIN,
-        "auth_cookie_secure": False,
-    })
-    with psycopg.connect(
-        host=local.postgres_host, port=local.postgres_port, dbname=local.postgres_db,
-        user=local.postgres_user, password=local.postgres_password.get_secret_value(), autocommit=True,
-    ) as connection:
-        connection.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
-        try:
-            command.upgrade(migration_config(settings), "head")
-            cli.configure_local_runtime(settings)
-            yield settings
-        finally:
-            connection.execute(sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(name)))
-            connection.execute(sql.SQL("DROP ROLE IF EXISTS {}").format(sql.Identifier(role)))
-
-
-@pytest.fixture
-def database(disposable_database):
-    engine = create_engine(disposable_database.migration_database_url)
-    try:
-        with engine.begin() as connection:
-            connection.execute(text(
-                "TRUNCATE auth_audit_events, refresh_tokens, refresh_sessions, users, auth_login_limits"
-            ))
-        yield disposable_database, engine
-    finally:
-        engine.dispose()
-
-
-@pytest.fixture
-def api(database):
-    settings, _ = database
-    with TestClient(create_app(settings), base_url=ORIGIN) as client:
-        yield client
 
 
 def bootstrap(settings):
@@ -356,9 +298,9 @@ def test_interactive_initial_admin_cli_and_role_privileges(database, monkeypatch
         ), {"role": settings.postgres_runtime_user}).one() == (False, False, True)
 
 
-def test_alembic_upgrade_and_downgrade(database):
+def test_alembic_upgrade_and_downgrade(database, alembic_config):
     settings, engine = database
-    config = migration_config(settings)
+    config = alembic_config
     command.downgrade(config, "0001")
     with engine.connect() as connection:
         assert connection.scalar(text("SELECT to_regclass('public.users')")) is None
@@ -366,5 +308,5 @@ def test_alembic_upgrade_and_downgrade(database):
     command.upgrade(config, "head")
     command.check(config)
     with engine.connect() as connection:
-        assert connection.scalar(text("SELECT version_num FROM alembic_version")) == "0002"
+        assert connection.scalar(text("SELECT version_num FROM alembic_version")) == "0004"
     cli.configure_local_runtime(settings)

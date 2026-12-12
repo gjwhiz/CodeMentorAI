@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     auth_jwt_secret: SecretStr | None = Field(default=None, min_length=43)
     auth_origin: str = "https://localhost"
     auth_cookie_secure: bool = True
+    max_request_body_bytes: int = Field(default=128 * 1024, ge=1, le=1024 * 1024)
 
     @model_validator(mode="after")
     def validate_boundaries(self):
@@ -63,7 +64,9 @@ class Settings(BaseSettings):
     @property
     def database_url(self) -> URL:
         if self.postgres_runtime_password is None:
-            return self.migration_database_url
+            raise ValueError("POSTGRES_RUNTIME_PASSWORD is required by the API.")
+        if self.postgres_runtime_user == self.postgres_user:
+            raise ValueError("Runtime and migration users must be different.")
         return self.migration_database_url.set(
             username=self.postgres_runtime_user,
             password=self.postgres_runtime_password.get_secret_value(),

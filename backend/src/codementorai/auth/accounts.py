@@ -9,6 +9,7 @@ from codementorai.auth.models import Role, User
 from codementorai.auth.schemas import CreateUser, PatchUser
 from codementorai.auth.security import hash_password, verify_password
 from codementorai.auth.sessions import audit, revoke_user_sessions
+from codementorai.classrooms.account_policy import protect_classroom_relationships
 
 
 def _flush_account(db: Session) -> None:
@@ -20,12 +21,14 @@ def _flush_account(db: Session) -> None:
         raise
 
 
-def create_user(db: Session, values: CreateUser, *, actor_id: UUID | None) -> User:
+def create_user(
+    db: Session, values: CreateUser, *, actor_id: UUID | None, password_hash: str | None = None,
+) -> User:
     user = User(
         full_name=values.full_name,
         email=values.email,
         role=values.role.value,
-        password_hash=hash_password(values.temporary_password.get_secret_value()),
+        password_hash=password_hash if password_hash is not None else hash_password(values.temporary_password.get_secret_value()),
     )
     db.add(user)
     _flush_account(db)
@@ -54,6 +57,7 @@ def patch_user(db: Session, user: User, changes: PatchUser, actor: User) -> None
         )
         if active_admins == 1:
             raise ApiError(409, "last_admin", "An active administrator must remain.")
+    protect_classroom_relationships(db, user, fields, actor.id)
     sensitive = any(
         name in fields and fields[name] != getattr(user, name) for name in ("email", "is_active", "role")
     )
@@ -68,7 +72,11 @@ def patch_user(db: Session, user: User, changes: PatchUser, actor: User) -> None
 def set_password(db: Session, user: User, password: str, *, actor: User, temporary: bool) -> None:
     if verify_password(password, user.password_hash):
         raise ApiError(422, "password_reuse", "Choose a different password.")
-    user.password_hash = hash_password(password)
+    apply_password_hash(db, user, hash_password(password), actor=actor, temporary=temporary)
+
+
+def apply_password_hash(db: Session, user: User, encoded: str, *, actor: User, temporary: bool) -> None:
+    user.password_hash = encoded
     user.must_change_password = temporary
     revoke_user_sessions(db, user)
     audit(db, "password_reset" if temporary else "password_changed", actor=actor.id, target=user.id)

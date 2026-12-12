@@ -4,12 +4,11 @@ from secrets import token_hex
 from fastapi.testclient import TestClient
 from pydantic import SecretStr
 
-from codementorai.config import Settings
 from codementorai.main import create_app
 
 
-def test_startup_health_and_openapi():
-    app = create_app(Settings(_env_file=None, postgres_password=SecretStr(token_hex(24))))
+def test_startup_health_and_openapi(database):
+    app = create_app(database[0])
     with TestClient(app) as client:
         assert app.state.database.engine.dialect.name == "postgresql"
         health = client.get("/api/v1/health")
@@ -23,19 +22,18 @@ def test_startup_health_and_openapi():
         assert {"200", "503"} <= openapi["paths"]["/api/v1/ready"]["get"]["responses"].keys()
 
 
-def test_readiness_uses_real_postgresql():
-    with TestClient(create_app()) as client:
-        response = client.get("/api/v1/ready")
-        assert response.status_code == 200
-        assert response.json() == {"status": "ready"}
-        assert response.headers["cache-control"] == "no-store"
+def test_readiness_uses_real_postgresql(api):
+    response = api.get("/api/v1/ready")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ready"}
+    assert response.headers["cache-control"] == "no-store"
 
 
-def test_database_authentication_failure_is_redacted(capsys):
+def test_database_authentication_failure_is_redacted(capsys, database):
     wrong_password = token_hex(24)
-    settings = Settings(
-        log_level="INFO", postgres_password=SecretStr(wrong_password), postgres_runtime_password=None,
-    )
+    settings = database[0].model_copy(update={
+        "log_level": "INFO", "postgres_runtime_password": SecretStr(wrong_password),
+    })
     with TestClient(create_app(settings)) as client:
         response = client.get("/api/v1/ready")
         assert response.status_code == 503
@@ -52,8 +50,8 @@ def test_database_authentication_failure_is_redacted(capsys):
     assert events == ["application_started", "database_readiness_failed", "application_stopped"]
 
 
-def test_unexpected_error_does_not_echo_exception(capsys):
-    app = create_app(Settings(_env_file=None, postgres_password=SecretStr(token_hex(24))))
+def test_unexpected_error_does_not_echo_exception(capsys, database):
+    app = create_app(database[0])
     secret = "sensitive-exception-value"
 
     @app.get("/test-error")

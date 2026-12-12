@@ -2,7 +2,7 @@
 
 CodeMentorAI is a programming feedback project. The Phase 0 prototype runs Python and C submissions through Piston, grades them against test cases, and provides progressive hints. A frozen Python model can suggest likely logical errors as optional advice.
 
-Phase 0, Phase 1.6 and Phase 2.1 are accepted. Phase 2.2 adds administrator-provisioned accounts, password authentication, refresh rotation and role-based access.
+Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 are accepted. Phase 2.3 adds teacher-owned classrooms, student enrolment, join codes and archiving. Phase 2.3F hardens the backend and is awaiting review.
 
 ## Project guides
 
@@ -14,6 +14,8 @@ Phase 0, Phase 1.6 and Phase 2.1 are accepted. Phase 2.2 adds administrator-prov
 | [Architecture](docs/ARCHITECTURE.md) | Proposed application layout and design decisions |
 | [Backend implementation plan](docs/BACKEND_PLAN.md) | Database, migrations, access control, grading and rollout |
 | [Authentication](docs/AUTHENTICATION.md) | Account provisioning, endpoint contracts and browser security |
+| [Classrooms](docs/CLASSROOMS.md) | Ownership, membership, code management and classroom endpoints |
+| [Phase 2.3F remediation](docs/PHASE_2_3_REMEDIATION.md) | Finding dispositions and verification |
 | [Repository and artifacts](docs/REPOSITORY.md) | Version control and frozen bundle policy |
 
 ## Workspace
@@ -33,10 +35,7 @@ Run from the repository root in Ubuntu WSL with Python 3.10.12, the Ubuntu venv 
 
 ```bash
 cd backend
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.lock
-.venv/bin/python -m pip install --no-build-isolation --no-deps -e '.[test]'
-.venv/bin/python -m pip check
+sh setup-venv.sh
 ```
 
 The first-time setup generates the database password, JWT signing secret and restricted runtime password without printing them. It also adds missing Phase 2.2 settings to a private Phase 2.1 environment while preserving existing values. Run from `backend/`.
@@ -105,6 +104,18 @@ Run this once from `backend/` in an interactive terminal. Substitute your own em
 ```
 
 Change that password after the first login. See the [authentication contract](docs/AUTHENTICATION.md) for the required request headers and account management flow.
+
+## Use classrooms
+
+Use the [classroom API](docs/CLASSROOMS.md) with a bearer token. An administrator provisions teacher and student accounts before enrolment. Teachers create and manage their own classrooms, and administrators may create classrooms on their behalf. Students can join with a code or be enrolled by a manager. Classroom APIs appear in the local Swagger UI.
+
+For an existing database, stop the old API, apply revision `0004` with `alembic upgrade head` and rerun `codementorai configure-local-runtime`. Start the updated API after both steps. This upgrade preserves membership history and revokes older join codes, so generate fresh codes for active classrooms.
+
+## Verify the backend from a clean install
+
+Run `sh tests/check_clean_install.sh -q` from `backend/` with the local PostgreSQL service healthy and the private environment configured. This runs the same setup command in a temporary venv and uses disposable PostgreSQL databases. The installer prints the venv interpreter and pip paths and installs the exact lock pins. Refresh the lock from an isolated backend interpreter after reviewing selected version changes. Use that interpreter's `-m pip` and distribution inventory when regenerating the lock.
+
+The running API requires dedicated PostgreSQL runtime credentials. Readiness checks the expected Alembic revision, current required permissions, database writability and authentication configuration. The liveness endpoint answers independently of PostgreSQL. The API defaults to a 128 KiB limit for HTTP request bodies, configurable with `MAX_REQUEST_BODY_BYTES`. Set matching or lower limits and bounded header/read timeouts at any deployment proxy.
 
 ## Verify Phase 0
 

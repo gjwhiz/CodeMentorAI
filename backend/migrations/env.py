@@ -2,14 +2,14 @@ from alembic import context
 from sqlalchemy import create_engine
 from sqlalchemy.pool import NullPool
 
-from codementorai.auth.models import Base
+from codementorai.classrooms.models import Classroom
 from codementorai.config import Settings
 
 
 def run_migrations_offline(settings: Settings) -> None:
     context.configure(
         url=settings.migration_database_url,
-        target_metadata=Base.metadata,
+        target_metadata=Classroom.metadata,
         literal_binds=True,
     )
     with context.begin_transaction():
@@ -25,7 +25,7 @@ def run_migrations_online(settings: Settings) -> None:
     )
     try:
         with engine.connect() as connection:
-            context.configure(connection=connection, target_metadata=Base.metadata)
+            context.configure(connection=connection, target_metadata=Classroom.metadata)
             with context.begin_transaction():
                 context.run_migrations()
     finally:

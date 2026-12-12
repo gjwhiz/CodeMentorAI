@@ -1,10 +1,12 @@
 import logging
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from starlette.exceptions import HTTPException
+
+from codementorai.logging_config import request_log_fields
 
 logger = logging.getLogger(__name__)
 
@@ -19,7 +21,8 @@ class ErrorResponse(BaseModel):
 
 
 class DatabaseUnavailable(Exception):
-    pass
+    def __init__(self, reason: str) -> None:
+        self.reason = reason
 
 
 class ApiError(Exception):
@@ -47,6 +50,10 @@ def error_response(
     )
 
 
+def no_cache(response: Response) -> None:
+    response.headers["Cache-Control"] = "no-store"
+
+
 def register_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(ApiError)
     async def application_error(request: Request, exc: ApiError):
@@ -54,7 +61,7 @@ def register_error_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(DatabaseUnavailable)
     async def database_unavailable(request: Request, exc: DatabaseUnavailable):
-        logger.warning("database_readiness_failed")
+        logger.warning("database_readiness_failed", extra=request_log_fields(request.scope, reason=exc.reason))
         return error_response(503, "database_unavailable", "Database is unavailable.")
 
     @app.exception_handler(RequestValidationError)
@@ -66,12 +73,3 @@ def register_error_handlers(app: FastAPI) -> None:
         return error_response(
             exc.status_code, f"http_{exc.status_code}", "Request failed.", exc.headers
         )
-
-    @app.middleware("http")
-    async def handle_unexpected_errors(request: Request, call_next):
-        try:
-            return await call_next(request)
-        except Exception:
-            # Request and exception text can contain credentials or input data.
-            logger.error("unhandled_request_error")
-            return error_response(500, "internal_error", "Unexpected server error.")

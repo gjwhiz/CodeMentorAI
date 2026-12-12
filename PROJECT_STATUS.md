@@ -1,6 +1,6 @@
 # CodeMentorAI project status
 
-**2026-12-12 · Phase 0, Phase 1.6 and Phase 2.1 accepted · Phase 2.2 verified locally, pending review**
+**2026-12-12 · Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 accepted · Phase 2.3R2 verified locally, Phase 2.4 pending approval**
 
 ## Completed milestones
 
@@ -12,7 +12,8 @@
 | Phase 0 held-out evaluation | Evaluation and evidence are archived. The evaluation missed several acceptance targets. Model quality remains open for learner-facing diagnosis. |
 | Phase 1.6 project foundation | Documented product requirements, application design, backend sequence and artifact policy. Established the local `main` repository and initial source/evidence baseline. The `docs/` directory was empty before this work. The user approved Phase 1.6. |
 | Phase 2.1 backend and database foundation | FastAPI, isolated dependencies, private PostgreSQL, Pydantic settings, SQLAlchemy, Alembic, and automated tests. Accepted and recorded in local checkpoint `81db790`. |
-| Phase 2.2 authentication and RBAC | Administrator provisioning, Argon2id passwords, short-lived JWTs, refresh rotation and replay revocation, active-account and role enforcement, audit events, and a restricted API database role. Implementation changes are uncommitted. |
+| Phase 2.2 authentication and RBAC | Administrator provisioning, Argon2id passwords, short-lived JWTs, refresh rotation and replay revocation, active-account and role enforcement, audit events, and a restricted API database role. Accepted and recorded in checkpoint `4f126da`. |
+| Phase 2.3 classroom management | Single-teacher classrooms, scoped reads and writes, enrolment history, rate-limited hashed join codes, archiving and classroom audit events. Implementation changes are uncommitted. |
 
 ## Phase 2.1 verification
 
@@ -28,6 +29,27 @@
 - Backend tests passed **25/25** on PostgreSQL. Coverage includes all three login roles, failure and abuse handling, JWT validation, CSRF and cookies, revocation, concurrent last-admin protection, CLI provisioning, audit confidentiality and the existing health suite. Two upstream dependency deprecation warnings remain on Python 3.10.
 - Alembic uses the PostgreSQL bootstrap identity for this local deployment. The API uses a separate role that cannot create schema objects or read audit rows. The reusable runtime and migration connection settings preserve the local-only binding.
 - Phase 0 checks passed again for inference **15/15**, hints **36/36**, core grading **18/18**, frozen SHA-256 **13/13**, and the original `engine/` and `ml/` digest.
+
+## Phase 2.3 verification
+
+- PostgreSQL 17.12 applied classroom migration `0003` and Alembic found no schema drift. Tests upgraded, downgraded to `0002` and upgraded again on a disposable database. User records survived the downgrade.
+- Backend tests passed **45/45**, including the 25 existing tests and 20 new classroom cases. Coverage includes role and object scope, account deactivation, role-change conflicts, duplicate and concurrent enrolment, removal, archival, code secrecy, expiration, regeneration and throttling.
+- A live loopback HTTP run on a disposable database verified creation, denied unscoped reads, code enrolment, denied student roster access, removal, denial of a pre-removal code and archival. The main local database was left without smoke-test accounts or classrooms.
+- Phase 0 regressions passed for inference **15/15**, hints **36/36**, core grading **18/18** and frozen SHA-256 **13/13**. The `engine/` and `ml/` tree digest matched the original baseline. Piston retained its container ID, start time, restart count and loopback port.
+
+## Phase 2.3F verification
+
+- Reproduced the original dependency, readiness, input, request-size and outage findings and recorded their dispositions in the [remediation report](docs/PHASE_2_3_REMEDIATION.md). The [original audit](docs/PHASE_2_3_REVIEW.md) is unchanged.
+- Installed 42 exact lock pins in a fresh disposable backend venv. Interpreter and pip paths were verified, `pip check` passed, and the full PostgreSQL-backed suite passed **68/68**.
+- A disposable loopback run passed **153 HTTP assertions**. Database outage, outdated revision and missing grants returned readiness 503 with subsequent recovery. Oversized declared and chunked requests returned 413 and invalid text/offsets returned 422. Alembic 0004 passed an upgrade, downgrade and re-upgrade; prior membership history was preserved.
+- Phase 0 checks reran successfully with inference **15/15**, hints **36/36**, core grading **18/18** and frozen hashes **13/13**. The engine and ML tree and Piston deployment matched their baselines.
+
+## Phase 2.3R2 final operational verification
+
+- Created a private, Git-ignored pre-migration backup and restored it into a disposable database before upgrading the primary. Primary Alembic is **0004 (head)** with no schema drift and verified least-privilege runtime grants. All eight original data tables matched their pre-migration zero row counts.
+- The corrected Python 3.10.12 backend environment passed `pip check` and **68/68** PostgreSQL tests. Primary Swagger, OpenAPI, liveness and readiness returned **200**. Disposable TCP HTTP verification passed **74** status/request-ID assertions and an additional expected concurrent enrolment **409**. Demonstration records were cleaned up.
+- Phase 0 reran successfully with inference **15/15**, hints **36/36**, grading **18/18** and checksums **13/13**. The engine and ML fingerprint and Piston deployment matched their baselines.
+- **GO recommendation for supervised local Phase 2.4 after approval.** [Final review](docs/PHASE_2_3_FINAL_REVIEW.md). M-07 remains a deployment gate. Python 3.12 wheel/metadata assessment found a compatible candidate with patched dnspython, pending actual interpreter and application validation. No upgrade was performed.
 
 ## Actual held-out benchmark
 
@@ -48,6 +70,7 @@ Among accepted supported diagnoses, 31/34 were correct (91.18%). That figure use
 
 | Concern | Implication |
 | --- | --- |
+| Classroom deployment | Ownership transfer, multiple teachers, bulk enrolment and announcements are outside Phase 2.3. Retention for classroom audit history, membership history and expired code digests needs a deployment policy. |
 | Identity deployment | HTTPS, signing-key rotation, trusted proxy limits, and audit and session retention need a deployment policy. Staff MFA and outbound email are deferred. |
 | Current Piston deployment | The verified container is loopback-bound, privileged and uses a mutable image tag. Learner traffic requires approved private runner isolation, pinned deployment and resource controls. |
 | Blocking prototype execution | The integrated driver calls Piston serially per case and lacks an aggregate deadline or typed infrastructure errors. Bound work in the grading worker. |
@@ -55,9 +78,15 @@ Among accepted supported diagnoses, 31/34 were correct (91.18%). That figure use
 | Grading and data disclosure | Define output comparison, error precedence, hidden-result projection, staff visibility and source retention. Resolve tests and references from trusted assignment versions. |
 | Missing product source documents | Phase 1.6 docs derive from the accepted audit and workspace evidence. Confirm assignment scope, privacy policy and production deployment constraints with the project owner. |
 
+## Deferred remediation backlog
+
+- M-05 · Before unattended or pilot use, define retention for expired login counters, refresh/session families and join-code digests. Implement cleanup under a dedicated maintenance role and verify replay resistance.
+- L-02 · Before a third domain shares audit and rate limiting, extract neutral primitives while preserving commit/rollback and authorization behavior.
+- M-07 · Before deployment, plan a backend-only Python upgrade or supported alternative to address the two dnspython advisories on the Python 3.10-compatible lock. Rerun the clean-install and advisory checks.
+
 ## Remaining work
 
-1. Review Phase 2.2. The next proposed milestone is versioned assignments and deterministic grading with a private Piston adapter. See the [backend plan](docs/BACKEND_PLAN.md).
+1. Review the Phase 2.3R2 GO recommendation and open deployment gates. Versioned assignments and deterministic grading with a private Piston adapter remain proposed. See the [backend plan](docs/BACKEND_PLAN.md).
 2. Add the submission API, durable worker jobs and PostgreSQL-backed CI.
 3. Integrate configurable advisory inference and progressive hints. Verify generic fallback and hidden-data boundaries.
 4. Build the frontend against the reviewed API contract. Verify performance, recovery, access controls and runner isolation before opening a pilot.

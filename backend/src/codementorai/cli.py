@@ -14,20 +14,23 @@ from codementorai.auth.access import lock_account_administration
 from codementorai.auth.accounts import create_user
 from codementorai.auth.models import Role, User
 from codementorai.auth.schemas import CreateUser
+from codementorai.auth.security import hash_password
 from codementorai.config import Settings
+from codementorai.db.permissions import RUNTIME_TABLE_PRIVILEGES
 from codementorai.db.session import Database
 
 
 def bootstrap_admin(settings: Settings, values: CreateUser) -> None:
     if values.role != Role.ADMIN:
         raise ValueError("Initial account must be an administrator.")
+    encoded = hash_password(values.temporary_password.get_secret_value())
     database = Database(settings)
     try:
         with database.session.begin() as db:
             lock_account_administration(db)
             if db.scalar(select(User.id).limit(1)) is not None:
                 raise ValueError("Initial provisioning requires an empty users table.")
-            create_user(db, values, actor_id=None)
+            create_user(db, values, actor_id=None, password_hash=encoded)
     finally:
         database.close()
 
@@ -70,13 +73,14 @@ def configure_local_runtime(settings: Settings) -> None:
             )
         )
         cursor.execute(sql.SQL("GRANT USAGE ON SCHEMA public TO {}").format(role))
-        cursor.execute(
-            sql.SQL(
-                "GRANT SELECT, INSERT, UPDATE ON users, refresh_sessions, refresh_tokens, "
-                "auth_login_limits TO {}"
-            ).format(role)
-        )
-        cursor.execute(sql.SQL("GRANT INSERT ON auth_audit_events TO {}").format(role))
+        for table, privileges in RUNTIME_TABLE_PRIVILEGES.items():
+            cursor.execute(sql.SQL("GRANT {} ON TABLE {}.{} TO {}").format(
+                sql.SQL(", ").join(map(sql.SQL, privileges)),
+                sql.Identifier("public"), sql.Identifier(table), role,
+            ))
+        cursor.execute(sql.SQL(
+            "GRANT SELECT (version_num) ON TABLE public.alembic_version TO {}"
+        ).format(role))
 
 
 def main(argv: list[str] | None = None) -> int:

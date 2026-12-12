@@ -16,12 +16,15 @@ EMAIL_LIMIT = 8
 
 
 def audit(
-    db: Session, action: str, *, actor: UUID | None = None, target: UUID | None = None
+    db: Session, action: str, *, actor: UUID | None = None, target: UUID | None = None,
+    classroom: UUID | None = None,
 ) -> None:
-    db.execute(insert(AuditEvent).values(action=action, actor_id=actor, target_id=target))
+    db.execute(insert(AuditEvent).values(
+        action=action, actor_id=actor, target_id=target, classroom_id=classroom,
+    ))
 
 
-def _take_attempt(db: Session, key: str, maximum: int, now: datetime) -> bool:
+def take_attempt(db: Session, key: str, maximum: int, now: datetime) -> bool:
     expires = now + LOGIN_INTERVAL
     expired = LoginLimit.expires_at <= now
     attempt = pg_insert(LoginLimit).values(key=key, attempts=1, expires_at=expires)
@@ -39,7 +42,7 @@ def _take_attempt(db: Session, key: str, maximum: int, now: datetime) -> bool:
 
 def allow_login(db: Session, settings: Settings, peer: str, email: str) -> bool:
     now = utc_now()
-    return _take_attempt(db, limit_key(settings, "peer", peer), IP_LIMIT, now) and _take_attempt(
+    return take_attempt(db, limit_key(settings, "peer", peer), IP_LIMIT, now) and take_attempt(
         db, limit_key(settings, "email", email), EMAIL_LIMIT, now
     )
 

@@ -4,8 +4,10 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from codementorai.api.errors import register_error_handlers
+from codementorai.api.middleware import RequestMiddleware
 from codementorai.api.v1.admin import router as admin_router
 from codementorai.api.v1.auth import router as auth_router
+from codementorai.api.v1.classrooms import router as classroom_router
 from codementorai.api.v1.health import router as health_router
 from codementorai.auth.security import dummy_hash
 from codementorai.config import Settings
@@ -18,12 +20,14 @@ logger = logging.getLogger(__name__)
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings if settings is not None else Settings()
 
+    database_url = settings.database_url
+
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         configure_logging(settings.log_level)
         if settings.auth_jwt_secret is not None:
             dummy_hash()
-        database = Database(settings)
+        database = Database(database_url)
         app.state.database = database
         app.state.settings = settings
         try:
@@ -35,7 +39,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app = FastAPI(title="CodeMentorAI API", version="0.1.0", lifespan=lifespan)
     register_error_handlers(app)
+    app.add_middleware(RequestMiddleware, max_body_bytes=settings.max_request_body_bytes)
     app.include_router(health_router, prefix="/api/v1")
     app.include_router(auth_router, prefix="/api/v1")
     app.include_router(admin_router, prefix="/api/v1")
+    app.include_router(classroom_router, prefix="/api/v1")
     return app

@@ -1,6 +1,6 @@
 # Backend implementation plan
 
-Phase 2.1 implemented the local foundation in step 1. Phase 2.2 implements identity and access in step 2. Remaining implementation requires review and approval. The proposed stack is FastAPI, PostgreSQL, SQLAlchemy 2.x, psycopg, Alembic and a separate grading worker. The browser uses the versioned API on the same origin. [Architecture and directory layout](ARCHITECTURE.md).
+Phase 2.1 implemented the local foundation in step 1. Phase 2.2 implements identity and access in step 2. Phase 2.3 adds the classroom foundation. Remaining implementation requires review and approval. The proposed stack is FastAPI, PostgreSQL, SQLAlchemy 2.x, psycopg, Alembic and a separate grading worker. The browser uses the versioned API on the same origin. [Architecture and directory layout](ARCHITECTURE.md).
 
 ## 1. Bootstrap and PostgreSQL schema
 
@@ -12,14 +12,17 @@ Phase 2.1 implemented the local foundation in step 1. Phase 2.2 implements ident
 | Tables | Key constraints and access |
 | --- | --- |
 | `users`, `refresh_sessions`, `refresh_tokens`, `auth_audit_events`, `auth_login_limits` | Unique normalized login, Argon2id password hash, single constrained role, revocable refresh families and digest history, audit records and shared rate counters. |
+| `classrooms`, `classroom_memberships`, `classroom_join_codes` | One responsible teacher, archival and enrolment history, and hashed, revocable join codes. Classroom events use the existing audit table. |
 | `assignments`, `assignment_staff`, `assignment_versions` | Explicit staff relationship, unique version numbers and a validation/publish workflow. Freeze published test, runtime and reference configuration. Scope every lookup to the caller. |
 | `test_cases`, `reference_solutions` | Foreign key to an assignment version, unique case order, visibility, language and resource policy. Access hidden data only through authorized authoring and grading paths. |
 | `submissions`, `submission_jobs`, `submission_results` | Owner, assignment version, source, language and hash of the validated request. Use an owner-scoped unique idempotency key, a unique job and result per submission, and an index for eligible jobs. Retain verdict, public projection, score, timestamps and runtime/model provenance. |
 | `audit_events` | Record administrative role and assignment publication changes with actor, action, target and time. Use redacted metadata and define retention and deletion rules before pilot. |
 
+Phase 2.3F adds an application ingress ceiling of 128 KiB for the current JSON routes. Configure the proxy to match or reduce that ceiling and enforce header, read and concurrency limits. Liveness is independent of PostgreSQL. Readiness checks the expected migration head with column-level version access, writability, required grants and application signing configuration. Deploy migrations and runtime grants explicitly. [Remediation evidence](PHASE_2_3_REMEDIATION.md).
+
 ## 2. Authentication and scoped RBAC
 
-Phase 2.2 implements administrator-provisioned accounts, email/password login, three constrained roles, temporary-password enforcement and database-backed session revocation. Use the [authentication contract](AUTHENTICATION.md) for routes, browser protections, privileges and operating limits. Future classroom and assignment routes must combine current role with resource ownership and membership.
+Phase 2.2 implements administrator-provisioned accounts, email/password login, three constrained roles, temporary-password enforcement and database-backed session revocation. Use the [authentication contract](AUTHENTICATION.md) for routes, browser protections, privileges and operating limits. Phase 2.3 combines the current role with ownership and membership. Future assignments should reuse classroom access rules. [Classroom contract](CLASSROOMS.md).
 
 ## 3. Versioned assignments and deterministic grading
 

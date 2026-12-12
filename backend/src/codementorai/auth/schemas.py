@@ -6,6 +6,7 @@ from email_validator import validate_email
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, SecretStr, StringConstraints
 from pydantic import model_validator
 
+from codementorai.api.validation import secret_text, single_line
 from codementorai.auth.models import Role
 
 
@@ -15,10 +16,10 @@ def normalise_email(value: str) -> str:
     return result.ascii_email.lower()
 
 
-Email = Annotated[str, StringConstraints(strip_whitespace=True, max_length=254), AfterValidator(normalise_email)]
-FullName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
-Password = Annotated[SecretStr, Field(min_length=1, max_length=128)]
-NewPassword = Annotated[SecretStr, Field(min_length=15, max_length=128)]
+Email = Annotated[str, StringConstraints(strip_whitespace=True, max_length=254), AfterValidator(single_line), AfterValidator(normalise_email)]
+FullName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120), AfterValidator(single_line)]
+Password = Annotated[SecretStr, Field(min_length=1, max_length=128), AfterValidator(secret_text)]
+NewPassword = Annotated[SecretStr, Field(min_length=15, max_length=128), AfterValidator(secret_text)]
 
 
 class Input(BaseModel):
