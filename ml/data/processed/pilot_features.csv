@@ -1,0 +1,82 @@
+line_count,code_length,ast_node_count,variable_count,ast_Assign,ast_AugAssign,ast_For,ast_While,ast_If,ast_Compare,ast_BinOp,ast_UnaryOp,ast_Call,ast_Return,ast_Break,ast_Continue,ast_FunctionDef,ast_Subscript,ast_BoolOp,ast_Add,ast_Sub,ast_Mult,ast_Div,ast_FloorDiv,ast_Mod,ast_Pow,ast_Eq,ast_NotEq,ast_Gt,ast_GtE,ast_Lt,ast_LtE,ast_And,ast_Or,zero_initializations,one_initializations,range_calls,print_calls,input_calls,passed_tests,failed_tests,pass_ratio,numeric_output_pairs,actual_less_than_expected,actual_greater_than_expected,actual_zero_expected_nonzero,mean_absolute_difference,sample_id,problem_id,problem_family,description,source_code,error_type
+2,25,20,1,1,0,0,0,0,0,1,0,3,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,3,0.4,3,3,0,0,36.666666666666664,S0001,P001,square,Calculate the square of an integer.,"n=int(input())
+print(n+n)",wrong_operator
+2,25,20,1,1,0,0,0,0,0,1,0,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,4,0.2,4,4,0,4,34.5,S0002,P001,square,Calculate the square of an integer.,"n=int(input())
+print(n-n)",wrong_operator
+3,29,25,2,2,0,0,0,0,0,1,0,3,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,4,0.2,4,4,0,0,31.0,S0003,P001,square,Calculate the square of an integer.,"n=int(input())
+r=n*n
+print(n)",wrong_output
+5,54,35,3,2,1,1,0,0,0,0,0,4,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,1,4,0.2,4,4,0,1,4.75,S0004,P002,summation,Calculate the sum of integers from 1 to n.,"n=int(input())
+s=0
+for i in range(1,n):
+ s+=i
+print(s)",off_by_one
+5,56,38,3,2,1,1,0,0,0,1,0,4,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,5,0.0,5,0,5,0,1.0,S0005,P002,summation,Calculate the sum of integers from 1 to n.,"n=int(input())
+s=1
+for i in range(1,n+1):
+ s+=i
+print(s)",wrong_initialization
+5,56,37,3,2,1,1,0,0,0,1,0,4,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,2,3,0.4,3,3,0,0,19.333333333333332,S0006,P002,summation,Calculate the sum of integers from 1 to n.,"n=int(input())
+s=0
+for i in range(1,n+1):
+ s+=1
+print(s)",wrong_update
+5,56,38,3,2,1,1,0,0,0,1,0,4,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,2,3,0.4,3,3,0,0,19.333333333333332,S0007,P002,summation,Calculate the sum of integers from 1 to n.,"n=int(input())
+s=0
+for i in range(1,n+1):
+ s+=i
+print(n)",wrong_output
+5,56,38,3,2,1,1,0,0,0,1,0,4,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,0,5,0.0,5,5,0,5,169.6,S0008,P003,factorial,Calculate the factorial of a non-negative integer.,"n=int(input())
+f=0
+for i in range(1,n+1):
+ f*=i
+print(f)",wrong_initialization
+5,54,35,3,2,1,1,0,0,0,0,0,4,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,3,0.4,3,3,0,0,233.33333333333334,S0009,P003,factorial,Calculate the factorial of a non-negative integer.,"n=int(input())
+f=1
+for i in range(1,n):
+ f*=i
+print(f)",off_by_one
+5,56,38,3,2,1,1,0,0,0,1,0,4,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,4,0.2,4,2,2,0,201.0,S0010,P003,factorial,Calculate the factorial of a non-negative integer.,"n=int(input())
+f=1
+for i in range(1,n+1):
+ f+=i
+print(f)",wrong_operator
+5,59,26,1,1,0,0,0,1,1,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,2,1,4,1,0.8,0,0,0,0,0.0,S0011,P004,eligibility,"Print PASS if marks are at least 40, otherwise FAIL.","n=int(input())
+if n>40:
+ print('PASS')
+else:
+ print('FAIL')",wrong_condition
+5,59,26,1,1,0,0,0,1,1,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,2,1,0,5,0.0,0,0,0,0,0.0,S0012,P004,eligibility,"Print PASS if marks are at least 40, otherwise FAIL.","n=int(input())
+if n<40:
+ print('PASS')
+else:
+ print('FAIL')",wrong_condition
+5,60,26,1,1,0,0,0,1,1,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,2,1,0,5,0.0,0,0,0,0,0.0,S0013,P004,eligibility,"Print PASS if marks are at least 40, otherwise FAIL.","n=int(input())
+if n>=40:
+ print('FAIL')
+else:
+ print('PASS')",wrong_output
+6,69,46,3,2,1,1,0,1,1,2,0,4,0,0,0,0,0,0,2,0,0,0,0,1,0,0,1,0,0,0,0,0,0,1,0,1,1,1,3,2,0.6,2,0,2,0,1.0,S0014,P005,counting,Count the even integers from 1 to n.,"n=int(input())
+c=0
+for i in range(1,n+1):
+ if i%2!=0:
+  c+=1
+print(c)",wrong_condition
+6,69,46,3,2,1,1,0,1,1,2,0,4,0,0,0,0,0,0,2,0,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,1,1,1,2,3,0.4,3,0,3,0,2.6666666666666665,S0015,P005,counting,Count the even integers from 1 to n.,"n=int(input())
+c=0
+for i in range(1,n+1):
+ if i%2==0:
+  c+=2
+print(c)",wrong_update
+6,69,46,3,2,1,1,0,1,1,2,0,4,0,0,0,0,0,0,2,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,1,1,1,1,0,5,0.0,5,0,5,0,1.0,S0016,P005,counting,Count the even integers from 1 to n.,"n=int(input())
+c=1
+for i in range(1,n+1):
+ if i%2==0:
+  c+=1
+print(c)",wrong_initialization
+6,67,43,3,2,1,1,0,1,1,1,0,4,0,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,1,1,1,3,2,0.6,2,2,0,1,1.0,S0017,P005,counting,Count the even integers from 1 to n.,"n=int(input())
+c=0
+for i in range(1,n):
+ if i%2==0:
+  c+=1
+print(c)",off_by_one

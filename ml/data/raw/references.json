@@ -1,0 +1,78 @@
+{
+  "square": {
+    "description": "Calculate the square of an integer.",
+    "reference_code": "n=int(input())\nprint(n*n)"
+  },
+  "summation": {
+    "description": "Calculate the sum of integers from 1 to n.",
+    "reference_code": "n=int(input())\ns=0\nfor i in range(1,n+1):\n s+=i\nprint(s)"
+  },
+  "factorial": {
+    "description": "Calculate the factorial of a non-negative integer.",
+    "reference_code": "n=int(input())\nf=1\nfor i in range(1,n+1):\n f*=i\nprint(f)"
+  },
+  "eligibility": {
+    "description": "Print PASS if marks are at least 40, otherwise FAIL.",
+    "reference_code": "n=int(input())\nif n>=40:\n print('PASS')\nelse:\n print('FAIL')"
+  },
+  "counting": {
+    "description": "Count the even integers from 1 to n.",
+    "reference_code": "n=int(input())\nc=0\nfor i in range(1,n+1):\n if i%2==0:\n  c+=1\nprint(c)"
+  },
+  "rectangle_area": {
+    "description": "Calculate the area of a rectangle.",
+    "reference_code": "a,b=map(int,input().split())\nprint(a*b)"
+  },
+  "maximum_number": {
+    "description": "Print the larger of two integers.",
+    "reference_code": "a,b=map(int,input().split())\nif a>b:\n print(a)\nelse:\n print(b)"
+  },
+  "temperature": {
+    "description": "Convert Celsius to Fahrenheit using integer inputs.",
+    "reference_code": "c=int(input())\nf=c*9/5+32\nprint(f)"
+  },
+  "digit_sum": {
+    "description": "Calculate the sum of digits of a non-negative integer.",
+    "reference_code": "n=int(input())\ns=0\nwhile n>0:\n s+=n%10\n n//=10\nprint(s)"
+  },
+  "digit_count": {
+    "description": "Count the digits of a positive integer.",
+    "reference_code": "n=int(input())\nc=0\nwhile n>0:\n c+=1\n n//=10\nprint(c)"
+  },
+  "reverse_number": {
+    "description": "Reverse the digits of a non-negative integer.",
+    "reference_code": "n=int(input())\nr=0\nwhile n>0:\n r=r*10+n%10\n n//=10\nprint(r)"
+  },
+  "list_sum": {
+    "description": "Calculate the sum of all integers in a list.",
+    "reference_code": "a=list(map(int,input().split()))\ns=0\nfor i in range(len(a)):\n s+=a[i]\nprint(s)"
+  },
+  "positive_count": {
+    "description": "Count positive integers in a list.",
+    "reference_code": "a=list(map(int,input().split()))\nc=0\nfor x in a:\n if x>0:\n  c+=1\nprint(c)"
+  },
+  "list_maximum": {
+    "description": "Find the maximum value in a non-empty list.",
+    "reference_code": "a=list(map(int,input().split()))\nm=a[0]\nfor i in range(1,len(a)):\n if a[i]>m:\n  m=a[i]\nprint(m)"
+  },
+  "vowel_count": {
+    "description": "Count lowercase English vowels in a string.",
+    "reference_code": "s=input()\nc=0\nfor i in range(len(s)):\n if s[i] in 'aeiou':\n  c+=1\nprint(c)"
+  },
+  "reverse_string": {
+    "description": "Reverse an input string.",
+    "reference_code": "s=input()\nr=''\nfor i in range(len(s)):\n r=s[i]+r\nprint(r)"
+  },
+  "cube_function": {
+    "description": "Use a function to calculate the cube of an integer.",
+    "reference_code": "def cube(n):\n return n*n*n\nx=int(input())\nprint(cube(x))"
+  },
+  "sum_of_squares": {
+    "description": "Calculate the sum of squares from 1 to n.",
+    "reference_code": "n=int(input())\ns=0\nfor i in range(1,n+1):\n s+=i*i\nprint(s)"
+  },
+  "divisor_count": {
+    "description": "Count positive divisors of a positive integer.",
+    "reference_code": "n=int(input())\nc=0\nfor i in range(1,n+1):\n if n%i==0:\n  c+=1\nprint(c)"
+  }
+}

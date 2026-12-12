@@ -1,0 +1,462 @@
+{
+  "simple_interest": {
+    "problem_id": "V001",
+    "description": "Read principal, annual rate and time as nonnegative integers on one line. Print simple interest with two decimal places.",
+    "solutions": [
+      {
+        "reference_id": "R01",
+        "source_code": "p,r,t=map(int,input().split())\ninterest=p*r*t/100\nprint(f\"{interest:.2f}\")",
+        "normalized_code": "(v0, v1, v2) = map(int, input().split())\nv3 = v0 * v1 * v2 / 100\nprint(f'{v3:.2f}')"
+      },
+      {
+        "reference_id": "R02",
+        "source_code": "p,r,t=map(int,input().split())\nprint(f\"{p*(r/100)*t:.2f}\")",
+        "normalized_code": "(v0, v1, v2) = map(int, input().split())\nprint(f'{v0 * (v1 / 100) * v2:.2f}')"
+      }
+    ],
+    "tests": [
+      {
+        "input": "1000 5 2",
+        "expected": "100.00"
+      },
+      {
+        "input": "5000 10 3",
+        "expected": "1500.00"
+      },
+      {
+        "input": "1000 0 5",
+        "expected": "0.00"
+      },
+      {
+        "input": "2500 4 1",
+        "expected": "100.00"
+      },
+      {
+        "input": "1200 7 2",
+        "expected": "168.00"
+      },
+      {
+        "input": "333 5 1",
+        "expected": "16.65"
+      },
+      {
+        "input": "500 8 0",
+        "expected": "0.00"
+      }
+    ]
+  },
+  "second_largest": {
+    "problem_id": "V002",
+    "description": "Read space-separated integers containing at least two distinct values. Print the second largest distinct value.",
+    "solutions": [
+      {
+        "reference_id": "R01",
+        "source_code": "a=list(map(int,input().split()))\na=sorted(set(a))\nprint(a[-2])",
+        "normalized_code": "v0 = list(map(int, input().split()))\nv0 = sorted(set(v0))\nprint(v0[-2])"
+      },
+      {
+        "reference_id": "R02",
+        "source_code": "a=list(map(int,input().split()))\nlargest=max(a)\nsecond=max(x for x in a if x!=largest)\nprint(second)",
+        "normalized_code": "v0 = list(map(int, input().split()))\nv1 = max(v0)\nv2 = max((v3 for v3 in v0 if v3 != v1))\nprint(v2)"
+      }
+    ],
+    "tests": [
+      {
+        "input": "1 2 3 4 5",
+        "expected": "4"
+      },
+      {
+        "input": "10 10 8 7",
+        "expected": "8"
+      },
+      {
+        "input": "-5 -2 -8",
+        "expected": "-5"
+      },
+      {
+        "input": "2 1",
+        "expected": "1"
+      },
+      {
+        "input": "0 0 -1",
+        "expected": "-1"
+      },
+      {
+        "input": "9 3 9 5",
+        "expected": "5"
+      },
+      {
+        "input": "100 99 98",
+        "expected": "99"
+      }
+    ]
+  },
+  "leap_year": {
+    "problem_id": "V003",
+    "description": "Read a positive Gregorian calendar year. Print YES if leap year, otherwise NO.",
+    "solutions": [
+      {
+        "reference_id": "R01",
+        "source_code": "y=int(input())\nif y%400==0 or (y%4==0 and y%100!=0):\n    print(\"YES\")\nelse:\n    print(\"NO\")",
+        "normalized_code": "v0 = int(input())\nif v0 % 400 == 0 or (v0 % 4 == 0 and v0 % 100 != 0):\n    print('YES')\nelse:\n    print('NO')"
+      },
+      {
+        "reference_id": "R02",
+        "source_code": "y=int(input())\nif y%400==0:\n    print(\"YES\")\nelif y%100==0:\n    print(\"NO\")\nelif y%4==0:\n    print(\"YES\")\nelse:\n    print(\"NO\")",
+        "normalized_code": "v0 = int(input())\nif v0 % 400 == 0:\n    print('YES')\nelif v0 % 100 == 0:\n    print('NO')\nelif v0 % 4 == 0:\n    print('YES')\nelse:\n    print('NO')"
+      }
+    ],
+    "tests": [
+      {
+        "input": "2000",
+        "expected": "YES"
+      },
+      {
+        "input": "1900",
+        "expected": "NO"
+      },
+      {
+        "input": "2024",
+        "expected": "YES"
+      },
+      {
+        "input": "2023",
+        "expected": "NO"
+      },
+      {
+        "input": "2100",
+        "expected": "NO"
+      },
+      {
+        "input": "2400",
+        "expected": "YES"
+      },
+      {
+        "input": "2028",
+        "expected": "YES"
+      }
+    ]
+  },
+  "fibonacci": {
+    "problem_id": "V004",
+    "description": "Read integer n between 0 and 50. Print Fibonacci number F(n), where F(0)=0 and F(1)=1.",
+    "solutions": [
+      {
+        "reference_id": "R01",
+        "source_code": "n=int(input())\na,b=0,1\nfor i in range(n):\n    a,b=b,a+b\nprint(a)",
+        "normalized_code": "v0 = int(input())\n(v1, v2) = (0, 1)\nfor v3 in range(v0):\n    (v1, v2) = (v2, v1 + v2)\nprint(v1)"
+      },
+      {
+        "reference_id": "R02",
+        "source_code": "n=int(input())\na=0\nb=1\ni=0\nwhile i<n:\n    temp=a+b\n    a=b\n    b=temp\n    i+=1\nprint(a)",
+        "normalized_code": "v0 = int(input())\nv1 = 0\nv2 = 1\nv3 = 0\nwhile v3 < v0:\n    v4 = v1 + v2\n    v1 = v2\n    v2 = v4\n    v3 += 1\nprint(v1)"
+      }
+    ],
+    "tests": [
+      {
+        "input": "0",
+        "expected": "0"
+      },
+      {
+        "input": "1",
+        "expected": "1"
+      },
+      {
+        "input": "2",
+        "expected": "1"
+      },
+      {
+        "input": "5",
+        "expected": "5"
+      },
+      {
+        "input": "10",
+        "expected": "55"
+      },
+      {
+        "input": "15",
+        "expected": "610"
+      },
+      {
+        "input": "20",
+        "expected": "6765"
+      }
+    ]
+  },
+  "gcd": {
+    "problem_id": "V005",
+    "description": "Read two nonnegative integers on one line. At least one must be positive. Print GCD.",
+    "solutions": [
+      {
+        "reference_id": "R01",
+        "source_code": "a,b=map(int,input().split())\nwhile b!=0:\n    a,b=b,a%b\nprint(a)",
+        "normalized_code": "(v0, v1) = map(int, input().split())\nwhile v1 != 0:\n    (v0, v1) = (v1, v0 % v1)\nprint(v0)"
+      },
+      {
+        "reference_id": "R02",
+        "source_code": "a,b=map(int,input().split())\nwhile b:\n    temp=a%b\n    a=b\n    b=temp\nprint(a)",
+        "normalized_code": "(v0, v1) = map(int, input().split())\nwhile v1:\n    v2 = v0 % v1\n    v0 = v1\n    v1 = v2\nprint(v0)"
+      }
+    ],
+    "tests": [
+      {
+        "input": "12 18",
+        "expected": "6"
+      },
+      {
+        "input": "15 25",
+        "expected": "5"
+      },
+      {
+        "input": "7 13",
+        "expected": "1"
+      },
+      {
+        "input": "20 20",
+        "expected": "20"
+      },
+      {
+        "input": "0 9",
+        "expected": "9"
+      },
+      {
+        "input": "100 80",
+        "expected": "20"
+      },
+      {
+        "input": "9 0",
+        "expected": "9"
+      }
+    ]
+  },
+  "character_frequency": {
+    "problem_id": "V006",
+    "description": "Read a string on the first line and one character on the second line. Print its case-sensitive frequency.",
+    "solutions": [
+      {
+        "reference_id": "R01",
+        "source_code": "s=input()\ntarget=input()\ncount=0\nfor ch in s:\n    if ch==target:\n        count+=1\nprint(count)",
+        "normalized_code": "v0 = input()\nv1 = input()\nv2 = 0\nfor v3 in v0:\n    if v3 == v1:\n        v2 += 1\nprint(v2)"
+      },
+      {
+        "reference_id": "R02",
+        "source_code": "s=input()\ntarget=input()\nprint(s.count(target))",
+        "normalized_code": "v0 = input()\nv1 = input()\nprint(v0.count(v1))"
+      }
+    ],
+    "tests": [
+      {
+        "input": "banana\na",
+        "expected": "3"
+      },
+      {
+        "input": "hello\nl",
+        "expected": "2"
+      },
+      {
+        "input": "python\nz",
+        "expected": "0"
+      },
+      {
+        "input": "aaaa\na",
+        "expected": "4"
+      },
+      {
+        "input": "Apple\na",
+        "expected": "0"
+      },
+      {
+        "input": "abcabc\nb",
+        "expected": "2"
+      },
+      {
+        "input": "\nx",
+        "expected": "0"
+      }
+    ]
+  },
+  "prime_number": {
+    "problem_id": "V007",
+    "description": "Read an integer n. Print YES if n is prime, otherwise NO.",
+    "solutions": [
+      {
+        "reference_id": "R01",
+        "source_code": "n=int(input())\nprime=n>=2\nfor i in range(2,n):\n    if n%i==0:\n        prime=False\n        break\nprint(\"YES\" if prime else \"NO\")",
+        "normalized_code": "v0 = int(input())\nv1 = v0 >= 2\nfor v2 in range(2, v0):\n    if v0 % v2 == 0:\n        v1 = False\n        break\nprint('YES' if v1 else 'NO')"
+      },
+      {
+        "reference_id": "R02",
+        "source_code": "n=int(input())\nprime=n>=2\ni=2\nwhile i*i<=n:\n    if n%i==0:\n        prime=False\n        break\n    i+=1\nprint(\"YES\" if prime else \"NO\")",
+        "normalized_code": "v0 = int(input())\nv1 = v0 >= 2\nv2 = 2\nwhile v2 * v2 <= v0:\n    if v0 % v2 == 0:\n        v1 = False\n        break\n    v2 += 1\nprint('YES' if v1 else 'NO')"
+      }
+    ],
+    "tests": [
+      {
+        "input": "2",
+        "expected": "YES"
+      },
+      {
+        "input": "1",
+        "expected": "NO"
+      },
+      {
+        "input": "9",
+        "expected": "NO"
+      },
+      {
+        "input": "17",
+        "expected": "YES"
+      },
+      {
+        "input": "25",
+        "expected": "NO"
+      },
+      {
+        "input": "0",
+        "expected": "NO"
+      },
+      {
+        "input": "49",
+        "expected": "NO"
+      }
+    ]
+  },
+  "list_average": {
+    "problem_id": "V008",
+    "description": "Read a nonempty list of space-separated integers. Print the arithmetic average with two decimal places.",
+    "solutions": [
+      {
+        "reference_id": "R01",
+        "source_code": "a=list(map(int,input().split()))\ntotal=0\nfor x in a:\n    total+=x\nprint(f\"{total/len(a):.2f}\")",
+        "normalized_code": "v0 = list(map(int, input().split()))\nv1 = 0\nfor v2 in v0:\n    v1 += v2\nprint(f'{v1 / len(v0):.2f}')"
+      },
+      {
+        "reference_id": "R02",
+        "source_code": "a=list(map(int,input().split()))\nprint(f\"{sum(a)/len(a):.2f}\")",
+        "normalized_code": "v0 = list(map(int, input().split()))\nprint(f'{sum(v0) / len(v0):.2f}')"
+      }
+    ],
+    "tests": [
+      {
+        "input": "1 2 3 4 5",
+        "expected": "3.00"
+      },
+      {
+        "input": "10 20",
+        "expected": "15.00"
+      },
+      {
+        "input": "7",
+        "expected": "7.00"
+      },
+      {
+        "input": "-2 2",
+        "expected": "0.00"
+      },
+      {
+        "input": "2 3",
+        "expected": "2.50"
+      },
+      {
+        "input": "-5 -10",
+        "expected": "-7.50"
+      },
+      {
+        "input": "1 2 2",
+        "expected": "1.67"
+      }
+    ]
+  },
+  "palindrome": {
+    "problem_id": "V009",
+    "description": "Read a string. Print YES if the string is a case-sensitive palindrome, otherwise NO.",
+    "solutions": [
+      {
+        "reference_id": "R01",
+        "source_code": "s=input()\nprint(\"YES\" if s==s[::-1] else \"NO\")",
+        "normalized_code": "v0 = input()\nprint('YES' if v0 == v0[::-1] else 'NO')"
+      },
+      {
+        "reference_id": "R02",
+        "source_code": "s=input()\nvalid=True\nfor i in range(len(s)//2):\n    if s[i]!=s[len(s)-1-i]:\n        valid=False\n        break\nprint(\"YES\" if valid else \"NO\")",
+        "normalized_code": "v0 = input()\nv1 = True\nfor v2 in range(len(v0) // 2):\n    if v0[v2] != v0[len(v0) - 1 - v2]:\n        v1 = False\n        break\nprint('YES' if v1 else 'NO')"
+      }
+    ],
+    "tests": [
+      {
+        "input": "madam",
+        "expected": "YES"
+      },
+      {
+        "input": "hello",
+        "expected": "NO"
+      },
+      {
+        "input": "racecar",
+        "expected": "YES"
+      },
+      {
+        "input": "a",
+        "expected": "YES"
+      },
+      {
+        "input": "abba",
+        "expected": "YES"
+      },
+      {
+        "input": "abca",
+        "expected": "NO"
+      },
+      {
+        "input": "Madam",
+        "expected": "NO"
+      }
+    ]
+  },
+  "integer_power": {
+    "problem_id": "V010",
+    "description": "Read integer base and nonnegative exponent on one line. Calculate power using a loop. Exponent is at most 20. Print the result.",
+    "solutions": [
+      {
+        "reference_id": "R01",
+        "source_code": "a,b=map(int,input().split())\nresult=1\nfor i in range(b):\n    result*=a\nprint(result)",
+        "normalized_code": "(v0, v1) = map(int, input().split())\nv2 = 1\nfor v3 in range(v1):\n    v2 *= v0\nprint(v2)"
+      },
+      {
+        "reference_id": "R02",
+        "source_code": "a,b=map(int,input().split())\nresult=1\nwhile b>0:\n    result=result*a\n    b-=1\nprint(result)",
+        "normalized_code": "(v0, v1) = map(int, input().split())\nv2 = 1\nwhile v1 > 0:\n    v2 = v2 * v0\n    v1 -= 1\nprint(v2)"
+      }
+    ],
+    "tests": [
+      {
+        "input": "2 3",
+        "expected": "8"
+      },
+      {
+        "input": "5 0",
+        "expected": "1"
+      },
+      {
+        "input": "3 1",
+        "expected": "3"
+      },
+      {
+        "input": "2 10",
+        "expected": "1024"
+      },
+      {
+        "input": "-2 3",
+        "expected": "-8"
+      },
+      {
+        "input": "-2 4",
+        "expected": "16"
+      },
+      {
+        "input": "0 5",
+        "expected": "0"
+      }
+    ]
+  }
+}

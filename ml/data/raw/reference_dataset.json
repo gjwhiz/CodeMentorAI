@@ -1,0 +1,3687 @@
+[
+  {
+    "sample_id": "S0001",
+    "problem_id": "P001",
+    "problem_family": "square",
+    "description": "Calculate the square of an integer.",
+    "language": "python",
+    "source_code": "n=int(input())\nprint(n+n)",
+    "error_type": "wrong_operator",
+    "passed_tests": 2,
+    "failed_tests": 3,
+    "score": 40.0,
+    "test_results": [
+      {
+        "input": "2",
+        "expected": "4",
+        "actual": "4",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "25",
+        "actual": "10",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "-3",
+        "expected": "9",
+        "actual": "-6",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "100",
+        "actual": "20",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nprint(n*n)"
+  },
+  {
+    "sample_id": "S0002",
+    "problem_id": "P001",
+    "problem_family": "square",
+    "description": "Calculate the square of an integer.",
+    "language": "python",
+    "source_code": "n=int(input())\nprint(n-n)",
+    "error_type": "wrong_operator",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "2",
+        "expected": "4",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "25",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "-3",
+        "expected": "9",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "100",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nprint(n*n)"
+  },
+  {
+    "sample_id": "S0003",
+    "problem_id": "P001",
+    "problem_family": "square",
+    "description": "Calculate the square of an integer.",
+    "language": "python",
+    "source_code": "n=int(input())\nr=n*n\nprint(n)",
+    "error_type": "wrong_output",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "2",
+        "expected": "4",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "25",
+        "actual": "5",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "-3",
+        "expected": "9",
+        "actual": "-3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "100",
+        "actual": "10",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nprint(n*n)"
+  },
+  {
+    "sample_id": "S0004",
+    "problem_id": "P002",
+    "problem_family": "summation",
+    "description": "Calculate the sum of integers from 1 to n.",
+    "language": "python",
+    "source_code": "n=int(input())\ns=0\nfor i in range(1,n):\n s+=i\nprint(s)",
+    "error_type": "off_by_one",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "3",
+        "expected": "6",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "15",
+        "actual": "10",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "55",
+        "actual": "45",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\ns=0\nfor i in range(1,n+1):\n s+=i\nprint(s)"
+  },
+  {
+    "sample_id": "S0005",
+    "problem_id": "P002",
+    "problem_family": "summation",
+    "description": "Calculate the sum of integers from 1 to n.",
+    "language": "python",
+    "source_code": "n=int(input())\ns=1\nfor i in range(1,n+1):\n s+=i\nprint(s)",
+    "error_type": "wrong_initialization",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "3",
+        "expected": "6",
+        "actual": "7",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "15",
+        "actual": "16",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "55",
+        "actual": "56",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\ns=0\nfor i in range(1,n+1):\n s+=i\nprint(s)"
+  },
+  {
+    "sample_id": "S0006",
+    "problem_id": "P002",
+    "problem_family": "summation",
+    "description": "Calculate the sum of integers from 1 to n.",
+    "language": "python",
+    "source_code": "n=int(input())\ns=0\nfor i in range(1,n+1):\n s+=1\nprint(s)",
+    "error_type": "wrong_update",
+    "passed_tests": 2,
+    "failed_tests": 3,
+    "score": 40.0,
+    "test_results": [
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "1",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "3",
+        "expected": "6",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "15",
+        "actual": "5",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "55",
+        "actual": "10",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\ns=0\nfor i in range(1,n+1):\n s+=i\nprint(s)"
+  },
+  {
+    "sample_id": "S0007",
+    "problem_id": "P002",
+    "problem_family": "summation",
+    "description": "Calculate the sum of integers from 1 to n.",
+    "language": "python",
+    "source_code": "n=int(input())\ns=0\nfor i in range(1,n+1):\n s+=i\nprint(n)",
+    "error_type": "wrong_output",
+    "passed_tests": 2,
+    "failed_tests": 3,
+    "score": 40.0,
+    "test_results": [
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "1",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "3",
+        "expected": "6",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "15",
+        "actual": "5",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "55",
+        "actual": "10",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\ns=0\nfor i in range(1,n+1):\n s+=i\nprint(s)"
+  },
+  {
+    "sample_id": "S0008",
+    "problem_id": "P003",
+    "problem_family": "factorial",
+    "description": "Calculate the factorial of a non-negative integer.",
+    "language": "python",
+    "source_code": "n=int(input())\nf=0\nfor i in range(1,n+1):\n f*=i\nprint(f)",
+    "error_type": "wrong_initialization",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "0",
+        "expected": "1",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "3",
+        "expected": "6",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "120",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "6",
+        "expected": "720",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nf=1\nfor i in range(1,n+1):\n f*=i\nprint(f)"
+  },
+  {
+    "sample_id": "S0009",
+    "problem_id": "P003",
+    "problem_family": "factorial",
+    "description": "Calculate the factorial of a non-negative integer.",
+    "language": "python",
+    "source_code": "n=int(input())\nf=1\nfor i in range(1,n):\n f*=i\nprint(f)",
+    "error_type": "off_by_one",
+    "passed_tests": 2,
+    "failed_tests": 3,
+    "score": 40.0,
+    "test_results": [
+      {
+        "input": "0",
+        "expected": "1",
+        "actual": "1",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "1",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "3",
+        "expected": "6",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "120",
+        "actual": "24",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "6",
+        "expected": "720",
+        "actual": "120",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nf=1\nfor i in range(1,n+1):\n f*=i\nprint(f)"
+  },
+  {
+    "sample_id": "S0010",
+    "problem_id": "P003",
+    "problem_family": "factorial",
+    "description": "Calculate the factorial of a non-negative integer.",
+    "language": "python",
+    "source_code": "n=int(input())\nf=1\nfor i in range(1,n+1):\n f+=i\nprint(f)",
+    "error_type": "wrong_operator",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "0",
+        "expected": "1",
+        "actual": "1",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "3",
+        "expected": "6",
+        "actual": "7",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "120",
+        "actual": "16",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "6",
+        "expected": "720",
+        "actual": "22",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nf=1\nfor i in range(1,n+1):\n f*=i\nprint(f)"
+  },
+  {
+    "sample_id": "S0011",
+    "problem_id": "P004",
+    "problem_family": "eligibility",
+    "description": "Print PASS if marks are at least 40, otherwise FAIL.",
+    "language": "python",
+    "source_code": "n=int(input())\nif n>40:\n print('PASS')\nelse:\n print('FAIL')",
+    "error_type": "wrong_condition",
+    "passed_tests": 4,
+    "failed_tests": 1,
+    "score": 80.0,
+    "test_results": [
+      {
+        "input": "39",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "40",
+        "expected": "PASS",
+        "actual": "FAIL",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "41",
+        "expected": "PASS",
+        "actual": "PASS",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "0",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "100",
+        "expected": "PASS",
+        "actual": "PASS",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nif n>=40:\n print('PASS')\nelse:\n print('FAIL')"
+  },
+  {
+    "sample_id": "S0012",
+    "problem_id": "P004",
+    "problem_family": "eligibility",
+    "description": "Print PASS if marks are at least 40, otherwise FAIL.",
+    "language": "python",
+    "source_code": "n=int(input())\nif n<40:\n print('PASS')\nelse:\n print('FAIL')",
+    "error_type": "wrong_condition",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "39",
+        "expected": "FAIL",
+        "actual": "PASS",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "40",
+        "expected": "PASS",
+        "actual": "FAIL",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "41",
+        "expected": "PASS",
+        "actual": "FAIL",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0",
+        "expected": "FAIL",
+        "actual": "PASS",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "100",
+        "expected": "PASS",
+        "actual": "FAIL",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nif n>=40:\n print('PASS')\nelse:\n print('FAIL')"
+  },
+  {
+    "sample_id": "S0013",
+    "problem_id": "P004",
+    "problem_family": "eligibility",
+    "description": "Print PASS if marks are at least 40, otherwise FAIL.",
+    "language": "python",
+    "source_code": "n=int(input())\nif n>=40:\n print('FAIL')\nelse:\n print('PASS')",
+    "error_type": "wrong_output",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "39",
+        "expected": "FAIL",
+        "actual": "PASS",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "40",
+        "expected": "PASS",
+        "actual": "FAIL",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "41",
+        "expected": "PASS",
+        "actual": "FAIL",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0",
+        "expected": "FAIL",
+        "actual": "PASS",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "100",
+        "expected": "PASS",
+        "actual": "FAIL",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nif n>=40:\n print('PASS')\nelse:\n print('FAIL')"
+  },
+  {
+    "sample_id": "S0014",
+    "problem_id": "P005",
+    "problem_family": "counting",
+    "description": "Count the even integers from 1 to n.",
+    "language": "python",
+    "source_code": "n=int(input())\nc=0\nfor i in range(1,n+1):\n if i%2!=0:\n  c+=1\nprint(c)",
+    "error_type": "wrong_condition",
+    "passed_tests": 3,
+    "failed_tests": 2,
+    "score": 60.0,
+    "test_results": [
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "1",
+        "expected": "0",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "2",
+        "expected": "1",
+        "actual": "1",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "2",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "5",
+        "actual": "5",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nc=0\nfor i in range(1,n+1):\n if i%2==0:\n  c+=1\nprint(c)"
+  },
+  {
+    "sample_id": "S0015",
+    "problem_id": "P005",
+    "problem_family": "counting",
+    "description": "Count the even integers from 1 to n.",
+    "language": "python",
+    "source_code": "n=int(input())\nc=0\nfor i in range(1,n+1):\n if i%2==0:\n  c+=2\nprint(c)",
+    "error_type": "wrong_update",
+    "passed_tests": 2,
+    "failed_tests": 3,
+    "score": 40.0,
+    "test_results": [
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "1",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "2",
+        "expected": "1",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "2",
+        "actual": "4",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "5",
+        "actual": "10",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nc=0\nfor i in range(1,n+1):\n if i%2==0:\n  c+=1\nprint(c)"
+  },
+  {
+    "sample_id": "S0016",
+    "problem_id": "P005",
+    "problem_family": "counting",
+    "description": "Count the even integers from 1 to n.",
+    "language": "python",
+    "source_code": "n=int(input())\nc=1\nfor i in range(1,n+1):\n if i%2==0:\n  c+=1\nprint(c)",
+    "error_type": "wrong_initialization",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "1",
+        "expected": "0",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "2",
+        "expected": "1",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "2",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "5",
+        "actual": "6",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nc=0\nfor i in range(1,n+1):\n if i%2==0:\n  c+=1\nprint(c)"
+  },
+  {
+    "sample_id": "S0017",
+    "problem_id": "P005",
+    "problem_family": "counting",
+    "description": "Count the even integers from 1 to n.",
+    "language": "python",
+    "source_code": "n=int(input())\nc=0\nfor i in range(1,n):\n if i%2==0:\n  c+=1\nprint(c)",
+    "error_type": "off_by_one",
+    "passed_tests": 3,
+    "failed_tests": 2,
+    "score": 60.0,
+    "test_results": [
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "1",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "2",
+        "expected": "1",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "2",
+        "actual": "2",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "5",
+        "actual": "4",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nc=0\nfor i in range(1,n+1):\n if i%2==0:\n  c+=1\nprint(c)"
+  },
+  {
+    "sample_id": "S0018",
+    "problem_id": "P006",
+    "problem_family": "rectangle_area",
+    "description": "Calculate the area of a rectangle.",
+    "language": "python",
+    "source_code": "a,b=map(int,input().split())\nprint(a+b)",
+    "error_type": "wrong_operator",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "2 3",
+        "expected": "6",
+        "actual": "5",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5 4",
+        "expected": "20",
+        "actual": "9",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0 8",
+        "expected": "0",
+        "actual": "8",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "1 9",
+        "expected": "9",
+        "actual": "10",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10 10",
+        "expected": "100",
+        "actual": "20",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "a,b=map(int,input().split())\nprint(a*b)"
+  },
+  {
+    "sample_id": "S0019",
+    "problem_id": "P006",
+    "problem_family": "rectangle_area",
+    "description": "Calculate the area of a rectangle.",
+    "language": "python",
+    "source_code": "a,b=map(int,input().split())\nprint(a-b)",
+    "error_type": "wrong_operator",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "2 3",
+        "expected": "6",
+        "actual": "-1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5 4",
+        "expected": "20",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0 8",
+        "expected": "0",
+        "actual": "-8",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "1 9",
+        "expected": "9",
+        "actual": "-8",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10 10",
+        "expected": "100",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "a,b=map(int,input().split())\nprint(a*b)"
+  },
+  {
+    "sample_id": "S0020",
+    "problem_id": "P006",
+    "problem_family": "rectangle_area",
+    "description": "Calculate the area of a rectangle.",
+    "language": "python",
+    "source_code": "a,b=map(int,input().split())\nprint(a)",
+    "error_type": "wrong_output",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "2 3",
+        "expected": "6",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5 4",
+        "expected": "20",
+        "actual": "5",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0 8",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "1 9",
+        "expected": "9",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10 10",
+        "expected": "100",
+        "actual": "10",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "a,b=map(int,input().split())\nprint(a*b)"
+  },
+  {
+    "sample_id": "S0021",
+    "problem_id": "P007",
+    "problem_family": "maximum_number",
+    "description": "Print the larger of two integers.",
+    "language": "python",
+    "source_code": "a,b=map(int,input().split())\nif a<b:\n print(a)\nelse:\n print(b)",
+    "error_type": "wrong_condition",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "2 5",
+        "expected": "5",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "8 3",
+        "expected": "8",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "-2 -5",
+        "expected": "-2",
+        "actual": "-5",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "4 4",
+        "expected": "4",
+        "actual": "4",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "0 1",
+        "expected": "1",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "a,b=map(int,input().split())\nif a>b:\n print(a)\nelse:\n print(b)"
+  },
+  {
+    "sample_id": "S0022",
+    "problem_id": "P007",
+    "problem_family": "maximum_number",
+    "description": "Print the larger of two integers.",
+    "language": "python",
+    "source_code": "a,b=map(int,input().split())\nif a>b:\n print(b)\nelse:\n print(b)",
+    "error_type": "wrong_output",
+    "passed_tests": 3,
+    "failed_tests": 2,
+    "score": 60.0,
+    "test_results": [
+      {
+        "input": "2 5",
+        "expected": "5",
+        "actual": "5",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "8 3",
+        "expected": "8",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "-2 -5",
+        "expected": "-2",
+        "actual": "-5",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "4 4",
+        "expected": "4",
+        "actual": "4",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "0 1",
+        "expected": "1",
+        "actual": "1",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "a,b=map(int,input().split())\nif a>b:\n print(a)\nelse:\n print(b)"
+  },
+  {
+    "sample_id": "S0023",
+    "problem_id": "P008",
+    "problem_family": "temperature",
+    "description": "Convert Celsius to Fahrenheit using integer inputs.",
+    "language": "python",
+    "source_code": "c=int(input())\nf=c*9/5-32\nprint(f)",
+    "error_type": "wrong_operator",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "0",
+        "expected": "32.0",
+        "actual": "-32.0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "50.0",
+        "actual": "-14.0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "100",
+        "expected": "212.0",
+        "actual": "148.0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "-40",
+        "expected": "-40.0",
+        "actual": "-104.0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "20",
+        "expected": "68.0",
+        "actual": "4.0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "c=int(input())\nf=c*9/5+32\nprint(f)"
+  },
+  {
+    "sample_id": "S0024",
+    "problem_id": "P008",
+    "problem_family": "temperature",
+    "description": "Convert Celsius to Fahrenheit using integer inputs.",
+    "language": "python",
+    "source_code": "c=int(input())\nf=c+9/5+32\nprint(f)",
+    "error_type": "wrong_operator",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "0",
+        "expected": "32.0",
+        "actual": "33.8",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "50.0",
+        "actual": "43.8",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "100",
+        "expected": "212.0",
+        "actual": "133.8",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "-40",
+        "expected": "-40.0",
+        "actual": "-6.200000000000003",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "20",
+        "expected": "68.0",
+        "actual": "53.8",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "c=int(input())\nf=c*9/5+32\nprint(f)"
+  },
+  {
+    "sample_id": "S0025",
+    "problem_id": "P008",
+    "problem_family": "temperature",
+    "description": "Convert Celsius to Fahrenheit using integer inputs.",
+    "language": "python",
+    "source_code": "c=int(input())\nf=c*9/5+32\nprint(c)",
+    "error_type": "wrong_output",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "0",
+        "expected": "32.0",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "50.0",
+        "actual": "10",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "100",
+        "expected": "212.0",
+        "actual": "100",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "-40",
+        "expected": "-40.0",
+        "actual": "-40",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "20",
+        "expected": "68.0",
+        "actual": "20",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "c=int(input())\nf=c*9/5+32\nprint(f)"
+  },
+  {
+    "sample_id": "S0026",
+    "problem_id": "P009",
+    "problem_family": "digit_sum",
+    "description": "Calculate the sum of digits of a non-negative integer.",
+    "language": "python",
+    "source_code": "n=int(input())\ns=1\nwhile n>0:\n s+=n%10\n n//=10\nprint(s)",
+    "error_type": "wrong_initialization",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "123",
+        "expected": "6",
+        "actual": "7",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "999",
+        "expected": "27",
+        "actual": "28",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "105",
+        "expected": "6",
+        "actual": "7",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "42",
+        "expected": "6",
+        "actual": "7",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\ns=0\nwhile n>0:\n s+=n%10\n n//=10\nprint(s)"
+  },
+  {
+    "sample_id": "S0027",
+    "problem_id": "P009",
+    "problem_family": "digit_sum",
+    "description": "Calculate the sum of digits of a non-negative integer.",
+    "language": "python",
+    "source_code": "n=int(input())\ns=0\nwhile n>0:\n s+=1\n n//=10\nprint(s)",
+    "error_type": "wrong_update",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "123",
+        "expected": "6",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "999",
+        "expected": "27",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "105",
+        "expected": "6",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "42",
+        "expected": "6",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\ns=0\nwhile n>0:\n s+=n%10\n n//=10\nprint(s)"
+  },
+  {
+    "sample_id": "S0028",
+    "problem_id": "P009",
+    "problem_family": "digit_sum",
+    "description": "Calculate the sum of digits of a non-negative integer.",
+    "language": "python",
+    "source_code": "n=int(input())\ns=0\nwhile n>9:\n s+=n%10\n n//=10\nprint(s)",
+    "error_type": "wrong_condition",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "123",
+        "expected": "6",
+        "actual": "5",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "999",
+        "expected": "27",
+        "actual": "18",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "105",
+        "expected": "6",
+        "actual": "5",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "42",
+        "expected": "6",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\ns=0\nwhile n>0:\n s+=n%10\n n//=10\nprint(s)"
+  },
+  {
+    "sample_id": "S0029",
+    "problem_id": "P009",
+    "problem_family": "digit_sum",
+    "description": "Calculate the sum of digits of a non-negative integer.",
+    "language": "python",
+    "source_code": "n=int(input())\ns=0\nwhile n>0:\n s*=n%10\n n//=10\nprint(s)",
+    "error_type": "wrong_operator",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "123",
+        "expected": "6",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "999",
+        "expected": "27",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "105",
+        "expected": "6",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "42",
+        "expected": "6",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\ns=0\nwhile n>0:\n s+=n%10\n n//=10\nprint(s)"
+  },
+  {
+    "sample_id": "S0030",
+    "problem_id": "P010",
+    "problem_family": "digit_count",
+    "description": "Count the digits of a positive integer.",
+    "language": "python",
+    "source_code": "n=int(input())\nc=1\nwhile n>0:\n c+=1\n n//=10\nprint(c)",
+    "error_type": "wrong_initialization",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "123",
+        "expected": "3",
+        "actual": "4",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "9999",
+        "expected": "4",
+        "actual": "5",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "2",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "100000",
+        "expected": "6",
+        "actual": "7",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nc=0\nwhile n>0:\n c+=1\n n//=10\nprint(c)"
+  },
+  {
+    "sample_id": "S0031",
+    "problem_id": "P010",
+    "problem_family": "digit_count",
+    "description": "Count the digits of a positive integer.",
+    "language": "python",
+    "source_code": "n=int(input())\nc=0\nwhile n>0:\n c+=2\n n//=10\nprint(c)",
+    "error_type": "wrong_update",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "123",
+        "expected": "3",
+        "actual": "6",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "9999",
+        "expected": "4",
+        "actual": "8",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "2",
+        "actual": "4",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "100000",
+        "expected": "6",
+        "actual": "12",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nc=0\nwhile n>0:\n c+=1\n n//=10\nprint(c)"
+  },
+  {
+    "sample_id": "S0032",
+    "problem_id": "P010",
+    "problem_family": "digit_count",
+    "description": "Count the digits of a positive integer.",
+    "language": "python",
+    "source_code": "n=int(input())\nc=0\nwhile n>9:\n c+=1\n n//=10\nprint(c)",
+    "error_type": "wrong_condition",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "123",
+        "expected": "3",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "9999",
+        "expected": "4",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "2",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "100000",
+        "expected": "6",
+        "actual": "5",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nc=0\nwhile n>0:\n c+=1\n n//=10\nprint(c)"
+  },
+  {
+    "sample_id": "S0033",
+    "problem_id": "P010",
+    "problem_family": "digit_count",
+    "description": "Count the digits of a positive integer.",
+    "language": "python",
+    "source_code": "n=int(input())\nc=0\nwhile n>0:\n c+=1\n n//=10\nprint(n)",
+    "error_type": "wrong_output",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "123",
+        "expected": "3",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "9999",
+        "expected": "4",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "2",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "100000",
+        "expected": "6",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nc=0\nwhile n>0:\n c+=1\n n//=10\nprint(c)"
+  },
+  {
+    "sample_id": "S0034",
+    "problem_id": "P011",
+    "problem_family": "reverse_number",
+    "description": "Reverse the digits of a non-negative integer.",
+    "language": "python",
+    "source_code": "n=int(input())\nr=1\nwhile n>0:\n r=r*10+n%10\n n//=10\nprint(r)",
+    "error_type": "wrong_initialization",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "123",
+        "expected": "321",
+        "actual": "1321",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "100",
+        "expected": "1",
+        "actual": "1001",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "9",
+        "expected": "9",
+        "actual": "19",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "502",
+        "expected": "205",
+        "actual": "1205",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nr=0\nwhile n>0:\n r=r*10+n%10\n n//=10\nprint(r)"
+  },
+  {
+    "sample_id": "S0035",
+    "problem_id": "P011",
+    "problem_family": "reverse_number",
+    "description": "Reverse the digits of a non-negative integer.",
+    "language": "python",
+    "source_code": "n=int(input())\nr=0\nwhile n>0:\n r=r+10+n%10\n n//=10\nprint(r)",
+    "error_type": "wrong_operator",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "123",
+        "expected": "321",
+        "actual": "36",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "100",
+        "expected": "1",
+        "actual": "31",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "9",
+        "expected": "9",
+        "actual": "19",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "502",
+        "expected": "205",
+        "actual": "37",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nr=0\nwhile n>0:\n r=r*10+n%10\n n//=10\nprint(r)"
+  },
+  {
+    "sample_id": "S0036",
+    "problem_id": "P011",
+    "problem_family": "reverse_number",
+    "description": "Reverse the digits of a non-negative integer.",
+    "language": "python",
+    "source_code": "n=int(input())\nr=0\nwhile n>9:\n r=r*10+n%10\n n//=10\nprint(r)",
+    "error_type": "wrong_condition",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "123",
+        "expected": "321",
+        "actual": "32",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "100",
+        "expected": "1",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "9",
+        "expected": "9",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "502",
+        "expected": "205",
+        "actual": "20",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nr=0\nwhile n>0:\n r=r*10+n%10\n n//=10\nprint(r)"
+  },
+  {
+    "sample_id": "S0037",
+    "problem_id": "P011",
+    "problem_family": "reverse_number",
+    "description": "Reverse the digits of a non-negative integer.",
+    "language": "python",
+    "source_code": "n=int(input())\nr=0\nwhile n>0:\n r=r*10+n%10\n n//=10\nprint(n)",
+    "error_type": "wrong_output",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "123",
+        "expected": "321",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "100",
+        "expected": "1",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "9",
+        "expected": "9",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "502",
+        "expected": "205",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nr=0\nwhile n>0:\n r=r*10+n%10\n n//=10\nprint(r)"
+  },
+  {
+    "sample_id": "S0038",
+    "problem_id": "P012",
+    "problem_family": "list_sum",
+    "description": "Calculate the sum of all integers in a list.",
+    "language": "python",
+    "source_code": "a=list(map(int,input().split()))\ns=1\nfor i in range(len(a)):\n s+=a[i]\nprint(s)",
+    "error_type": "wrong_initialization",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "1 2 3",
+        "expected": "6",
+        "actual": "7",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "5",
+        "actual": "6",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "-2 2",
+        "expected": "0",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0 0",
+        "expected": "0",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "4 5 6",
+        "expected": "15",
+        "actual": "16",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "a=list(map(int,input().split()))\ns=0\nfor i in range(len(a)):\n s+=a[i]\nprint(s)"
+  },
+  {
+    "sample_id": "S0039",
+    "problem_id": "P012",
+    "problem_family": "list_sum",
+    "description": "Calculate the sum of all integers in a list.",
+    "language": "python",
+    "source_code": "a=list(map(int,input().split()))\ns=0\nfor i in range(len(a)-1):\n s+=a[i]\nprint(s)",
+    "error_type": "off_by_one",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "1 2 3",
+        "expected": "6",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "5",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "-2 2",
+        "expected": "0",
+        "actual": "-2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0 0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "4 5 6",
+        "expected": "15",
+        "actual": "9",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "a=list(map(int,input().split()))\ns=0\nfor i in range(len(a)):\n s+=a[i]\nprint(s)"
+  },
+  {
+    "sample_id": "S0040",
+    "problem_id": "P012",
+    "problem_family": "list_sum",
+    "description": "Calculate the sum of all integers in a list.",
+    "language": "python",
+    "source_code": "a=list(map(int,input().split()))\ns=0\nfor i in range(len(a)):\n s+=1\nprint(s)",
+    "error_type": "wrong_update",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "1 2 3",
+        "expected": "6",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "5",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "-2 2",
+        "expected": "0",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0 0",
+        "expected": "0",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "4 5 6",
+        "expected": "15",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "a=list(map(int,input().split()))\ns=0\nfor i in range(len(a)):\n s+=a[i]\nprint(s)"
+  },
+  {
+    "sample_id": "S0041",
+    "problem_id": "P012",
+    "problem_family": "list_sum",
+    "description": "Calculate the sum of all integers in a list.",
+    "language": "python",
+    "source_code": "a=list(map(int,input().split()))\ns=0\nfor i in range(len(a)):\n s-=a[i]\nprint(s)",
+    "error_type": "wrong_operator",
+    "passed_tests": 2,
+    "failed_tests": 3,
+    "score": 40.0,
+    "test_results": [
+      {
+        "input": "1 2 3",
+        "expected": "6",
+        "actual": "-6",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "5",
+        "actual": "-5",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "-2 2",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "0 0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "4 5 6",
+        "expected": "15",
+        "actual": "-15",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "a=list(map(int,input().split()))\ns=0\nfor i in range(len(a)):\n s+=a[i]\nprint(s)"
+  },
+  {
+    "sample_id": "S0042",
+    "problem_id": "P013",
+    "problem_family": "positive_count",
+    "description": "Count positive integers in a list.",
+    "language": "python",
+    "source_code": "a=list(map(int,input().split()))\nc=0\nfor x in a:\n if x>=0:\n  c+=1\nprint(c)",
+    "error_type": "wrong_condition",
+    "passed_tests": 3,
+    "failed_tests": 2,
+    "score": 60.0,
+    "test_results": [
+      {
+        "input": "1 -2 3",
+        "expected": "2",
+        "actual": "2",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "0 0",
+        "expected": "0",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "-5 -2",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "1 2 3",
+        "expected": "3",
+        "actual": "3",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "0 1",
+        "expected": "1",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "a=list(map(int,input().split()))\nc=0\nfor x in a:\n if x>0:\n  c+=1\nprint(c)"
+  },
+  {
+    "sample_id": "S0043",
+    "problem_id": "P013",
+    "problem_family": "positive_count",
+    "description": "Count positive integers in a list.",
+    "language": "python",
+    "source_code": "a=list(map(int,input().split()))\nc=0\nfor x in a:\n if x<0:\n  c+=1\nprint(c)",
+    "error_type": "wrong_condition",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "1 -2 3",
+        "expected": "2",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0 0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "-5 -2",
+        "expected": "0",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "1 2 3",
+        "expected": "3",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0 1",
+        "expected": "1",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "a=list(map(int,input().split()))\nc=0\nfor x in a:\n if x>0:\n  c+=1\nprint(c)"
+  },
+  {
+    "sample_id": "S0044",
+    "problem_id": "P013",
+    "problem_family": "positive_count",
+    "description": "Count positive integers in a list.",
+    "language": "python",
+    "source_code": "a=list(map(int,input().split()))\nc=1\nfor x in a:\n if x>0:\n  c+=1\nprint(c)",
+    "error_type": "wrong_initialization",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "1 -2 3",
+        "expected": "2",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0 0",
+        "expected": "0",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "-5 -2",
+        "expected": "0",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "1 2 3",
+        "expected": "3",
+        "actual": "4",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0 1",
+        "expected": "1",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "a=list(map(int,input().split()))\nc=0\nfor x in a:\n if x>0:\n  c+=1\nprint(c)"
+  },
+  {
+    "sample_id": "S0045",
+    "problem_id": "P013",
+    "problem_family": "positive_count",
+    "description": "Count positive integers in a list.",
+    "language": "python",
+    "source_code": "a=list(map(int,input().split()))\nc=0\nfor x in a:\n if x>0:\n  c+=2\nprint(c)",
+    "error_type": "wrong_update",
+    "passed_tests": 2,
+    "failed_tests": 3,
+    "score": 40.0,
+    "test_results": [
+      {
+        "input": "1 -2 3",
+        "expected": "2",
+        "actual": "4",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0 0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "-5 -2",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "1 2 3",
+        "expected": "3",
+        "actual": "6",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "0 1",
+        "expected": "1",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "a=list(map(int,input().split()))\nc=0\nfor x in a:\n if x>0:\n  c+=1\nprint(c)"
+  },
+  {
+    "sample_id": "S0046",
+    "problem_id": "P014",
+    "problem_family": "list_maximum",
+    "description": "Find the maximum value in a non-empty list.",
+    "language": "python",
+    "source_code": "a=list(map(int,input().split()))\nm=0\nfor i in range(1,len(a)):\n if a[i]>m:\n  m=a[i]\nprint(m)",
+    "error_type": "wrong_initialization",
+    "passed_tests": 2,
+    "failed_tests": 3,
+    "score": 40.0,
+    "test_results": [
+      {
+        "input": "1 2 3",
+        "expected": "3",
+        "actual": "3",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "-5 -2 -8",
+        "expected": "-2",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "9 4 1",
+        "expected": "9",
+        "actual": "4",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "6",
+        "expected": "6",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "2 8",
+        "expected": "8",
+        "actual": "8",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "a=list(map(int,input().split()))\nm=a[0]\nfor i in range(1,len(a)):\n if a[i]>m:\n  m=a[i]\nprint(m)"
+  },
+  {
+    "sample_id": "S0047",
+    "problem_id": "P014",
+    "problem_family": "list_maximum",
+    "description": "Find the maximum value in a non-empty list.",
+    "language": "python",
+    "source_code": "a=list(map(int,input().split()))\nm=a[0]\nfor i in range(1,len(a)):\n if a[i]<m:\n  m=a[i]\nprint(m)",
+    "error_type": "wrong_condition",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "1 2 3",
+        "expected": "3",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "-5 -2 -8",
+        "expected": "-2",
+        "actual": "-8",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "9 4 1",
+        "expected": "9",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "6",
+        "expected": "6",
+        "actual": "6",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "2 8",
+        "expected": "8",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "a=list(map(int,input().split()))\nm=a[0]\nfor i in range(1,len(a)):\n if a[i]>m:\n  m=a[i]\nprint(m)"
+  },
+  {
+    "sample_id": "S0048",
+    "problem_id": "P014",
+    "problem_family": "list_maximum",
+    "description": "Find the maximum value in a non-empty list.",
+    "language": "python",
+    "source_code": "a=list(map(int,input().split()))\nm=a[0]\nfor i in range(1,len(a)-1):\n if a[i]>m:\n  m=a[i]\nprint(m)",
+    "error_type": "off_by_one",
+    "passed_tests": 3,
+    "failed_tests": 2,
+    "score": 60.0,
+    "test_results": [
+      {
+        "input": "1 2 3",
+        "expected": "3",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "-5 -2 -8",
+        "expected": "-2",
+        "actual": "-2",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "9 4 1",
+        "expected": "9",
+        "actual": "9",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "6",
+        "expected": "6",
+        "actual": "6",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "2 8",
+        "expected": "8",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "a=list(map(int,input().split()))\nm=a[0]\nfor i in range(1,len(a)):\n if a[i]>m:\n  m=a[i]\nprint(m)"
+  },
+  {
+    "sample_id": "S0049",
+    "problem_id": "P014",
+    "problem_family": "list_maximum",
+    "description": "Find the maximum value in a non-empty list.",
+    "language": "python",
+    "source_code": "a=list(map(int,input().split()))\nm=a[0]\nfor i in range(1,len(a)):\n if a[i]>m:\n  m=a[i]\nprint(a[0])",
+    "error_type": "wrong_output",
+    "passed_tests": 2,
+    "failed_tests": 3,
+    "score": 40.0,
+    "test_results": [
+      {
+        "input": "1 2 3",
+        "expected": "3",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "-5 -2 -8",
+        "expected": "-2",
+        "actual": "-5",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "9 4 1",
+        "expected": "9",
+        "actual": "9",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "6",
+        "expected": "6",
+        "actual": "6",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "2 8",
+        "expected": "8",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "a=list(map(int,input().split()))\nm=a[0]\nfor i in range(1,len(a)):\n if a[i]>m:\n  m=a[i]\nprint(m)"
+  },
+  {
+    "sample_id": "S0050",
+    "problem_id": "P015",
+    "problem_family": "vowel_count",
+    "description": "Count lowercase English vowels in a string.",
+    "language": "python",
+    "source_code": "s=input()\nc=0\nfor i in range(len(s)):\n if s[i] not in 'aeiou':\n  c+=1\nprint(c)",
+    "error_type": "wrong_condition",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "hello",
+        "expected": "2",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "aeiou",
+        "expected": "5",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "xyz",
+        "expected": "0",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "a",
+        "expected": "1",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "code",
+        "expected": "2",
+        "actual": "2",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "s=input()\nc=0\nfor i in range(len(s)):\n if s[i] in 'aeiou':\n  c+=1\nprint(c)"
+  },
+  {
+    "sample_id": "S0051",
+    "problem_id": "P015",
+    "problem_family": "vowel_count",
+    "description": "Count lowercase English vowels in a string.",
+    "language": "python",
+    "source_code": "s=input()\nc=1\nfor i in range(len(s)):\n if s[i] in 'aeiou':\n  c+=1\nprint(c)",
+    "error_type": "wrong_initialization",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "hello",
+        "expected": "2",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "aeiou",
+        "expected": "5",
+        "actual": "6",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "xyz",
+        "expected": "0",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "a",
+        "expected": "1",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "code",
+        "expected": "2",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "s=input()\nc=0\nfor i in range(len(s)):\n if s[i] in 'aeiou':\n  c+=1\nprint(c)"
+  },
+  {
+    "sample_id": "S0052",
+    "problem_id": "P015",
+    "problem_family": "vowel_count",
+    "description": "Count lowercase English vowels in a string.",
+    "language": "python",
+    "source_code": "s=input()\nc=0\nfor i in range(len(s)):\n if s[i] in 'aeiou':\n  c+=2\nprint(c)",
+    "error_type": "wrong_update",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "hello",
+        "expected": "2",
+        "actual": "4",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "aeiou",
+        "expected": "5",
+        "actual": "10",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "xyz",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "a",
+        "expected": "1",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "code",
+        "expected": "2",
+        "actual": "4",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "s=input()\nc=0\nfor i in range(len(s)):\n if s[i] in 'aeiou':\n  c+=1\nprint(c)"
+  },
+  {
+    "sample_id": "S0053",
+    "problem_id": "P015",
+    "problem_family": "vowel_count",
+    "description": "Count lowercase English vowels in a string.",
+    "language": "python",
+    "source_code": "s=input()\nc=0\nfor i in range(len(s)-1):\n if s[i] in 'aeiou':\n  c+=1\nprint(c)",
+    "error_type": "off_by_one",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "hello",
+        "expected": "2",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "aeiou",
+        "expected": "5",
+        "actual": "4",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "xyz",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "a",
+        "expected": "1",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "code",
+        "expected": "2",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "s=input()\nc=0\nfor i in range(len(s)):\n if s[i] in 'aeiou':\n  c+=1\nprint(c)"
+  },
+  {
+    "sample_id": "S0054",
+    "problem_id": "P016",
+    "problem_family": "reverse_string",
+    "description": "Reverse an input string.",
+    "language": "python",
+    "source_code": "s=input()\nr='x'\nfor i in range(len(s)):\n r=s[i]+r\nprint(r)",
+    "error_type": "wrong_initialization",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "hello",
+        "expected": "olleh",
+        "actual": "ollehx",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "abc",
+        "expected": "cba",
+        "actual": "cbax",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "a",
+        "expected": "a",
+        "actual": "ax",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "python",
+        "expected": "nohtyp",
+        "actual": "nohtypx",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "level",
+        "expected": "level",
+        "actual": "levelx",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "s=input()\nr=''\nfor i in range(len(s)):\n r=s[i]+r\nprint(r)"
+  },
+  {
+    "sample_id": "S0055",
+    "problem_id": "P016",
+    "problem_family": "reverse_string",
+    "description": "Reverse an input string.",
+    "language": "python",
+    "source_code": "s=input()\nr=''\nfor i in range(len(s)):\n r=r+s[i]\nprint(r)",
+    "error_type": "wrong_update",
+    "passed_tests": 2,
+    "failed_tests": 3,
+    "score": 40.0,
+    "test_results": [
+      {
+        "input": "hello",
+        "expected": "olleh",
+        "actual": "hello",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "abc",
+        "expected": "cba",
+        "actual": "abc",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "a",
+        "expected": "a",
+        "actual": "a",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "python",
+        "expected": "nohtyp",
+        "actual": "python",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "level",
+        "expected": "level",
+        "actual": "level",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "s=input()\nr=''\nfor i in range(len(s)):\n r=s[i]+r\nprint(r)"
+  },
+  {
+    "sample_id": "S0056",
+    "problem_id": "P016",
+    "problem_family": "reverse_string",
+    "description": "Reverse an input string.",
+    "language": "python",
+    "source_code": "s=input()\nr=''\nfor i in range(len(s)-1):\n r=s[i]+r\nprint(r)",
+    "error_type": "off_by_one",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "hello",
+        "expected": "olleh",
+        "actual": "lleh",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "abc",
+        "expected": "cba",
+        "actual": "ba",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "a",
+        "expected": "a",
+        "actual": "",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "python",
+        "expected": "nohtyp",
+        "actual": "ohtyp",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "level",
+        "expected": "level",
+        "actual": "evel",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "s=input()\nr=''\nfor i in range(len(s)):\n r=s[i]+r\nprint(r)"
+  },
+  {
+    "sample_id": "S0057",
+    "problem_id": "P016",
+    "problem_family": "reverse_string",
+    "description": "Reverse an input string.",
+    "language": "python",
+    "source_code": "s=input()\nr=''\nfor i in range(len(s)):\n r=s[i]+r\nprint(s)",
+    "error_type": "wrong_output",
+    "passed_tests": 2,
+    "failed_tests": 3,
+    "score": 40.0,
+    "test_results": [
+      {
+        "input": "hello",
+        "expected": "olleh",
+        "actual": "hello",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "abc",
+        "expected": "cba",
+        "actual": "abc",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "a",
+        "expected": "a",
+        "actual": "a",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "python",
+        "expected": "nohtyp",
+        "actual": "python",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "level",
+        "expected": "level",
+        "actual": "level",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "s=input()\nr=''\nfor i in range(len(s)):\n r=s[i]+r\nprint(r)"
+  },
+  {
+    "sample_id": "S0058",
+    "problem_id": "P017",
+    "problem_family": "cube_function",
+    "description": "Use a function to calculate the cube of an integer.",
+    "language": "python",
+    "source_code": "def cube(n):\n return n+n+n\nx=int(input())\nprint(cube(x))",
+    "error_type": "wrong_operator",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "2",
+        "expected": "8",
+        "actual": "6",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "-3",
+        "expected": "-27",
+        "actual": "-9",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "125",
+        "actual": "15",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "def cube(n):\n return n*n*n\nx=int(input())\nprint(cube(x))"
+  },
+  {
+    "sample_id": "S0059",
+    "problem_id": "P017",
+    "problem_family": "cube_function",
+    "description": "Use a function to calculate the cube of an integer.",
+    "language": "python",
+    "source_code": "def cube(n):\n return n\nx=int(input())\nprint(cube(x))",
+    "error_type": "wrong_output",
+    "passed_tests": 2,
+    "failed_tests": 3,
+    "score": 40.0,
+    "test_results": [
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "1",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "2",
+        "expected": "8",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "-3",
+        "expected": "-27",
+        "actual": "-3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "125",
+        "actual": "5",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "def cube(n):\n return n*n*n\nx=int(input())\nprint(cube(x))"
+  },
+  {
+    "sample_id": "S0060",
+    "problem_id": "P018",
+    "problem_family": "sum_of_squares",
+    "description": "Calculate the sum of squares from 1 to n.",
+    "language": "python",
+    "source_code": "n=int(input())\ns=1\nfor i in range(1,n+1):\n s+=i*i\nprint(s)",
+    "error_type": "wrong_initialization",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "3",
+        "expected": "14",
+        "actual": "15",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "55",
+        "actual": "56",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "385",
+        "actual": "386",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\ns=0\nfor i in range(1,n+1):\n s+=i*i\nprint(s)"
+  },
+  {
+    "sample_id": "S0061",
+    "problem_id": "P018",
+    "problem_family": "sum_of_squares",
+    "description": "Calculate the sum of squares from 1 to n.",
+    "language": "python",
+    "source_code": "n=int(input())\ns=0\nfor i in range(1,n):\n s+=i*i\nprint(s)",
+    "error_type": "off_by_one",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "3",
+        "expected": "14",
+        "actual": "5",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "55",
+        "actual": "30",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "385",
+        "actual": "285",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\ns=0\nfor i in range(1,n+1):\n s+=i*i\nprint(s)"
+  },
+  {
+    "sample_id": "S0062",
+    "problem_id": "P018",
+    "problem_family": "sum_of_squares",
+    "description": "Calculate the sum of squares from 1 to n.",
+    "language": "python",
+    "source_code": "n=int(input())\ns=0\nfor i in range(1,n+1):\n s+=i\nprint(s)",
+    "error_type": "wrong_update",
+    "passed_tests": 2,
+    "failed_tests": 3,
+    "score": 40.0,
+    "test_results": [
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "1",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "3",
+        "expected": "14",
+        "actual": "6",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "55",
+        "actual": "15",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "385",
+        "actual": "55",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\ns=0\nfor i in range(1,n+1):\n s+=i*i\nprint(s)"
+  },
+  {
+    "sample_id": "S0063",
+    "problem_id": "P018",
+    "problem_family": "sum_of_squares",
+    "description": "Calculate the sum of squares from 1 to n.",
+    "language": "python",
+    "source_code": "n=int(input())\ns=0\nfor i in range(1,n+1):\n s+=i+i\nprint(s)",
+    "error_type": "wrong_operator",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "0",
+        "expected": "0",
+        "actual": "0",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "3",
+        "expected": "14",
+        "actual": "12",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "5",
+        "expected": "55",
+        "actual": "30",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "10",
+        "expected": "385",
+        "actual": "110",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\ns=0\nfor i in range(1,n+1):\n s+=i*i\nprint(s)"
+  },
+  {
+    "sample_id": "S0064",
+    "problem_id": "P019",
+    "problem_family": "divisor_count",
+    "description": "Count positive divisors of a positive integer.",
+    "language": "python",
+    "source_code": "n=int(input())\nc=0\nfor i in range(1,n):\n if n%i==0:\n  c+=1\nprint(c)",
+    "error_type": "off_by_one",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "6",
+        "expected": "4",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "7",
+        "expected": "2",
+        "actual": "1",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "12",
+        "expected": "6",
+        "actual": "5",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "16",
+        "expected": "5",
+        "actual": "4",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nc=0\nfor i in range(1,n+1):\n if n%i==0:\n  c+=1\nprint(c)"
+  },
+  {
+    "sample_id": "S0065",
+    "problem_id": "P019",
+    "problem_family": "divisor_count",
+    "description": "Count positive divisors of a positive integer.",
+    "language": "python",
+    "source_code": "n=int(input())\nc=0\nfor i in range(1,n+1):\n if n%i!=0:\n  c+=1\nprint(c)",
+    "error_type": "wrong_condition",
+    "passed_tests": 1,
+    "failed_tests": 4,
+    "score": 20.0,
+    "test_results": [
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "0",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "6",
+        "expected": "4",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "7",
+        "expected": "2",
+        "actual": "5",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "12",
+        "expected": "6",
+        "actual": "6",
+        "executed": true,
+        "passed": true,
+        "stderr": ""
+      },
+      {
+        "input": "16",
+        "expected": "5",
+        "actual": "11",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nc=0\nfor i in range(1,n+1):\n if n%i==0:\n  c+=1\nprint(c)"
+  },
+  {
+    "sample_id": "S0066",
+    "problem_id": "P019",
+    "problem_family": "divisor_count",
+    "description": "Count positive divisors of a positive integer.",
+    "language": "python",
+    "source_code": "n=int(input())\nc=1\nfor i in range(1,n+1):\n if n%i==0:\n  c+=1\nprint(c)",
+    "error_type": "wrong_initialization",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "6",
+        "expected": "4",
+        "actual": "5",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "7",
+        "expected": "2",
+        "actual": "3",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "12",
+        "expected": "6",
+        "actual": "7",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "16",
+        "expected": "5",
+        "actual": "6",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nc=0\nfor i in range(1,n+1):\n if n%i==0:\n  c+=1\nprint(c)"
+  },
+  {
+    "sample_id": "S0067",
+    "problem_id": "P019",
+    "problem_family": "divisor_count",
+    "description": "Count positive divisors of a positive integer.",
+    "language": "python",
+    "source_code": "n=int(input())\nc=0\nfor i in range(1,n+1):\n if n%i==0:\n  c+=2\nprint(c)",
+    "error_type": "wrong_update",
+    "passed_tests": 0,
+    "failed_tests": 5,
+    "score": 0.0,
+    "test_results": [
+      {
+        "input": "1",
+        "expected": "1",
+        "actual": "2",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "6",
+        "expected": "4",
+        "actual": "8",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "7",
+        "expected": "2",
+        "actual": "4",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "12",
+        "expected": "6",
+        "actual": "12",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      },
+      {
+        "input": "16",
+        "expected": "5",
+        "actual": "10",
+        "executed": true,
+        "passed": false,
+        "stderr": ""
+      }
+    ],
+    "reference_code": "n=int(input())\nc=0\nfor i in range(1,n+1):\n if n%i==0:\n  c+=1\nprint(c)"
+  }
+]

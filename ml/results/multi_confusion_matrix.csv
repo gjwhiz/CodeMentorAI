@@ -1,0 +1,7 @@
+,off_by_one,wrong_condition,wrong_initialization,wrong_operator,wrong_output,wrong_update
+off_by_one,19,0,0,0,5,0
+wrong_condition,0,33,0,0,3,0
+wrong_initialization,0,0,50,0,0,0
+wrong_operator,0,0,0,83,0,0
+wrong_output,0,0,0,0,84,0
+wrong_update,0,0,0,1,0,59

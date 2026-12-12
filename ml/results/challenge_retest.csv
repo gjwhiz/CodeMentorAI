@@ -1,0 +1,13 @@
+problem,expected,prediction,rule_prediction,prediction_score,reference_similarity,accepted
+square,wrong_operator,wrong_operator,wrong_operator,0.5660556178879645,0.8977883545695481,False
+rectangle_area,wrong_operator,wrong_operator,wrong_operator,0.7420514472139061,0.7702587170940263,False
+summation,off_by_one,wrong_condition,wrong_condition,0.9994859191797135,0.9785903466799466,True
+list_sum,off_by_one,off_by_one,off_by_one,0.5480645980413325,0.9314367294905368,False
+eligibility,wrong_condition,wrong_condition,wrong_condition,0.9986542539892413,0.9701671802700894,True
+maximum_number,wrong_condition,wrong_condition,wrong_condition,0.6479121413832939,0.7469410800232719,False
+factorial,wrong_initialization,wrong_initialization,wrong_initialization,0.9923630532723754,0.9995468277945618,True
+list_sum,wrong_initialization,wrong_initialization,wrong_initialization,0.9923630532723754,0.9995821727019498,True
+positive_count,wrong_update,off_by_one,wrong_initialization,0.37014353587823673,0.9185392987654963,False
+vowel_count,wrong_update,wrong_update,wrong_initialization,0.3619718248874871,0.892719782145952,False
+reverse_number,wrong_output,wrong_output,wrong_output,0.5875958631084897,0.8250657852670513,False
+cube_function,wrong_output,wrong_operator,wrong_operator,0.44880591363759476,0.8171140611439118,False

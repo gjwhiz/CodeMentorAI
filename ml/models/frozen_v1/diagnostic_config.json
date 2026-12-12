@@ -1,0 +1,19 @@
+{
+    "model_file": "multi_candidate.joblib",
+    "feature_config": "multi_candidate_features.json",
+    "algorithm": "Random Forest",
+    "version": "0.1.0",
+    "status": "candidate_pending_independent_validation",
+    "language": "python",
+    "prediction_threshold": 0.50,
+    "reference_similarity_threshold": 0.70,
+    "category_map": {
+        "off_by_one": "control_flow",
+        "wrong_condition": "control_flow",
+        "wrong_operator": "arithmetic",
+        "wrong_initialization": "initialization",
+        "wrong_update": "variable_update",
+        "wrong_output": "output_return"
+    },
+    "fallback": "unknown"
+}

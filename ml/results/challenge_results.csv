@@ -1,0 +1,13 @@
+problem,expected,ml_prediction,rule_prediction,probability_score,passed_tests
+square,wrong_operator,wrong_operator,wrong_operator,0.45,1
+rectangle_area,wrong_operator,wrong_operator,wrong_operator,0.58,0
+summation,off_by_one,wrong_output,wrong_condition,0.245,1
+list_sum,off_by_one,wrong_update,wrong_initialization,0.5239071038251366,1
+eligibility,wrong_condition,wrong_condition,wrong_condition,0.5,4
+maximum_number,wrong_condition,wrong_condition,wrong_condition,0.51,1
+factorial,wrong_initialization,wrong_operator,wrong_condition,0.26,0
+list_sum,wrong_initialization,wrong_update,wrong_initialization,0.415,0
+positive_count,wrong_update,off_by_one,wrong_condition,0.275,2
+vowel_count,wrong_update,wrong_update,wrong_condition,0.27,1
+reverse_number,wrong_output,wrong_output,wrong_condition,0.26,2
+cube_function,wrong_output,wrong_operator,wrong_operator,0.425,2

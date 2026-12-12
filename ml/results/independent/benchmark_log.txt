@@ -1,0 +1,277 @@
+============================================================
+FROZEN MODEL BENCHMARK EVALUATION
+Model: Random Forest
+Feature set: Structural
+Features: 34
+Submissions: 70
+Prediction threshold: 0.5
+Similarity threshold: 0.7
+
+[1/70] simple_interest | Expected: arithmetic | Tests: 6/7
+Displayed: arithmetic
+
+[2/70] simple_interest | Expected: arithmetic | Tests: 2/7
+Displayed: initialization
+
+[3/70] list_average | Expected: arithmetic | Tests: 4/7
+Displayed: arithmetic
+
+[4/70] list_average | Expected: arithmetic | Tests: 1/7
+Displayed: control_flow
+
+[5/70] integer_power | Expected: arithmetic | Tests: 1/7
+Displayed: arithmetic
+
+[6/70] leap_year | Expected: arithmetic | Tests: 7/7
+Displayed: correct
+INVALID: erroneous_sample_passed_all_tests
+
+[7/70] fibonacci | Expected: arithmetic | Tests: 4/7
+Displayed: arithmetic
+
+[8/70] gcd | Expected: arithmetic | Tests: 3/7
+Displayed: arithmetic
+
+[9/70] prime_number | Expected: arithmetic | Tests: 4/7
+Displayed: arithmetic
+
+[10/70] palindrome | Expected: arithmetic | Tests: 4/7
+Displayed: unknown
+
+[11/70] fibonacci | Expected: control_flow | Tests: 1/7
+Displayed: control_flow
+
+[12/70] integer_power | Expected: control_flow | Tests: 2/7
+Displayed: unknown
+
+[13/70] prime_number | Expected: control_flow | Tests: 5/7
+Displayed: control_flow
+
+[14/70] leap_year | Expected: control_flow | Tests: 5/7
+Displayed: output_return
+
+[15/70] character_frequency | Expected: control_flow | Tests: 2/7
+Displayed: control_flow
+
+[16/70] palindrome | Expected: control_flow | Tests: 0/7
+Displayed: control_flow
+
+[17/70] gcd | Expected: control_flow | Tests: 6/7
+Displayed: control_flow
+
+[18/70] second_largest | Expected: control_flow | Tests: 0/7
+Displayed: control_flow
+
+[19/70] list_average | Expected: control_flow | Tests: 0/7
+Displayed: unknown
+
+[20/70] simple_interest | Expected: control_flow | Tests: 5/7
+Displayed: unknown
+
+[21/70] fibonacci | Expected: initialization | Tests: 1/7
+Displayed: initialization
+
+[22/70] fibonacci | Expected: initialization | Tests: 1/7
+Displayed: initialization
+
+[23/70] integer_power | Expected: initialization | Tests: 1/7
+Displayed: initialization
+
+[24/70] integer_power | Expected: initialization | Tests: 1/7
+Displayed: initialization
+
+[25/70] character_frequency | Expected: initialization | Tests: 0/7
+Displayed: initialization
+
+[26/70] character_frequency | Expected: initialization | Tests: 0/7
+Displayed: initialization
+
+[27/70] list_average | Expected: initialization | Tests: 0/7
+Displayed: initialization
+
+[28/70] prime_number | Expected: initialization | Tests: 5/7
+Displayed: initialization
+
+[29/70] palindrome | Expected: initialization | Tests: 3/7
+Displayed: unknown
+
+[30/70] simple_interest | Expected: initialization | Tests: 0/7
+Displayed: unknown
+
+[31/70] character_frequency | Expected: variable_update | Tests: 3/7
+Displayed: variable_update
+
+[32/70] character_frequency | Expected: variable_update | Tests: 3/7
+Displayed: unknown
+
+[33/70] list_average | Expected: variable_update | Tests: 1/7
+Displayed: unknown
+
+[34/70] list_average | Expected: variable_update | Tests: 1/7
+Displayed: unknown
+
+[35/70] fibonacci | Expected: variable_update | Tests: 2/7
+Displayed: unknown
+
+[36/70] fibonacci | Expected: variable_update | Tests: 3/7
+Displayed: unknown
+
+[37/70] integer_power | Expected: variable_update | Tests: 3/7
+Displayed: unknown
+
+[38/70] integer_power | Expected: variable_update | Tests: 3/7
+Displayed: variable_update
+
+[39/70] prime_number | Expected: variable_update | Tests: 4/7
+Displayed: variable_update
+
+[40/70] simple_interest | Expected: variable_update | Tests: 4/7
+Displayed: unknown
+
+[41/70] simple_interest | Expected: output_return | Tests: 0/7
+Displayed: output_return
+
+[42/70] fibonacci | Expected: output_return | Tests: 1/7
+Displayed: output_return
+
+[43/70] gcd | Expected: output_return | Tests: 0/7
+Displayed: output_return
+
+[44/70] second_largest | Expected: output_return | Tests: 0/7
+Displayed: unknown
+
+[45/70] character_frequency | Expected: output_return | Tests: 0/7
+Displayed: output_return
+
+[46/70] list_average | Expected: output_return | Tests: 2/7
+Displayed: unknown
+
+[47/70] integer_power | Expected: output_return | Tests: 2/7
+Displayed: output_return
+
+[48/70] prime_number | Expected: output_return | Tests: 0/7
+Displayed: output_return
+
+[49/70] palindrome | Expected: output_return | Tests: 0/7
+Displayed: output_return
+
+[50/70] leap_year | Expected: output_return | Tests: 0/7
+Displayed: output_return
+
+[51/70] simple_interest | Expected: correct | Tests: 7/7
+Displayed: correct
+
+[52/70] second_largest | Expected: correct | Tests: 7/7
+Displayed: correct
+
+[53/70] leap_year | Expected: correct | Tests: 7/7
+Displayed: correct
+
+[54/70] fibonacci | Expected: correct | Tests: 7/7
+Displayed: correct
+
+[55/70] gcd | Expected: correct | Tests: 7/7
+Displayed: correct
+
+[56/70] character_frequency | Expected: correct | Tests: 7/7
+Displayed: correct
+
+[57/70] prime_number | Expected: correct | Tests: 7/7
+Displayed: correct
+
+[58/70] list_average | Expected: correct | Tests: 7/7
+Displayed: correct
+
+[59/70] palindrome | Expected: correct | Tests: 7/7
+Displayed: correct
+
+[60/70] integer_power | Expected: correct | Tests: 7/7
+Displayed: correct
+
+[61/70] simple_interest | Expected: unknown | Tests: 2/7
+Displayed: control_flow
+
+[62/70] second_largest | Expected: unknown | Tests: 4/7
+Displayed: output_return
+
+[63/70] leap_year | Expected: unknown | Tests: 4/7
+Displayed: unknown
+
+[64/70] fibonacci | Expected: unknown | Tests: 3/7
+Displayed: unknown
+
+[65/70] gcd | Expected: unknown | Tests: 1/7
+Displayed: unknown
+
+[66/70] character_frequency | Expected: unknown | Tests: 6/7
+Displayed: unknown
+
+[67/70] prime_number | Expected: unknown | Tests: 2/7
+Displayed: unknown
+
+[68/70] list_average | Expected: unknown | Tests: 2/7
+Displayed: unknown
+
+[69/70] palindrome | Expected: unknown | Tests: 6/7
+Displayed: unknown
+
+[70/70] integer_power | Expected: unknown | Tests: 2/7
+Displayed: unknown
+
+============================================================
+FINAL BENCHMARK RESULTS
+Total submissions: 70
+Valid submissions: 69
+Invalid submissions: 1
+
+SUPPORTED LOGICAL ERRORS
+Valid supported samples: 49 / 50
+ML accuracy: 69.39%
+Rule accuracy: 57.14%
+Macro F1: 0.6759
+
+DIAGNOSTIC FILTERING
+Accepted supported diagnoses: 34 / 50
+Correct accepted diagnoses: 31
+Diagnostic coverage: 68.00%
+Supported accepted accuracy: 91.18%
+Overall displayed diagnosis accuracy: 86.11%
+
+CORRECT SUBMISSIONS
+Correct solutions accepted: 10 / 10
+
+UNSUPPORTED ERRORS
+Valid unsupported samples: 10 / 10
+Unknown fallback: 8 / 10
+Unsupported rejection rate: 80.00%
+
+CLASSIFICATION REPORT
+                 precision    recall  f1-score   support
+
+     arithmetic       0.50      0.67      0.57         9
+   control_flow       0.67      0.80      0.73        10
+ initialization       0.73      0.80      0.76        10
+  output_return       0.82      0.90      0.86        10
+variable_update       1.00      0.30      0.46        10
+
+       accuracy                           0.69        49
+      macro avg       0.74      0.69      0.68        49
+   weighted avg       0.75      0.69      0.68        49
+
+
+INVALID BENCHMARK SUBMISSIONS
+submission_id problem_family   expected                    invalid_reason
+         V006      leap_year arithmetic erroneous_sample_passed_all_tests
+
+ACCEPTANCE CRITERIA
+Benchmark validity: FAIL
+Classification accuracy >= 80%: FAIL
+Macro F1 >= 0.75: FAIL
+Displayed accuracy >= 90%: FAIL
+Diagnostic coverage >= 70%: FAIL
+Correct submissions 10/10: PASS
+Unknown rejection >= 80%: PASS
+
+FINAL DECISION: BENCHMARK TARGETS NOT FULLY MET
+
+Results saved to: /home/georgy/CodeMentorAI/ml/results/independent

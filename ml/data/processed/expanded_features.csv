@@ -1,0 +1,343 @@
+line_count,code_length,ast_node_count,variable_count,ast_Assign,ast_AugAssign,ast_For,ast_While,ast_If,ast_Compare,ast_BinOp,ast_UnaryOp,ast_Call,ast_Return,ast_Break,ast_Continue,ast_FunctionDef,ast_Subscript,ast_BoolOp,ast_Add,ast_Sub,ast_Mult,ast_Div,ast_FloorDiv,ast_Mod,ast_Pow,ast_Eq,ast_NotEq,ast_Gt,ast_GtE,ast_Lt,ast_LtE,ast_And,ast_Or,zero_initializations,one_initializations,range_calls,print_calls,input_calls,passed_tests,failed_tests,pass_ratio,numeric_output_pairs,actual_less_than_expected,actual_greater_than_expected,actual_zero_expected_nonzero,mean_absolute_difference,sample_id,problem_id,problem_family,description,source_code,error_type
+2,25,20,1,1,0,0,0,0,0,1,0,3,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,3,0.4,3,3,0,0,36.666666666666664,S0001,P001,square,Calculate the square of an integer.,"n=int(input())
+print(n+n)",wrong_operator
+2,25,20,1,1,0,0,0,0,0,1,0,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,4,0.2,4,4,0,4,34.5,S0002,P001,square,Calculate the square of an integer.,"n=int(input())
+print(n-n)",wrong_operator
+3,29,25,2,2,0,0,0,0,0,1,0,3,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,4,0.2,4,4,0,0,31.0,S0003,P001,square,Calculate the square of an integer.,"n=int(input())
+r=n*n
+print(n)",wrong_output
+5,54,35,3,2,1,1,0,0,0,0,0,4,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,1,4,0.2,4,4,0,1,4.75,S0004,P002,summation,Calculate the sum of integers from 1 to n.,"n=int(input())
+s=0
+for i in range(1,n):
+ s+=i
+print(s)",off_by_one
+5,56,38,3,2,1,1,0,0,0,1,0,4,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,5,0.0,5,0,5,0,1.0,S0005,P002,summation,Calculate the sum of integers from 1 to n.,"n=int(input())
+s=1
+for i in range(1,n+1):
+ s+=i
+print(s)",wrong_initialization
+5,56,37,3,2,1,1,0,0,0,1,0,4,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,2,3,0.4,3,3,0,0,19.333333333333332,S0006,P002,summation,Calculate the sum of integers from 1 to n.,"n=int(input())
+s=0
+for i in range(1,n+1):
+ s+=1
+print(s)",wrong_update
+5,56,38,3,2,1,1,0,0,0,1,0,4,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,2,3,0.4,3,3,0,0,19.333333333333332,S0007,P002,summation,Calculate the sum of integers from 1 to n.,"n=int(input())
+s=0
+for i in range(1,n+1):
+ s+=i
+print(n)",wrong_output
+5,56,38,3,2,1,1,0,0,0,1,0,4,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,0,5,0.0,5,5,0,5,169.6,S0008,P003,factorial,Calculate the factorial of a non-negative integer.,"n=int(input())
+f=0
+for i in range(1,n+1):
+ f*=i
+print(f)",wrong_initialization
+5,54,35,3,2,1,1,0,0,0,0,0,4,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,3,0.4,3,3,0,0,233.33333333333334,S0009,P003,factorial,Calculate the factorial of a non-negative integer.,"n=int(input())
+f=1
+for i in range(1,n):
+ f*=i
+print(f)",off_by_one
+5,56,38,3,2,1,1,0,0,0,1,0,4,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,4,0.2,4,2,2,0,201.0,S0010,P003,factorial,Calculate the factorial of a non-negative integer.,"n=int(input())
+f=1
+for i in range(1,n+1):
+ f+=i
+print(f)",wrong_operator
+5,59,26,1,1,0,0,0,1,1,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,2,1,4,1,0.8,0,0,0,0,0.0,S0011,P004,eligibility,"Print PASS if marks are at least 40, otherwise FAIL.","n=int(input())
+if n>40:
+ print('PASS')
+else:
+ print('FAIL')",wrong_condition
+5,59,26,1,1,0,0,0,1,1,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,2,1,0,5,0.0,0,0,0,0,0.0,S0012,P004,eligibility,"Print PASS if marks are at least 40, otherwise FAIL.","n=int(input())
+if n<40:
+ print('PASS')
+else:
+ print('FAIL')",wrong_condition
+5,60,26,1,1,0,0,0,1,1,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,2,1,0,5,0.0,0,0,0,0,0.0,S0013,P004,eligibility,"Print PASS if marks are at least 40, otherwise FAIL.","n=int(input())
+if n>=40:
+ print('FAIL')
+else:
+ print('PASS')",wrong_output
+6,69,46,3,2,1,1,0,1,1,2,0,4,0,0,0,0,0,0,2,0,0,0,0,1,0,0,1,0,0,0,0,0,0,1,0,1,1,1,3,2,0.6,2,0,2,0,1.0,S0014,P005,counting,Count the even integers from 1 to n.,"n=int(input())
+c=0
+for i in range(1,n+1):
+ if i%2!=0:
+  c+=1
+print(c)",wrong_condition
+6,69,46,3,2,1,1,0,1,1,2,0,4,0,0,0,0,0,0,2,0,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,1,1,1,2,3,0.4,3,0,3,0,2.6666666666666665,S0015,P005,counting,Count the even integers from 1 to n.,"n=int(input())
+c=0
+for i in range(1,n+1):
+ if i%2==0:
+  c+=2
+print(c)",wrong_update
+6,69,46,3,2,1,1,0,1,1,2,0,4,0,0,0,0,0,0,2,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,1,1,1,1,0,5,0.0,5,0,5,0,1.0,S0016,P005,counting,Count the even integers from 1 to n.,"n=int(input())
+c=1
+for i in range(1,n+1):
+ if i%2==0:
+  c+=1
+print(c)",wrong_initialization
+6,67,43,3,2,1,1,0,1,1,1,0,4,0,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,1,1,1,3,2,0.6,2,2,0,1,1.0,S0017,P005,counting,Count the even integers from 1 to n.,"n=int(input())
+c=0
+for i in range(1,n):
+ if i%2==0:
+  c+=1
+print(c)",off_by_one
+2,39,29,2,1,0,0,0,0,0,1,0,4,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,5,0.0,5,3,2,0,20.2,S0018,P006,rectangle_area,Calculate the area of a rectangle.,"a,b=map(int,input().split())
+print(a+b)",wrong_operator
+2,39,29,2,1,0,0,0,0,0,1,0,4,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,5,0.0,5,5,0,1,30.2,S0019,P006,rectangle_area,Calculate the area of a rectangle.,"a,b=map(int,input().split())
+print(a-b)",wrong_operator
+2,37,25,2,1,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,4,0.2,4,4,0,0,29.25,S0020,P006,rectangle_area,Calculate the area of a rectangle.,"a,b=map(int,input().split())
+print(a)",wrong_output
+5,62,38,2,1,0,0,0,1,1,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,2,1,1,4,0.2,4,4,0,1,3.0,S0021,P007,maximum_number,Print the larger of two integers.,"a,b=map(int,input().split())
+if a<b:
+ print(a)
+else:
+ print(b)",wrong_condition
+5,62,38,2,1,0,0,0,1,1,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,2,1,3,2,0.6,2,2,0,0,4.0,S0022,P007,maximum_number,Print the larger of two integers.,"a,b=map(int,input().split())
+if a>b:
+ print(b)
+else:
+ print(b)",wrong_output
+3,34,30,2,2,0,0,0,0,0,3,0,3,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,5,0.0,5,5,0,0,64.0,S0023,P008,temperature,Convert Celsius to Fahrenheit using integer inputs.,"c=int(input())
+f=c*9/5-32
+print(f)",wrong_operator
+3,34,30,2,2,0,0,0,0,0,3,0,3,0,0,0,0,0,0,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,5,0.0,5,3,2,0,26.839999999999996,S0024,P008,temperature,Convert Celsius to Fahrenheit using integer inputs.,"c=int(input())
+f=c+9/5+32
+print(f)",wrong_operator
+3,34,30,2,2,0,0,0,0,0,3,0,3,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,5,0.0,5,4,0,1,46.4,S0025,P008,temperature,Convert Celsius to Fahrenheit using integer inputs.,"c=int(input())
+f=c*9/5+32
+print(c)",wrong_output
+6,55,40,2,2,2,0,1,0,1,1,0,3,0,0,0,0,0,0,1,0,0,0,1,1,0,0,0,1,0,0,0,0,0,0,1,0,1,1,0,5,0.0,5,0,5,0,1.0,S0026,P009,digit_sum,Calculate the sum of digits of a non-negative integer.,"n=int(input())
+s=1
+while n>0:
+ s+=n%10
+ n//=10
+print(s)",wrong_initialization
+6,52,36,2,2,2,0,1,0,1,0,0,3,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,0,0,1,1,1,4,0.2,4,4,0,0,8.5,S0027,P009,digit_sum,Calculate the sum of digits of a non-negative integer.,"n=int(input())
+s=0
+while n>0:
+ s+=1
+ n//=10
+print(s)",wrong_update
+6,55,40,2,2,2,0,1,0,1,1,0,3,0,0,0,0,0,0,1,0,0,0,1,1,0,0,0,1,0,0,0,0,0,1,0,0,1,1,1,4,0.2,4,4,0,0,3.75,S0028,P009,digit_sum,Calculate the sum of digits of a non-negative integer.,"n=int(input())
+s=0
+while n>9:
+ s+=n%10
+ n//=10
+print(s)",wrong_condition
+6,55,40,2,2,2,0,1,0,1,1,0,3,0,0,0,0,0,0,0,0,1,0,1,1,0,0,0,1,0,0,0,0,0,1,0,0,1,1,1,4,0.2,4,4,0,4,11.25,S0029,P009,digit_sum,Calculate the sum of digits of a non-negative integer.,"n=int(input())
+s=0
+while n>0:
+ s*=n%10
+ n//=10
+print(s)",wrong_operator
+6,52,36,2,2,2,0,1,0,1,0,0,3,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,1,0,1,1,0,5,0.0,5,0,5,0,1.0,S0030,P010,digit_count,Count the digits of a positive integer.,"n=int(input())
+c=1
+while n>0:
+ c+=1
+ n//=10
+print(c)",wrong_initialization
+6,52,36,2,2,2,0,1,0,1,0,0,3,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,0,0,1,1,0,5,0.0,5,0,5,0,3.2,S0031,P010,digit_count,Count the digits of a positive integer.,"n=int(input())
+c=0
+while n>0:
+ c+=2
+ n//=10
+print(c)",wrong_update
+6,52,36,2,2,2,0,1,0,1,0,0,3,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,0,0,1,1,0,5,0.0,5,5,0,1,1.0,S0032,P010,digit_count,Count the digits of a positive integer.,"n=int(input())
+c=0
+while n>9:
+ c+=1
+ n//=10
+print(c)",wrong_condition
+6,52,36,2,2,2,0,1,0,1,0,0,3,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,0,0,1,1,0,5,0.0,5,5,0,5,3.2,S0033,P010,digit_count,Count the digits of a positive integer.,"n=int(input())
+c=0
+while n>0:
+ c+=1
+ n//=10
+print(n)",wrong_output
+6,59,46,2,3,1,0,1,0,1,3,0,3,0,0,0,0,0,0,1,0,1,0,1,1,0,0,0,1,0,0,0,0,0,0,1,0,1,1,0,5,0.0,5,0,5,0,602.2,S0034,P011,reverse_number,Reverse the digits of a non-negative integer.,"n=int(input())
+r=1
+while n>0:
+ r=r*10+n%10
+ n//=10
+print(r)",wrong_initialization
+6,59,46,2,3,1,0,1,0,1,3,0,3,0,0,0,0,0,0,2,0,0,0,1,1,0,0,0,1,0,0,0,0,0,1,0,0,1,1,1,4,0.2,4,2,2,0,123.25,S0035,P011,reverse_number,Reverse the digits of a non-negative integer.,"n=int(input())
+r=0
+while n>0:
+ r=r+10+n%10
+ n//=10
+print(r)",wrong_operator
+6,59,46,2,3,1,0,1,0,1,3,0,3,0,0,0,0,0,0,1,0,1,0,1,1,0,0,0,1,0,0,0,0,0,1,0,0,1,1,1,4,0.2,4,4,0,2,121.0,S0036,P011,reverse_number,Reverse the digits of a non-negative integer.,"n=int(input())
+r=0
+while n>9:
+ r=r*10+n%10
+ n//=10
+print(r)",wrong_condition
+6,59,46,2,3,1,0,1,0,1,3,0,3,0,0,0,0,0,0,1,0,1,0,1,1,0,0,0,1,0,0,0,0,0,1,0,0,1,1,1,4,0.2,4,4,0,4,134.0,S0037,P011,reverse_number,Reverse the digits of a non-negative integer.,"n=int(input())
+r=0
+while n>0:
+ r=r*10+n%10
+ n//=10
+print(n)",wrong_output
+5,78,49,3,2,1,1,0,0,0,0,0,7,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,5,0.0,5,0,5,0,1.0,S0038,P012,list_sum,Calculate the sum of all integers in a list.,"a=list(map(int,input().split()))
+s=1
+for i in range(len(a)):
+ s+=a[i]
+print(s)",wrong_initialization
+5,80,52,3,2,1,1,0,0,0,1,0,7,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,1,4,0.2,4,4,0,1,4.0,S0039,P012,list_sum,Calculate the sum of all integers in a list.,"a=list(map(int,input().split()))
+s=0
+for i in range(len(a)-1):
+ s+=a[i]
+print(s)",off_by_one
+5,75,44,3,2,1,1,0,0,0,0,0,7,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,0,5,0.0,5,3,2,0,4.6,S0040,P012,list_sum,Calculate the sum of all integers in a list.,"a=list(map(int,input().split()))
+s=0
+for i in range(len(a)):
+ s+=1
+print(s)",wrong_update
+5,78,49,3,2,1,1,0,0,0,0,0,7,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,2,3,0.4,3,3,0,0,17.333333333333332,S0041,P012,list_sum,Calculate the sum of all integers in a list.,"a=list(map(int,input().split()))
+s=0
+for i in range(len(a)):
+ s-=a[i]
+print(s)",wrong_operator
+6,74,44,3,2,1,1,0,1,1,0,0,5,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,1,1,3,2,0.6,2,0,2,0,1.5,S0042,P013,positive_count,Count positive integers in a list.,"a=list(map(int,input().split()))
+c=0
+for x in a:
+ if x>=0:
+  c+=1
+print(c)",wrong_condition
+6,73,44,3,2,1,1,0,1,1,0,0,5,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,1,1,1,4,0.2,4,3,1,2,1.75,S0043,P013,positive_count,Count positive integers in a list.,"a=list(map(int,input().split()))
+c=0
+for x in a:
+ if x<0:
+  c+=1
+print(c)",wrong_condition
+6,73,44,3,2,1,1,0,1,1,0,0,5,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,1,1,0,5,0.0,5,0,5,0,1.0,S0044,P013,positive_count,Count positive integers in a list.,"a=list(map(int,input().split()))
+c=1
+for x in a:
+ if x>0:
+  c+=1
+print(c)",wrong_initialization
+6,73,44,3,2,1,1,0,1,1,0,0,5,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,1,1,2,3,0.4,3,0,3,0,2.0,S0045,P013,positive_count,Count positive integers in a list.,"a=list(map(int,input().split()))
+c=0
+for x in a:
+ if x>0:
+  c+=2
+print(c)",wrong_update
+6,92,60,3,3,0,1,0,1,1,0,0,7,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,1,1,1,2,3,0.4,3,2,1,2,4.333333333333333,S0046,P014,list_maximum,Find the maximum value in a non-empty list.,"a=list(map(int,input().split()))
+m=0
+for i in range(1,len(a)):
+ if a[i]>m:
+  m=a[i]
+print(m)",wrong_initialization
+6,95,64,3,3,0,1,0,1,1,0,0,7,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,1,1,1,4,0.2,4,4,0,0,5.5,S0047,P014,list_maximum,Find the maximum value in a non-empty list.,"a=list(map(int,input().split()))
+m=a[0]
+for i in range(1,len(a)):
+ if a[i]<m:
+  m=a[i]
+print(m)",wrong_condition
+6,97,67,3,3,0,1,0,1,1,1,0,7,0,0,0,0,3,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,1,3,2,0.6,2,2,0,0,3.5,S0048,P014,list_maximum,Find the maximum value in a non-empty list.,"a=list(map(int,input().split()))
+m=a[0]
+for i in range(1,len(a)-1):
+ if a[i]>m:
+  m=a[i]
+print(m)",off_by_one
+6,98,67,3,3,0,1,0,1,1,0,0,7,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,1,2,3,0.4,3,3,0,0,3.6666666666666665,S0049,P014,list_maximum,Find the maximum value in a non-empty list.,"a=list(map(int,input().split()))
+m=a[0]
+for i in range(1,len(a)):
+ if a[i]>m:
+  m=a[i]
+print(a[0])",wrong_output
+6,78,43,3,2,1,1,0,1,1,0,0,4,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,1,4,0.2,4,2,2,2,2.5,S0050,P015,vowel_count,Count lowercase English vowels in a string.,"s=input()
+c=0
+for i in range(len(s)):
+ if s[i] not in 'aeiou':
+  c+=1
+print(c)",wrong_condition
+6,74,43,3,2,1,1,0,1,1,0,0,4,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,5,0.0,5,0,5,0,1.0,S0051,P015,vowel_count,Count lowercase English vowels in a string.,"s=input()
+c=1
+for i in range(len(s)):
+ if s[i] in 'aeiou':
+  c+=1
+print(c)",wrong_initialization
+6,74,43,3,2,1,1,0,1,1,0,0,4,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,1,4,0.2,4,0,4,0,2.5,S0052,P015,vowel_count,Count lowercase English vowels in a string.,"s=input()
+c=0
+for i in range(len(s)):
+ if s[i] in 'aeiou':
+  c+=2
+print(c)",wrong_update
+6,76,46,3,2,1,1,0,1,1,1,0,4,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,1,4,0.2,4,4,0,1,1.0,S0053,P015,vowel_count,Count lowercase English vowels in a string.,"s=input()
+c=0
+for i in range(len(s)-1):
+ if s[i] in 'aeiou':
+  c+=1
+print(c)",off_by_one
+5,58,41,3,3,0,1,0,0,0,1,0,4,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,5,0.0,0,0,0,0,0.0,S0054,P016,reverse_string,Reverse an input string.,"s=input()
+r='x'
+for i in range(len(s)):
+ r=s[i]+r
+print(r)",wrong_initialization
+5,57,41,3,3,0,1,0,0,0,1,0,4,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,2,3,0.4,0,0,0,0,0.0,S0055,P016,reverse_string,Reverse an input string.,"s=input()
+r=''
+for i in range(len(s)):
+ r=r+s[i]
+print(r)",wrong_update
+5,59,44,3,3,0,1,0,0,0,2,0,4,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,5,0.0,0,0,0,0,0.0,S0056,P016,reverse_string,Reverse an input string.,"s=input()
+r=''
+for i in range(len(s)-1):
+ r=s[i]+r
+print(r)",off_by_one
+5,57,41,3,3,0,1,0,0,0,1,0,4,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,2,3,0.4,0,0,0,0,0.0,S0057,P016,reverse_string,Reverse an input string.,"s=input()
+r=''
+for i in range(len(s)):
+ r=s[i]+r
+print(s)",wrong_output
+4,56,33,1,1,0,0,0,0,0,2,0,4,1,0,0,1,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,4,0.2,4,2,2,0,33.0,S0058,P017,cube_function,Use a function to calculate the cube of an integer.,"def cube(n):
+ return n+n+n
+x=int(input())
+print(cube(x))",wrong_operator
+4,52,25,1,1,0,0,0,0,0,0,0,4,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,3,0.4,3,2,1,0,50.0,S0059,P017,cube_function,Use a function to calculate the cube of an integer.,"def cube(n):
+ return n
+x=int(input())
+print(cube(x))",wrong_output
+5,58,42,3,2,1,1,0,0,0,2,0,4,0,0,0,0,0,0,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,5,0.0,5,0,5,0,1.0,S0060,P018,sum_of_squares,Calculate the sum of squares from 1 to n.,"n=int(input())
+s=1
+for i in range(1,n+1):
+ s+=i*i
+print(s)",wrong_initialization
+5,56,39,3,2,1,1,0,0,0,1,0,4,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,1,4,0.2,4,4,0,1,33.75,S0061,P018,sum_of_squares,Calculate the sum of squares from 1 to n.,"n=int(input())
+s=0
+for i in range(1,n):
+ s+=i*i
+print(s)",off_by_one
+5,56,38,3,2,1,1,0,0,0,1,0,4,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,2,3,0.4,3,3,0,0,126.0,S0062,P018,sum_of_squares,Calculate the sum of squares from 1 to n.,"n=int(input())
+s=0
+for i in range(1,n+1):
+ s+=i
+print(s)",wrong_update
+5,58,42,3,2,1,1,0,0,0,2,0,4,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,1,4,0.2,4,3,1,0,75.75,S0063,P018,sum_of_squares,Calculate the sum of squares from 1 to n.,"n=int(input())
+s=0
+for i in range(1,n+1):
+ s+=i+i
+print(s)",wrong_operator
+6,67,44,3,2,1,1,0,1,1,1,0,4,0,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,1,1,1,0,5,0.0,5,5,0,1,1.0,S0064,P019,divisor_count,Count positive divisors of a positive integer.,"n=int(input())
+c=0
+for i in range(1,n):
+ if n%i==0:
+  c+=1
+print(c)",off_by_one
+6,69,47,3,2,1,1,0,1,1,2,0,4,0,0,0,0,0,0,2,0,0,0,0,1,0,0,1,0,0,0,0,0,0,1,0,1,1,1,1,4,0.2,4,2,2,1,3.0,S0065,P019,divisor_count,Count positive divisors of a positive integer.,"n=int(input())
+c=0
+for i in range(1,n+1):
+ if n%i!=0:
+  c+=1
+print(c)",wrong_condition
+6,69,47,3,2,1,1,0,1,1,2,0,4,0,0,0,0,0,0,2,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,1,1,1,1,0,5,0.0,5,0,5,0,1.0,S0066,P019,divisor_count,Count positive divisors of a positive integer.,"n=int(input())
+c=1
+for i in range(1,n+1):
+ if n%i==0:
+  c+=1
+print(c)",wrong_initialization
+6,69,47,3,2,1,1,0,1,1,2,0,4,0,0,0,0,0,0,2,0,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,1,1,1,0,5,0.0,5,0,5,0,3.6,S0067,P019,divisor_count,Count positive divisors of a positive integer.,"n=int(input())
+c=0
+for i in range(1,n+1):
+ if n%i==0:
+  c+=2
+print(c)",wrong_update

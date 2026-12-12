@@ -1,0 +1,6 @@
+,arithmetic,control_flow,initialization,output_return,variable_update
+arithmetic,6,2,1,0,0
+control_flow,0,8,0,2,0
+initialization,2,0,8,0,0
+output_return,0,0,1,9,0
+variable_update,4,2,1,0,3

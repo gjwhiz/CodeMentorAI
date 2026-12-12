@@ -1,0 +1,71 @@
+submission_id,problem_family,expected,annotation,tests_passed,total_tests,valid,invalid_reason,raw_prediction,prediction,rule_prediction,prediction_score,reference_similarity,selected_reference,displayed_diagnosis,accepted
+V001,simple_interest,arithmetic,Integer division loses fractional interest,6,7,True,,wrong_operator,arithmetic,arithmetic,0.920648213224167,0.9801413197109436,R01,arithmetic,True
+V002,simple_interest,arithmetic,Incorrect percentage divisor,2,7,True,,wrong_initialization,initialization,initialization,0.6803134517359168,0.9998221695317131,R01,initialization,True
+V003,list_average,arithmetic,Integer division instead of normal division,4,7,True,,wrong_operator,arithmetic,arithmetic,0.5765780872216327,0.7237233974969823,R02,arithmetic,True
+V004,list_average,arithmetic,Incorrect denominator,1,7,True,,off_by_one,control_flow,arithmetic,0.6368014248315989,0.7630290159542078,R02,control_flow,True
+V005,integer_power,arithmetic,Addition instead of multiplication,1,7,True,,wrong_operator,arithmetic,arithmetic,0.5248620547277169,0.8954847649660007,R01,arithmetic,True
+V006,leap_year,arithmetic,Incorrect century divisibility constant,7,7,False,erroneous_sample_passed_all_tests,,,,,,,correct,False
+V007,fibonacci,arithmetic,Subtraction instead of addition,4,7,True,,wrong_operator,arithmetic,arithmetic,0.9599030112781904,0.9818005792138476,R01,arithmetic,True
+V008,gcd,arithmetic,Division instead of remainder,3,7,True,,wrong_operator,arithmetic,control_flow,0.6151712508552326,0.917816933549438,R01,arithmetic,True
+V009,prime_number,arithmetic,Division instead of modulo,4,7,True,,wrong_operator,arithmetic,control_flow,0.9106718992386376,0.9810622330989154,R01,arithmetic,True
+V010,palindrome,arithmetic,Incorrect mirrored index calculation,4,7,True,,wrong_condition,control_flow,control_flow,0.407337889348257,0.9997375328083988,R02,unknown,False
+V011,fibonacci,control_flow,Loop executes one extra time,1,7,True,,off_by_one,control_flow,control_flow,0.9878160487932772,0.9484726085263875,R01,control_flow,True
+V012,integer_power,control_flow,Loop misses one iteration,2,7,True,,wrong_output,output_return,control_flow,0.32836036099663596,0.9860745318284713,R01,unknown,False
+V013,prime_number,control_flow,Loop includes the number itself,5,7,True,,off_by_one,control_flow,control_flow,0.9719061890571564,0.9481926312735712,R01,control_flow,True
+V014,leap_year,control_flow,Missing century exception,5,7,True,,wrong_output,output_return,control_flow,0.6517308918862954,0.7280754825698647,R01,output_return,True
+V015,character_frequency,control_flow,Reversed comparison,2,7,True,,wrong_condition,control_flow,control_flow,0.9986583415191239,0.9771227844266019,R01,control_flow,True
+V016,palindrome,control_flow,Reversed palindrome condition,0,7,True,,wrong_condition,control_flow,control_flow,0.9337217496474172,0.9650100298054128,R01,control_flow,True
+V017,gcd,control_flow,Loop stops before remainder becomes zero,6,7,True,,wrong_condition,control_flow,control_flow,0.8578607453947236,0.98014347228253,R01,control_flow,True
+V018,second_largest,control_flow,Incorrect filtering condition,0,7,True,,wrong_condition,control_flow,control_flow,0.6006679482098957,0.8110499244727433,R02,control_flow,True
+V019,list_average,control_flow,Final list element omitted,0,7,True,,off_by_one,control_flow,arithmetic,0.4852207563948041,0.8422077798420177,R01,unknown,False
+V020,simple_interest,control_flow,Incorrect restriction on interest calculation,5,7,True,,wrong_condition,control_flow,control_flow,0.40678029005163624,0.791162794893445,R01,unknown,False
+V021,fibonacci,initialization,Wrong first Fibonacci value,1,7,True,,wrong_initialization,initialization,initialization,0.992345475932078,0.9996543778801843,R01,initialization,True
+V022,fibonacci,initialization,Wrong second Fibonacci value,1,7,True,,wrong_initialization,initialization,initialization,0.992345475932078,0.9996543778801843,R01,initialization,True
+V023,integer_power,initialization,Multiplicative accumulator starts at zero,1,7,True,,wrong_initialization,initialization,initialization,0.9906374357856658,0.9996129032258063,R01,initialization,True
+V024,integer_power,initialization,Accumulator incorrectly starts at base,1,7,True,,wrong_initialization,initialization,initialization,0.5100090055735956,0.9628784324140882,R01,initialization,True
+V025,character_frequency,initialization,Counter starts at one,0,7,True,,wrong_initialization,initialization,initialization,0.9923630532723755,0.9995850622406639,R01,initialization,True
+V026,character_frequency,initialization,Counter starts at negative one,0,7,True,,wrong_initialization,initialization,initialization,0.6776638608167186,0.959980112109708,R01,initialization,True
+V027,list_average,initialization,Sum incorrectly starts at ten,0,7,True,,wrong_initialization,initialization,initialization,0.992345475932078,0.9998411858125993,R01,initialization,True
+V028,prime_number,initialization,Prime flag incorrectly initialized,5,7,True,,wrong_initialization,initialization,control_flow,0.5079882303547253,0.9413954938960063,R01,initialization,True
+V029,palindrome,initialization,Palindrome flag starts false,3,7,True,,wrong_operator,arithmetic,control_flow,0.4099819415789917,0.9204672135523966,R02,unknown,False
+V030,simple_interest,initialization,Accumulated interest starts at one,0,7,True,,wrong_operator,arithmetic,arithmetic,0.45080263712369223,0.8077956501085801,R01,unknown,False
+V031,character_frequency,variable_update,Counter increases by two,3,7,True,,wrong_update,variable_update,variable_update,0.991866902621585,0.9995850622406639,R01,variable_update,True
+V032,character_frequency,variable_update,Counter is replaced instead of incremented,3,7,True,,wrong_operator,arithmetic,arithmetic,0.34886001893730295,0.9630358935019836,R01,unknown,False
+V033,list_average,variable_update,Accumulator loses previous sum,1,7,True,,wrong_operator,arithmetic,arithmetic,0.3900086450762639,0.970527868423001,R01,unknown,False
+V034,list_average,variable_update,Every value is accumulated twice,1,7,True,,off_by_one,control_flow,arithmetic,0.49160963244577016,0.9472606462298214,R01,unknown,False
+V035,fibonacci,variable_update,Sequential updates overwrite previous state,2,7,True,,wrong_initialization,initialization,unknown,0.3772038780750267,0.8541488323319184,R01,unknown,False
+V036,fibonacci,variable_update,Second variable is not updated correctly,3,7,True,,off_by_one,control_flow,arithmetic,0.3083964842709828,0.9447997986546469,R01,unknown,False
+V037,integer_power,variable_update,Result is overwritten every iteration,3,7,True,,wrong_operator,arithmetic,arithmetic,0.36844168583296416,0.9654027373841615,R01,unknown,False
+V038,integer_power,variable_update,Exponent counter decreases by two,3,7,True,,wrong_update,variable_update,initialization,0.7703608075695638,0.91090194365582,R02,variable_update,True
+V039,prime_number,variable_update,Divisor update skips odd numbers,4,7,True,,wrong_update,variable_update,variable_update,0.97338354305718,0.9997265268915223,R02,variable_update,True
+V040,simple_interest,variable_update,Interest is overwritten instead of accumulated,4,7,True,,wrong_operator,arithmetic,control_flow,0.32866820090080984,0.8157950459938438,R01,unknown,False
+V041,simple_interest,output_return,Prints principal instead of interest,0,7,True,,wrong_output,output_return,output_return,0.9909323154239618,0.999644128113879,R01,output_return,True
+V042,fibonacci,output_return,Prints next Fibonacci value,1,7,True,,wrong_output,output_return,output_return,0.9885989820906285,0.9996543778801843,R01,output_return,True
+V043,gcd,output_return,Prints remainder instead of GCD,0,7,True,,wrong_output,output_return,control_flow,0.6240247307455206,0.9377596645378242,R01,output_return,True
+V044,second_largest,output_return,Prints largest instead of second largest,0,7,True,,wrong_initialization,initialization,initialization,0.3967431806755808,0.8038640952650119,R01,unknown,False
+V045,character_frequency,output_return,Prints target character,0,7,True,,wrong_output,output_return,output_return,0.9913565578482042,0.9995850622406639,R01,output_return,True
+V046,list_average,output_return,Prints sum instead of average,2,7,True,,wrong_output,output_return,arithmetic,0.2565256169076045,0.7339314593762032,R01,unknown,False
+V047,integer_power,output_return,Prints base instead of result,2,7,True,,wrong_output,output_return,output_return,0.9913565578482042,0.9996129032258063,R01,output_return,True
+V048,prime_number,output_return,Prints Boolean instead of requested text,0,7,True,,wrong_output,output_return,output_return,0.8653571209825823,0.9413753663238671,R01,output_return,True
+V049,palindrome,output_return,Prints original string instead of result,0,7,True,,wrong_output,output_return,initialization,0.6148354924440576,0.7489889486260455,R01,output_return,True
+V050,leap_year,output_return,Prints year instead of classification,0,7,True,,wrong_output,output_return,initialization,0.6315005795495056,0.8303533587624496,R01,output_return,True
+V051,simple_interest,correct,Correct function-based implementation,7,7,True,,,,,,,,correct,False
+V052,second_largest,correct,Correct removal-based implementation,7,7,True,,,,,,,,correct,False
+V053,leap_year,correct,Correct standard library implementation,7,7,True,,,,,,,,correct,False
+V054,fibonacci,correct,Correct list-based implementation,7,7,True,,,,,,,,correct,False
+V055,gcd,correct,Correct standard library implementation,7,7,True,,,,,,,,correct,False
+V056,character_frequency,correct,Correct Counter-based implementation,7,7,True,,,,,,,,correct,False
+V057,prime_number,correct,Correct all-based implementation,7,7,True,,,,,,,,correct,False
+V058,list_average,correct,Correct statistics library implementation,7,7,True,,,,,,,,correct,False
+V059,palindrome,correct,Correct reversed iterator implementation,7,7,True,,,,,,,,correct,False
+V060,integer_power,correct,Correct ordinary assignment implementation,7,7,True,,,,,,,,correct,False
+V061,simple_interest,unknown,Unnecessary transformation of input,2,7,True,,off_by_one,control_flow,arithmetic,0.5804506256635574,0.7774922698302518,R01,control_flow,True
+V062,second_largest,unknown,Failure to handle duplicate values,4,7,True,,wrong_output,output_return,unknown,0.5043300952034684,0.8507119283356906,R01,output_return,True
+V063,leap_year,unknown,Hardcoded incomplete implementation,4,7,True,,wrong_output,output_return,control_flow,0.8279559858678448,0.41702124552110925,R01,unknown,False
+V064,fibonacci,unknown,Required algorithm missing,3,7,True,,wrong_output,output_return,control_flow,0.5510201520844432,0.43724615075749385,R01,unknown,False
+V065,gcd,unknown,Incorrect overall algorithm,1,7,True,,wrong_output,output_return,control_flow,0.620439516947563,0.6796723686953632,R01,unknown,False
+V066,character_frequency,unknown,Incorrect input preprocessing,6,7,True,,wrong_initialization,initialization,unknown,0.4174257889777954,0.8249493068487482,R02,unknown,False
+V067,prime_number,unknown,Incomplete primality algorithm,2,7,True,,wrong_output,output_return,control_flow,0.4859447280613777,0.538790646668817,R01,unknown,False
+V068,list_average,unknown,Median-like algorithm instead of mean,2,7,True,,off_by_one,control_flow,arithmetic,0.4976130084132098,0.7699548328816621,R02,unknown,False
+V069,palindrome,unknown,Case-sensitive requirement ignored,6,7,True,,wrong_initialization,initialization,unknown,0.4213335230347833,0.9116335771508185,R01,unknown,False
+V070,integer_power,unknown,Required exponentiation algorithm missing,2,7,True,,wrong_output,output_return,control_flow,0.40235413358257505,0.6903066230657773,R02,unknown,False

@@ -1,0 +1,48 @@
+
+{
+    "arithmetic": [
+        "Review the arithmetic operations used in your calculation.",
+        "Check the operators, mathematical constants and order of operations.",
+        "Manually calculate the expected result and compare each calculation step with your program."
+    ],
+    "control_flow": [
+        "Review the conditions and execution flow of your program.",
+        "Check loop boundaries, comparison operators and conditional branches.",
+        "Trace the program using a failed test case. Check which iterations or branches are executed."
+    ],
+    "initialization": [
+        "Review the starting values of your variables.",
+        "Check whether counters, accumulators and flags have appropriate initial values.",
+        "Trace the variable values before the first iteration and compare them with the intended calculation."
+    ],
+    "variable_update": [
+        "Review how your variables change during execution.",
+        "Check increments, decrements and accumulator updates.",
+        "Trace each variable update across successive iterations and check whether earlier values are preserved correctly."
+    ],
+    "output_return": [
+        "Review the value produced by your program.",
+        "Check whether the correct variable or expression is printed or returned.",
+        "Compare the calculated intermediate values with the final output and the required output format."
+    ],
+    "syntax_error": [
+        "Your program contains a syntax issue.",
+        "Check the line indicated by the Python interpreter.",
+        "Review indentation, brackets, colons and statement structure around the reported line."
+    ],
+    "runtime_error": [
+        "Your program encountered an error during execution.",
+        "Review the exception message and the input that caused it.",
+        "Trace the relevant variable values and operations immediately before the exception."
+    ],
+    "timeout": [
+        "Your program exceeded the permitted execution time.",
+        "Check whether all loops have valid stopping conditions.",
+        "Trace the loop variables and verify that each iteration progresses toward termination."
+    ],
+    "unknown": [
+        "Your program did not pass all test cases.",
+        "Compare the expected and actual outputs for a failed test case.",
+        "Manually trace your program using the failed input and identify the first point where its behaviour differs from the expected result."
+    ]
+}

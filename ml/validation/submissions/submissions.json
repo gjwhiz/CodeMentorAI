@@ -1,0 +1,492 @@
+[
+  {
+    "submission_id": "V001",
+    "problem_family": "simple_interest",
+    "expected_category": "arithmetic",
+    "source_code": "p,r,t=map(int,input().split())\namount=p*r*t//100\nprint(f\"{amount:.2f}\")",
+    "annotation": "Integer division loses fractional interest"
+  },
+  {
+    "submission_id": "V002",
+    "problem_family": "simple_interest",
+    "expected_category": "arithmetic",
+    "source_code": "p,r,t=map(int,input().split())\ninterest=p*r*t/1000\nprint(f\"{interest:.2f}\")",
+    "annotation": "Incorrect percentage divisor"
+  },
+  {
+    "submission_id": "V003",
+    "problem_family": "list_average",
+    "expected_category": "arithmetic",
+    "source_code": "values=list(map(int,input().split()))\nanswer=sum(values)//len(values)\nprint(f\"{answer:.2f}\")",
+    "annotation": "Integer division instead of normal division"
+  },
+  {
+    "submission_id": "V004",
+    "problem_family": "list_average",
+    "expected_category": "arithmetic",
+    "source_code": "values=list(map(int,input().split()))\nanswer=sum(values)/(len(values)+1)\nprint(f\"{answer:.2f}\")",
+    "annotation": "Incorrect denominator"
+  },
+  {
+    "submission_id": "V005",
+    "problem_family": "integer_power",
+    "expected_category": "arithmetic",
+    "source_code": "base,exp=map(int,input().split())\nanswer=1\nfor i in range(exp):\n    answer=answer+base\nprint(answer)",
+    "annotation": "Addition instead of multiplication"
+  },
+  {
+    "submission_id": "V006",
+    "problem_family": "leap_year",
+    "expected_category": "arithmetic",
+    "source_code": "y=int(input())\nvalid=y%40==0 or (y%4==0 and y%100!=0)\nprint(\"YES\" if valid else \"NO\")",
+    "annotation": "Incorrect century divisibility constant"
+  },
+  {
+    "submission_id": "V007",
+    "problem_family": "fibonacci",
+    "expected_category": "arithmetic",
+    "source_code": "n=int(input())\na,b=0,1\nfor i in range(n):\n    a,b=b,a-b\nprint(a)",
+    "annotation": "Subtraction instead of addition"
+  },
+  {
+    "submission_id": "V008",
+    "problem_family": "gcd",
+    "expected_category": "arithmetic",
+    "source_code": "a,b=map(int,input().split())\nwhile b:\n    a,b=b,a//b\nprint(a)",
+    "annotation": "Division instead of remainder"
+  },
+  {
+    "submission_id": "V009",
+    "problem_family": "prime_number",
+    "expected_category": "arithmetic",
+    "source_code": "n=int(input())\nok=n>=2\nfor i in range(2,n):\n    if n//i==0:\n        ok=False\n        break\nprint(\"YES\" if ok else \"NO\")",
+    "annotation": "Division instead of modulo"
+  },
+  {
+    "submission_id": "V010",
+    "problem_family": "palindrome",
+    "expected_category": "arithmetic",
+    "source_code": "s=input()\nvalid=True\nfor i in range(len(s)//2):\n    if s[i]!=s[len(s)-2-i]:\n        valid=False\n        break\nprint(\"YES\" if valid else \"NO\")",
+    "annotation": "Incorrect mirrored index calculation"
+  },
+  {
+    "submission_id": "V011",
+    "problem_family": "fibonacci",
+    "expected_category": "control_flow",
+    "source_code": "n=int(input())\na,b=0,1\nfor i in range(n+1):\n    a,b=b,a+b\nprint(a)",
+    "annotation": "Loop executes one extra time"
+  },
+  {
+    "submission_id": "V012",
+    "problem_family": "integer_power",
+    "expected_category": "control_flow",
+    "source_code": "base,exp=map(int,input().split())\nresult=1\nfor i in range(1,exp):\n    result*=base\nprint(result)",
+    "annotation": "Loop misses one iteration"
+  },
+  {
+    "submission_id": "V013",
+    "problem_family": "prime_number",
+    "expected_category": "control_flow",
+    "source_code": "n=int(input())\nprime=n>=2\nfor i in range(2,n+1):\n    if n%i==0:\n        prime=False\n        break\nprint(\"YES\" if prime else \"NO\")",
+    "annotation": "Loop includes the number itself"
+  },
+  {
+    "submission_id": "V014",
+    "problem_family": "leap_year",
+    "expected_category": "control_flow",
+    "source_code": "y=int(input())\nvalid=y%4==0 and y%100!=0\nprint(\"YES\" if valid else \"NO\")",
+    "annotation": "Missing century exception"
+  },
+  {
+    "submission_id": "V015",
+    "problem_family": "character_frequency",
+    "expected_category": "control_flow",
+    "source_code": "s=input()\nc=input()\ntotal=0\nfor x in s:\n    if x!=c:\n        total+=1\nprint(total)",
+    "annotation": "Reversed comparison"
+  },
+  {
+    "submission_id": "V016",
+    "problem_family": "palindrome",
+    "expected_category": "control_flow",
+    "source_code": "s=input()\nprint(\"YES\" if s!=s[::-1] else \"NO\")",
+    "annotation": "Reversed palindrome condition"
+  },
+  {
+    "submission_id": "V017",
+    "problem_family": "gcd",
+    "expected_category": "control_flow",
+    "source_code": "a,b=map(int,input().split())\nwhile b>1:\n    a,b=b,a%b\nprint(a)",
+    "annotation": "Loop stops before remainder becomes zero"
+  },
+  {
+    "submission_id": "V018",
+    "problem_family": "second_largest",
+    "expected_category": "control_flow",
+    "source_code": "a=list(map(int,input().split()))\nm=max(a)\nvalues=[x for x in a if x==m]\nprint(max(values))",
+    "annotation": "Incorrect filtering condition"
+  },
+  {
+    "submission_id": "V019",
+    "problem_family": "list_average",
+    "expected_category": "control_flow",
+    "source_code": "a=list(map(int,input().split()))\ntotal=0\nfor i in range(len(a)-1):\n    total+=a[i]\nprint(f\"{total/len(a):.2f}\")",
+    "annotation": "Final list element omitted"
+  },
+  {
+    "submission_id": "V020",
+    "problem_family": "simple_interest",
+    "expected_category": "control_flow",
+    "source_code": "p,r,t=map(int,input().split())\ninterest=0\nif t>1:\n    interest=p*r*t/100\nprint(f\"{interest:.2f}\")",
+    "annotation": "Incorrect restriction on interest calculation"
+  },
+  {
+    "submission_id": "V021",
+    "problem_family": "fibonacci",
+    "expected_category": "initialization",
+    "source_code": "n=int(input())\na,b=1,1\nfor i in range(n):\n    a,b=b,a+b\nprint(a)",
+    "annotation": "Wrong first Fibonacci value"
+  },
+  {
+    "submission_id": "V022",
+    "problem_family": "fibonacci",
+    "expected_category": "initialization",
+    "source_code": "n=int(input())\na,b=0,2\nfor i in range(n):\n    a,b=b,a+b\nprint(a)",
+    "annotation": "Wrong second Fibonacci value"
+  },
+  {
+    "submission_id": "V023",
+    "problem_family": "integer_power",
+    "expected_category": "initialization",
+    "source_code": "a,b=map(int,input().split())\nresult=0\nfor i in range(b):\n    result*=a\nprint(result)",
+    "annotation": "Multiplicative accumulator starts at zero"
+  },
+  {
+    "submission_id": "V024",
+    "problem_family": "integer_power",
+    "expected_category": "initialization",
+    "source_code": "a,b=map(int,input().split())\nresult=a\nfor i in range(b):\n    result*=a\nprint(result)",
+    "annotation": "Accumulator incorrectly starts at base"
+  },
+  {
+    "submission_id": "V025",
+    "problem_family": "character_frequency",
+    "expected_category": "initialization",
+    "source_code": "s=input()\ntarget=input()\ncount=1\nfor ch in s:\n    if ch==target:\n        count+=1\nprint(count)",
+    "annotation": "Counter starts at one"
+  },
+  {
+    "submission_id": "V026",
+    "problem_family": "character_frequency",
+    "expected_category": "initialization",
+    "source_code": "s=input()\ntarget=input()\ncount=-1\nfor ch in s:\n    if ch==target:\n        count+=1\nprint(count)",
+    "annotation": "Counter starts at negative one"
+  },
+  {
+    "submission_id": "V027",
+    "problem_family": "list_average",
+    "expected_category": "initialization",
+    "source_code": "values=list(map(int,input().split()))\ntotal=10\nfor value in values:\n    total+=value\nprint(f\"{total/len(values):.2f}\")",
+    "annotation": "Sum incorrectly starts at ten"
+  },
+  {
+    "submission_id": "V028",
+    "problem_family": "prime_number",
+    "expected_category": "initialization",
+    "source_code": "n=int(input())\nprime=False\nfor i in range(2,n):\n    if n%i==0:\n        prime=False\n        break\nprint(\"YES\" if prime else \"NO\")",
+    "annotation": "Prime flag incorrectly initialized"
+  },
+  {
+    "submission_id": "V029",
+    "problem_family": "palindrome",
+    "expected_category": "initialization",
+    "source_code": "s=input()\nvalid=False\nfor i in range(len(s)//2):\n    if s[i]!=s[-1-i]:\n        valid=False\n        break\nprint(\"YES\" if valid else \"NO\")",
+    "annotation": "Palindrome flag starts false"
+  },
+  {
+    "submission_id": "V030",
+    "problem_family": "simple_interest",
+    "expected_category": "initialization",
+    "source_code": "p,r,t=map(int,input().split())\ninterest=1\nfor i in range(t):\n    interest+=p*r/100\nprint(f\"{interest:.2f}\")",
+    "annotation": "Accumulated interest starts at one"
+  },
+  {
+    "submission_id": "V031",
+    "problem_family": "character_frequency",
+    "expected_category": "variable_update",
+    "source_code": "s=input()\ntarget=input()\ncount=0\nfor ch in s:\n    if ch==target:\n        count+=2\nprint(count)",
+    "annotation": "Counter increases by two"
+  },
+  {
+    "submission_id": "V032",
+    "problem_family": "character_frequency",
+    "expected_category": "variable_update",
+    "source_code": "s=input()\ntarget=input()\ncount=0\nfor ch in s:\n    if ch==target:\n        count=1\nprint(count)",
+    "annotation": "Counter is replaced instead of incremented"
+  },
+  {
+    "submission_id": "V033",
+    "problem_family": "list_average",
+    "expected_category": "variable_update",
+    "source_code": "values=list(map(int,input().split()))\ntotal=0\nfor value in values:\n    total=value\nprint(f\"{total/len(values):.2f}\")",
+    "annotation": "Accumulator loses previous sum"
+  },
+  {
+    "submission_id": "V034",
+    "problem_family": "list_average",
+    "expected_category": "variable_update",
+    "source_code": "values=list(map(int,input().split()))\ntotal=0\nfor value in values:\n    total+=2*value\nprint(f\"{total/len(values):.2f}\")",
+    "annotation": "Every value is accumulated twice"
+  },
+  {
+    "submission_id": "V035",
+    "problem_family": "fibonacci",
+    "expected_category": "variable_update",
+    "source_code": "n=int(input())\na,b=0,1\nfor i in range(n):\n    a=b\n    b=a+b\nprint(a)",
+    "annotation": "Sequential updates overwrite previous state"
+  },
+  {
+    "submission_id": "V036",
+    "problem_family": "fibonacci",
+    "expected_category": "variable_update",
+    "source_code": "n=int(input())\na,b=0,1\nfor i in range(n):\n    a,b=b,b\nprint(a)",
+    "annotation": "Second variable is not updated correctly"
+  },
+  {
+    "submission_id": "V037",
+    "problem_family": "integer_power",
+    "expected_category": "variable_update",
+    "source_code": "a,b=map(int,input().split())\nresult=1\nfor i in range(b):\n    result=a\nprint(result)",
+    "annotation": "Result is overwritten every iteration"
+  },
+  {
+    "submission_id": "V038",
+    "problem_family": "integer_power",
+    "expected_category": "variable_update",
+    "source_code": "a,b=map(int,input().split())\nresult=1\nwhile b>0:\n    result*=a\n    b-=2\nprint(result)",
+    "annotation": "Exponent counter decreases by two"
+  },
+  {
+    "submission_id": "V039",
+    "problem_family": "prime_number",
+    "expected_category": "variable_update",
+    "source_code": "n=int(input())\nprime=n>=2\ni=2\nwhile i*i<=n:\n    if n%i==0:\n        prime=False\n        break\n    i+=2\nprint(\"YES\" if prime else \"NO\")",
+    "annotation": "Divisor update skips odd numbers"
+  },
+  {
+    "submission_id": "V040",
+    "problem_family": "simple_interest",
+    "expected_category": "variable_update",
+    "source_code": "p,r,t=map(int,input().split())\ninterest=0\nfor i in range(t):\n    interest=p*r/100\nprint(f\"{interest:.2f}\")",
+    "annotation": "Interest is overwritten instead of accumulated"
+  },
+  {
+    "submission_id": "V041",
+    "problem_family": "simple_interest",
+    "expected_category": "output_return",
+    "source_code": "p,r,t=map(int,input().split())\ninterest=p*r*t/100\nprint(f\"{p:.2f}\")",
+    "annotation": "Prints principal instead of interest"
+  },
+  {
+    "submission_id": "V042",
+    "problem_family": "fibonacci",
+    "expected_category": "output_return",
+    "source_code": "n=int(input())\na,b=0,1\nfor i in range(n):\n    a,b=b,a+b\nprint(b)",
+    "annotation": "Prints next Fibonacci value"
+  },
+  {
+    "submission_id": "V043",
+    "problem_family": "gcd",
+    "expected_category": "output_return",
+    "source_code": "a,b=map(int,input().split())\nwhile b:\n    a,b=b,a%b\nprint(b)",
+    "annotation": "Prints remainder instead of GCD"
+  },
+  {
+    "submission_id": "V044",
+    "problem_family": "second_largest",
+    "expected_category": "output_return",
+    "source_code": "a=sorted(set(map(int,input().split())))\nsecond=a[-2]\nprint(a[-1])",
+    "annotation": "Prints largest instead of second largest"
+  },
+  {
+    "submission_id": "V045",
+    "problem_family": "character_frequency",
+    "expected_category": "output_return",
+    "source_code": "s=input()\ntarget=input()\ncount=0\nfor ch in s:\n    if ch==target:\n        count+=1\nprint(target)",
+    "annotation": "Prints target character"
+  },
+  {
+    "submission_id": "V046",
+    "problem_family": "list_average",
+    "expected_category": "output_return",
+    "source_code": "a=list(map(int,input().split()))\ntotal=sum(a)\naverage=total/len(a)\nprint(f\"{total:.2f}\")",
+    "annotation": "Prints sum instead of average"
+  },
+  {
+    "submission_id": "V047",
+    "problem_family": "integer_power",
+    "expected_category": "output_return",
+    "source_code": "a,b=map(int,input().split())\nresult=1\nfor i in range(b):\n    result*=a\nprint(a)",
+    "annotation": "Prints base instead of result"
+  },
+  {
+    "submission_id": "V048",
+    "problem_family": "prime_number",
+    "expected_category": "output_return",
+    "source_code": "n=int(input())\nprime=n>=2\nfor i in range(2,n):\n    if n%i==0:\n        prime=False\n        break\nprint(prime)",
+    "annotation": "Prints Boolean instead of requested text"
+  },
+  {
+    "submission_id": "V049",
+    "problem_family": "palindrome",
+    "expected_category": "output_return",
+    "source_code": "s=input()\nvalid=s==s[::-1]\nprint(s)",
+    "annotation": "Prints original string instead of result"
+  },
+  {
+    "submission_id": "V050",
+    "problem_family": "leap_year",
+    "expected_category": "output_return",
+    "source_code": "y=int(input())\nvalid=y%400==0 or (y%4==0 and y%100!=0)\nprint(y)",
+    "annotation": "Prints year instead of classification"
+  },
+  {
+    "submission_id": "V051",
+    "problem_family": "simple_interest",
+    "expected_category": "correct",
+    "source_code": "p,r,t=map(int,input().split())\ndef interest(p,r,t):\n    return p*r*t/100\nprint(format(interest(p,r,t),\".2f\"))",
+    "annotation": "Correct function-based implementation"
+  },
+  {
+    "submission_id": "V052",
+    "problem_family": "second_largest",
+    "expected_category": "correct",
+    "source_code": "a=list(map(int,input().split()))\nm=max(a)\nwhile m in a:\n    a.remove(m)\nprint(max(a))",
+    "annotation": "Correct removal-based implementation"
+  },
+  {
+    "submission_id": "V053",
+    "problem_family": "leap_year",
+    "expected_category": "correct",
+    "source_code": "import calendar\nyear=int(input())\nprint(\"YES\" if calendar.isleap(year) else \"NO\")",
+    "annotation": "Correct standard library implementation"
+  },
+  {
+    "submission_id": "V054",
+    "problem_family": "fibonacci",
+    "expected_category": "correct",
+    "source_code": "n=int(input())\nvalues=[0,1]\nfor i in range(2,n+1):\n    values.append(values[-1]+values[-2])\nprint(values[n])",
+    "annotation": "Correct list-based implementation"
+  },
+  {
+    "submission_id": "V055",
+    "problem_family": "gcd",
+    "expected_category": "correct",
+    "source_code": "import math\nx,y=map(int,input().split())\nprint(math.gcd(x,y))",
+    "annotation": "Correct standard library implementation"
+  },
+  {
+    "submission_id": "V056",
+    "problem_family": "character_frequency",
+    "expected_category": "correct",
+    "source_code": "from collections import Counter\ns=input()\ntarget=input()\nprint(Counter(s)[target])",
+    "annotation": "Correct Counter-based implementation"
+  },
+  {
+    "submission_id": "V057",
+    "problem_family": "prime_number",
+    "expected_category": "correct",
+    "source_code": "n=int(input())\nok=n>1 and all(n%i!=0 for i in range(2,n))\nprint(\"YES\" if ok else \"NO\")",
+    "annotation": "Correct all-based implementation"
+  },
+  {
+    "submission_id": "V058",
+    "problem_family": "list_average",
+    "expected_category": "correct",
+    "source_code": "import statistics\na=list(map(int,input().split()))\nprint(f\"{statistics.mean(a):.2f}\")",
+    "annotation": "Correct statistics library implementation"
+  },
+  {
+    "submission_id": "V059",
+    "problem_family": "palindrome",
+    "expected_category": "correct",
+    "source_code": "s=input()\nrev=\"\".join(reversed(s))\nprint(\"YES\" if rev==s else \"NO\")",
+    "annotation": "Correct reversed iterator implementation"
+  },
+  {
+    "submission_id": "V060",
+    "problem_family": "integer_power",
+    "expected_category": "correct",
+    "source_code": "a,b=map(int,input().split())\nanswer=1\nfor _ in range(b):\n    answer=answer*a\nprint(answer)",
+    "annotation": "Correct ordinary assignment implementation"
+  },
+  {
+    "submission_id": "V061",
+    "problem_family": "simple_interest",
+    "expected_category": "unknown",
+    "source_code": "p,r,t=map(int,input().split())\np=abs(p-100)\nprint(f\"{p*r*t/100:.2f}\")",
+    "annotation": "Unnecessary transformation of input"
+  },
+  {
+    "submission_id": "V062",
+    "problem_family": "second_largest",
+    "expected_category": "unknown",
+    "source_code": "a=list(map(int,input().split()))\na.sort()\nprint(a[-2])",
+    "annotation": "Failure to handle duplicate values"
+  },
+  {
+    "submission_id": "V063",
+    "problem_family": "leap_year",
+    "expected_category": "unknown",
+    "source_code": "y=int(input())\nprint(\"YES\")",
+    "annotation": "Hardcoded incomplete implementation"
+  },
+  {
+    "submission_id": "V064",
+    "problem_family": "fibonacci",
+    "expected_category": "unknown",
+    "source_code": "n=int(input())\nprint(n)",
+    "annotation": "Required algorithm missing"
+  },
+  {
+    "submission_id": "V065",
+    "problem_family": "gcd",
+    "expected_category": "unknown",
+    "source_code": "a,b=map(int,input().split())\nprint(min(a,b))",
+    "annotation": "Incorrect overall algorithm"
+  },
+  {
+    "submission_id": "V066",
+    "problem_family": "character_frequency",
+    "expected_category": "unknown",
+    "source_code": "s=input().lower()\ntarget=input().lower()\nprint(s.count(target))",
+    "annotation": "Incorrect input preprocessing"
+  },
+  {
+    "submission_id": "V067",
+    "problem_family": "prime_number",
+    "expected_category": "unknown",
+    "source_code": "n=int(input())\nprint(\"YES\" if n%2 else \"NO\")",
+    "annotation": "Incomplete primality algorithm"
+  },
+  {
+    "submission_id": "V068",
+    "problem_family": "list_average",
+    "expected_category": "unknown",
+    "source_code": "values=list(map(int,input().split()))\nvalues.sort()\nprint(f\"{values[len(values)//2]:.2f}\")",
+    "annotation": "Median-like algorithm instead of mean"
+  },
+  {
+    "submission_id": "V069",
+    "problem_family": "palindrome",
+    "expected_category": "unknown",
+    "source_code": "s=input().lower()\nprint(\"YES\" if s==s[::-1] else \"NO\")",
+    "annotation": "Case-sensitive requirement ignored"
+  },
+  {
+    "submission_id": "V070",
+    "problem_family": "integer_power",
+    "expected_category": "unknown",
+    "source_code": "a,b=map(int,input().split())\nprint(a*b)",
+    "annotation": "Required exponentiation algorithm missing"
+  }
+]
