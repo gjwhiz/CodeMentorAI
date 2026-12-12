@@ -22,6 +22,17 @@ class DatabaseUnavailable(Exception):
     pass
 
 
+class ApiError(Exception):
+    def __init__(
+        self, status_code: int, code: str, message: str, headers: dict[str, str] | None = None,
+    ) -> None:
+        super().__init__(code)
+        self.status_code = status_code
+        self.code = code
+        self.message = message
+        self.headers = headers
+
+
 def error_response(
     status_code: int,
     code: str,
@@ -37,6 +48,10 @@ def error_response(
 
 
 def register_error_handlers(app: FastAPI) -> None:
+    @app.exception_handler(ApiError)
+    async def application_error(request: Request, exc: ApiError):
+        return error_response(exc.status_code, exc.code, exc.message, exc.headers)
+
     @app.exception_handler(DatabaseUnavailable)
     async def database_unavailable(request: Request, exc: DatabaseUnavailable):
         logger.warning("database_readiness_failed")

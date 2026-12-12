@@ -1,6 +1,6 @@
 # Proposed application architecture
 
-Phase 2.1 implements the local backend and database foundation. The remaining application components below are proposed. Existing `engine/` and `ml/` remain the Phase 0 baseline.
+Phase 2.1 implemented the local backend and database foundation. Phase 2.2 provides authentication and role-based access. The remaining application components are proposed. Existing `engine/` and `ml/` remain the Phase 0 baseline.
 
 ## System boundaries
 
@@ -68,8 +68,8 @@ Keep versioned API transport and response types in `api/v1/`. Keep domain rules 
 
 | Topic | Working proposal and concern |
 | --- | --- |
-| Identity | Same-origin browser, server-side sessions, invitation-only account provisioning. Confirm institutional identity and MFA requirements before shipping password credentials. |
-| Authorization | Learner, instructor and admin roles, combined with ownership, assignment scope and publication rules. Confirm whether course enrollment is needed in the first release. |
+| Identity | Administrator-provisioned email/password accounts, Argon2id, memory-only JWT access tokens and rotating HttpOnly refresh cookies. Staff MFA and email delivery are deferred. [Authentication contract](AUTHENTICATION.md). |
+| Authorization | Admin, teacher and student roles. Resolve current role and session in PostgreSQL. Future classroom routes also need ownership, assignment scope and publication rules. |
 | Python compatibility | The Phase 0 parser is 3.10, and Piston runs Python 3.12. Test 3.12 syntax and use fallback when the frozen diagnostic adapter cannot parse a submission. Pin a supported product interpreter separately. |
 | Verdict and privacy | Preserve fixture compatibility while defining whitespace, limits and error precedence. Store enough evidence for audit and hint reuse, with a retention policy. Keep hidden case details internal. |
 | Model and isolation | Support configurable advisory diagnostics for controlled academic demonstrations and keep them disabled by default for unrestricted production. Set independent quality and production runner isolation gates before opting in or enabling learner traffic. See [requirements](REQUIREMENTS.md) and [backend plan](BACKEND_PLAN.md). |

@@ -2,13 +2,13 @@ from alembic import context
 from sqlalchemy import create_engine
 from sqlalchemy.pool import NullPool
 
+from codementorai.auth.models import Base
 from codementorai.config import Settings
-from codementorai.db.base import Base
 
 
 def run_migrations_offline(settings: Settings) -> None:
     context.configure(
-        url=settings.database_url,
+        url=settings.migration_database_url,
         target_metadata=Base.metadata,
         literal_binds=True,
     )
@@ -18,7 +18,7 @@ def run_migrations_offline(settings: Settings) -> None:
 
 def run_migrations_online(settings: Settings) -> None:
     engine = create_engine(
-        settings.database_url,
+        settings.migration_database_url,
         poolclass=NullPool,
         hide_parameters=True,
         connect_args={"connect_timeout": 2},
@@ -32,7 +32,7 @@ def run_migrations_online(settings: Settings) -> None:
         engine.dispose()
 
 
-settings = Settings()
+settings = context.config.attributes.get("settings") or Settings()
 if context.is_offline_mode():
     run_migrations_offline(settings)
 else:

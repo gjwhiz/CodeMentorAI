@@ -1,6 +1,6 @@
 # Backend implementation plan
 
-Phase 2.1 implements the local foundation in step 1. Remaining implementation requires review and approval. The proposed stack is FastAPI, PostgreSQL, SQLAlchemy 2.x, psycopg, Alembic and a separate grading worker. The browser uses the versioned API on the same origin. [Architecture and directory layout](ARCHITECTURE.md).
+Phase 2.1 implemented the local foundation in step 1. Phase 2.2 implements identity and access in step 2. Remaining implementation requires review and approval. The proposed stack is FastAPI, PostgreSQL, SQLAlchemy 2.x, psycopg, Alembic and a separate grading worker. The browser uses the versioned API on the same origin. [Architecture and directory layout](ARCHITECTURE.md).
 
 ## 1. Bootstrap and PostgreSQL schema
 
@@ -11,7 +11,7 @@ Phase 2.1 implements the local foundation in step 1. Remaining implementation re
 
 | Tables | Key constraints and access |
 | --- | --- |
-| `users`, `roles`, `user_roles`, `sessions` | Unique normalized login, account state, explicit role grants and indexed session digest/expiry. Store password hashes only if using local identity. |
+| `users`, `refresh_sessions`, `refresh_tokens`, `auth_audit_events`, `auth_login_limits` | Unique normalized login, Argon2id password hash, single constrained role, revocable refresh families and digest history, audit records and shared rate counters. |
 | `assignments`, `assignment_staff`, `assignment_versions` | Explicit staff relationship, unique version numbers and a validation/publish workflow. Freeze published test, runtime and reference configuration. Scope every lookup to the caller. |
 | `test_cases`, `reference_solutions` | Foreign key to an assignment version, unique case order, visibility, language and resource policy. Access hidden data only through authorized authoring and grading paths. |
 | `submissions`, `submission_jobs`, `submission_results` | Owner, assignment version, source, language and hash of the validated request. Use an owner-scoped unique idempotency key, a unique job and result per submission, and an index for eligible jobs. Retain verdict, public projection, score, timestamps and runtime/model provenance. |
@@ -19,18 +19,7 @@ Phase 2.1 implements the local foundation in step 1. Remaining implementation re
 
 ## 2. Authentication and scoped RBAC
 
-Start with invite-only accounts. Confirm SSO and MFA requirements first. If local credentials are approved, use a maintained Argon2id password library, single-use expiring invitation and recovery tokens stored as digests, generic login failures and rate limits. Require staff MFA for learner-facing deployment or use an identity provider that enforces it. [OWASP Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
-
-Use an opaque random browser session ID in a host-only `Secure`, `HttpOnly`, `SameSite=Lax` cookie over HTTPS. Store only the session ID digest and server-side session metadata. Rotate at login and privilege changes, enforce idle and absolute expiry, and revoke on logout, account disablement and credential reset. Validate the origin and a session-bound CSRF token on browser mutations, including the login flow through a pre-authentication session. Keep raw credentials, session IDs and token values out of logs. [OWASP Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html), [OWASP CSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).
-
-| Principal | Proposed permissions |
-| --- | --- |
-| Learner | Read authorized published assignments, create submissions, and read own results and hints. |
-| Instructor | Draft, test and publish assigned material. Read only scoped learner result summaries where policy permits. |
-| Admin | Manage account lifecycle, grant roles, manage assignment staff and review administrative audit events. Raw learner source and hidden grading material require a distinct, approved resource permission. |
-| Grading worker | Use a private service identity for claiming jobs, reading assigned grading material, talking to Piston and storing results. It has no interactive routes. |
-
-Centralize action and resource authorization with default deny. Apply policy to direct fetches, list filters, hint endpoints and mutations. Resolve current role and ownership server-side, use consistent 401/403/404 rules, and audit administrative changes. Test unauthenticated, cross-user, cross-assignment, expired and revoked sessions, CSRF, role changes and denial of raw evidence. [FastAPI security dependencies](https://fastapi.tiangolo.com/tutorial/security/), [OWASP Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html).
+Phase 2.2 implements administrator-provisioned accounts, email/password login, three constrained roles, temporary-password enforcement and database-backed session revocation. Use the [authentication contract](AUTHENTICATION.md) for routes, browser protections, privileges and operating limits. Future classroom and assignment routes must combine current role with resource ownership and membership.
 
 ## 3. Versioned assignments and deterministic grading
 

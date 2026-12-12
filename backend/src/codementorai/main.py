@@ -4,7 +4,10 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from codementorai.api.errors import register_error_handlers
+from codementorai.api.v1.admin import router as admin_router
+from codementorai.api.v1.auth import router as auth_router
 from codementorai.api.v1.health import router as health_router
+from codementorai.auth.security import dummy_hash
 from codementorai.config import Settings
 from codementorai.db.session import Database
 from codementorai.logging_config import configure_logging
@@ -18,8 +21,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         configure_logging(settings.log_level)
+        if settings.auth_jwt_secret is not None:
+            dummy_hash()
         database = Database(settings)
         app.state.database = database
+        app.state.settings = settings
         try:
             logger.info("application_started")
             yield
@@ -30,4 +36,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="CodeMentorAI API", version="0.1.0", lifespan=lifespan)
     register_error_handlers(app)
     app.include_router(health_router, prefix="/api/v1")
+    app.include_router(auth_router, prefix="/api/v1")
+    app.include_router(admin_router, prefix="/api/v1")
     return app

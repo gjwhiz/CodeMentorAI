@@ -2,7 +2,7 @@
 
 CodeMentorAI is a programming feedback project. The Phase 0 prototype runs Python and C submissions through Piston, grades them against test cases, and provides progressive hints. A frozen Python model can suggest likely logical errors as optional advice.
 
-Phase 0 verification and the Phase 1.6 foundation are accepted. Phase 2.1 provides a local FastAPI and PostgreSQL backend with health probes and Alembic migrations.
+Phase 0, Phase 1.6 and Phase 2.1 are accepted. Phase 2.2 adds administrator-provisioned accounts, password authentication, refresh rotation and role-based access.
 
 ## Project guides
 
@@ -13,6 +13,7 @@ Phase 0 verification and the Phase 1.6 foundation are accepted. Phase 2.1 provid
 | [Requirements](docs/REQUIREMENTS.md) | Product behavior, privacy and acceptance criteria |
 | [Architecture](docs/ARCHITECTURE.md) | Proposed application layout and design decisions |
 | [Backend implementation plan](docs/BACKEND_PLAN.md) | Database, migrations, access control, grading and rollout |
+| [Authentication](docs/AUTHENTICATION.md) | Account provisioning, endpoint contracts and browser security |
 | [Repository and artifacts](docs/REPOSITORY.md) | Version control and frozen bundle policy |
 
 ## Workspace
@@ -26,7 +27,7 @@ Phase 0 verification and the Phase 1.6 foundation are accepted. Phase 2.1 provid
 | [ml/knowledge_base/](ml/knowledge_base/) | Progressive hints |
 | [ml/data/](ml/data/), [ml/validation/](ml/validation/), [ml/results/](ml/results/) | Datasets, held-out fixtures and recorded benchmark evidence |
 
-## Start the Phase 2.1 backend
+## Start the local backend
 
 Run from the repository root in Ubuntu WSL with Python 3.10.12, the Ubuntu venv package, Docker with Compose, and curl. Install into the separate backend environment.
 
@@ -38,34 +39,53 @@ python3 -m venv .venv
 .venv/bin/python -m pip check
 ```
 
-For first-time setup, run the following from `backend/` to create a private `.env`. The command generates a password and refuses to overwrite an existing file. Reuse that file on subsequent runs.
+The first-time setup generates the database password, JWT signing secret and restricted runtime password without printing them. It also adds missing Phase 2.2 settings to a private Phase 2.1 environment while preserving existing values. Run from `backend/`.
 
 ```bash
 umask 077
 python3 - <<'PYTHON'
 from pathlib import Path
-from secrets import token_hex
+from secrets import token_hex, token_urlsafe
 
+path = Path(".env")
 template = Path(".env.example").read_text()
-with Path(".env").open("x", encoding="utf-8") as env:
-    env.write(template.replace("POSTGRES_PASSWORD=\n", f"POSTGRES_PASSWORD={token_hex(24)}\n"))
+if not path.exists():
+    template = template.replace("POSTGRES_PASSWORD=\n", f"POSTGRES_PASSWORD={token_hex(24)}\n")
+    with path.open("x", encoding="utf-8") as env:
+        env.write(template)
+values = {
+    "AUTH_JWT_SECRET": token_urlsafe(48),
+    "AUTH_ORIGIN": "http://127.0.0.1:8000",
+    "AUTH_COOKIE_SECURE": "false",
+    "POSTGRES_RUNTIME_PASSWORD": token_hex(24),
+}
+lines = path.read_text(encoding="utf-8").splitlines()
+for key, value in values.items():
+    line = next((i for i, text in enumerate(lines) if text.startswith(key + "=")), None)
+    if line is None:
+        lines.append(f"{key}={value}")
+    elif lines[line] == f"{key}=":
+        lines[line] = f"{key}={value}"
+path.chmod(0o600)
+path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 PYTHON
 ```
 
-Start PostgreSQL, apply the migration, and run the PostgreSQL-backed tests.
+Start PostgreSQL, apply the migrations, grant the runtime role its permissions, and run the PostgreSQL-backed tests.
 
 ```bash
 docker compose up -d --wait postgres
 .venv/bin/alembic upgrade head
 .venv/bin/alembic current
 .venv/bin/alembic check
+.venv/bin/codementorai configure-local-runtime
 .venv/bin/python -B -m pytest -q
 ```
 
 Start FastAPI from the same directory.
 
 ```bash
-.venv/bin/python -B -m uvicorn codementorai.main:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log
+.venv/bin/python -B -m uvicorn codementorai.main:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log --no-proxy-headers
 ```
 
 | Local endpoint | Response |
@@ -74,7 +94,17 @@ Start FastAPI from the same directory.
 | [GET /api/v1/health](http://127.0.0.1:8000/api/v1/health) | HTTP 200, `{"status":"ok"}` |
 | [GET /api/v1/ready](http://127.0.0.1:8000/api/v1/ready) | HTTP 200, `{"status":"ready"}`, or HTTP 503 with `database_unavailable` if PostgreSQL is unavailable |
 
-PostgreSQL is published at `127.0.0.1:55432`. Change `POSTGRES_PORT` in `.env` if that port is in use. The named volume persists across stops. Run `docker compose stop postgres` from `backend/` to stop only that service. Keep both the API and database bound to loopback. The bootstrap role is for local development. Use separate least-privilege API and migration roles before deployment. The image initializes the database and its credentials on first use of the volume. Changing `.env` alone will not rotate an existing role password. [Docker port publishing](https://docs.docker.com/engine/network/port-publishing/), [Official PostgreSQL image](https://hub.docker.com/_/postgres).
+PostgreSQL is published at `127.0.0.1:55432`. Change `POSTGRES_PORT` in `.env` if that port is in use. The named volume persists across stops. Run `docker compose stop postgres` from `backend/` to stop only that service. Keep both the API and database bound to loopback. The bootstrap role runs local migrations. The runtime role is restricted to the permissions provisioned by `configure-local-runtime`. The image initializes the database and its credentials on first use of the volume. Changing `.env` alone will not rotate an existing role password. [Docker port publishing](https://docs.docker.com/engine/network/port-publishing/), [Official PostgreSQL image](https://hub.docker.com/_/postgres).
+
+## Provision the initial administrator
+
+Run this once from `backend/` in an interactive terminal. Substitute your own email and name. The CLI prompts for the temporary password and its confirmation without echoing either value.
+
+```bash
+.venv/bin/codementorai init-admin --email admin@example.com --full-name "Initial Administrator"
+```
+
+Change that password after the first login. See the [authentication contract](docs/AUTHENTICATION.md) for the required request headers and account management flow.
 
 ## Verify Phase 0
 

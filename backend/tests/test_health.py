@@ -33,7 +33,9 @@ def test_readiness_uses_real_postgresql():
 
 def test_database_authentication_failure_is_redacted(capsys):
     wrong_password = token_hex(24)
-    settings = Settings(log_level="INFO", postgres_password=SecretStr(wrong_password))
+    settings = Settings(
+        log_level="INFO", postgres_password=SecretStr(wrong_password), postgres_runtime_password=None,
+    )
     with TestClient(create_app(settings)) as client:
         response = client.get("/api/v1/ready")
         assert response.status_code == 503
