@@ -5,6 +5,7 @@ from sqlalchemy.pool import NullPool
 from codementorai.assignments.models import Assignment
 from codementorai.classrooms import models  # noqa: F401
 from codementorai.config import Settings
+from codementorai.submissions import models as submission_models  # noqa: F401
 
 
 def run_migrations_offline(settings: Settings) -> None:

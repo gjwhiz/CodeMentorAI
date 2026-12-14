@@ -1,6 +1,6 @@
 # CodeMentorAI project status
 
-**2026-12-14 · Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 accepted · Phase 2.3 approved at `76e1256`, Phase 2.4 verified locally and awaiting review**
+**2026-12-14 · Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 accepted · Phase 2.3 approved at `76e1256`, Phase 2.4 approved and closed locally at `7ae34ae`, Phase 2.5 verified locally and awaiting approval**
 
 ## Completed milestones
 
@@ -58,6 +58,13 @@
 - Alembic **0005** passed a disposable upgrade, downgrade and re-upgrade with no detected schema drift. Reprovisioned runtime grants passed readiness. The primary database remains at **0004** and has no assignment tables.
 - Phase 0 regressions passed for inference **15/15**, hints **36/36**, integrated grading **18/18** and frozen hashes **13/13**. No changes to engine/, ml/ or Piston. The approved Phase 2.3 checkpoint is still HEAD. Phase 2.4 changes remain uncommitted for review. [Development checkpoint](docs/DEVELOPMENT_CHECKPOINT.md).
 
+## Phase 2.5 submissions and grading
+
+- Implemented durable, idempotent student submissions and separate PostgreSQL-backed grading with leased attempts and fenced result writes. Real loopback HTTP verified Python and C publication-to-results workflows against Piston using disposable data. [API contract](docs/SUBMISSIONS.md), [worker runbook](docs/GRADING_WORKER.md).
+- Final locked suite **93 passed** on PostgreSQL, including 14 submissions and worker cases. Verified abandoned-lease recovery, protection against stale attempts, isolated projections and no database transaction during runner calls. Phase 0 **15/15**, **36/36**, **18/18** and frozen SHA-256 **13/13** passed.
+- Primary backup restored before upgrade. Primary now at **0006**, no schema drift, grants refreshed. API probes/Swagger/OpenAPI returned 200 and a restricted-role worker was polling the primary. All tests that created submissions used disposable databases. [Integrated review](docs/PHASE_2_5_REVIEW.md).
+- Implementation remains uncommitted for final approval. Existing deployment gates and the LOW-01 classroom backlog item remain open. Phase 2.6 has not started.
+
 ## Actual held-out benchmark
 
 The [archived log](ml/results/independent/benchmark_log.txt), [per-submission results](ml/results/independent/benchmark_results.csv) and [confusion matrix](ml/results/independent/confusion_matrix.csv) record 69 valid submissions out of 70. The ten named held-out problem families are separate from the frozen reference families. One erroneous leap-year submission passed every test, failed benchmark validity and was excluded from classification accuracy. The Phase 0 verification used the archived benchmark and ran the smoke suites locally.
@@ -93,8 +100,8 @@ Among accepted supported diagnoses, 31/34 were correct (91.18%). That figure use
 
 ## Remaining work
 
-1. Review Phase 2.4 implementation and verification in Phase 2.4R. Deterministic student grading remains future work. See the [backend plan](docs/BACKEND_PLAN.md).
-2. Add the submission API, durable worker jobs and PostgreSQL-backed CI.
+1. Review and approve Phase 2.5. Confirm the queue and deployment hardening plan before broader use. See the [backend plan](docs/BACKEND_PLAN.md).
+2. Add repeatable PostgreSQL-backed CI and deployment qualification.
 3. Integrate configurable advisory inference and progressive hints. Verify generic fallback and hidden-data boundaries.
 4. Build the frontend against the reviewed API contract. Verify performance, recovery, access controls and runner isolation before opening a pilot.
 

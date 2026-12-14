@@ -57,7 +57,7 @@ def database(disposable_database):
     try:
         with engine.begin() as connection:
             connection.execute(text(
-                "TRUNCATE assignment_concepts, concept_tags, reference_solutions, assignment_test_cases, "
+                "TRUNCATE submission_test_results, grading_jobs, submissions, assignment_concepts, concept_tags, reference_solutions, assignment_test_cases, "
                 "assignment_versions, assignments, auth_audit_events, classroom_join_codes, classroom_memberships, classrooms, "
                 "refresh_tokens, refresh_sessions, users, auth_login_limits"
             ))

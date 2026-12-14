@@ -27,6 +27,7 @@ class AssignmentVersion(Base):
     __table_args__ = (
         UniqueConstraint("assignment_id", "number"),
         UniqueConstraint("id", "language"),
+        UniqueConstraint("id", "assignment_id", "language"),
         Index("uq_assignment_versions_draft", "assignment_id", unique=True,
               postgresql_where=text("published_at IS NULL")),
         CheckConstraint("number > 0 AND generation > 0", name="version_positive"),

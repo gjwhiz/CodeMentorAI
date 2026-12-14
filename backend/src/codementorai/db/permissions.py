@@ -13,6 +13,9 @@ RUNTIME_TABLE_PRIVILEGES = {
     "assignment_versions": ("SELECT", "INSERT", "UPDATE"),
     "assignment_test_cases": ("SELECT", "INSERT", "UPDATE", "DELETE"),
     "reference_solutions": ("SELECT", "INSERT", "UPDATE", "DELETE"),
+    "submissions": ("SELECT", "INSERT", "UPDATE"),
+    "grading_jobs": ("SELECT", "INSERT", "UPDATE"),
+    "submission_test_results": ("SELECT", "INSERT"),
     "concept_tags": ("SELECT", "INSERT"),
     "assignment_concepts": ("SELECT", "INSERT", "DELETE"),
 }

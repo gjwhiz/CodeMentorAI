@@ -2,13 +2,15 @@
 
 CodeMentorAI is a programming feedback project. The Phase 0 prototype runs Python and C submissions through Piston, grades them against test cases, and provides progressive hints. A frozen Python model can suggest likely logical errors as optional advice.
 
-Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 are accepted. Phase 2.3 adds teacher-owned classrooms, student enrolment, join codes and archiving. Phase 2.3, its audit and remediation are approved for supervised local development at commit `76e1256`. Phase 2.4 adds assignment management and is under review.
+Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 are accepted. Phase 2.3 adds teacher-owned classrooms, student enrolment, join codes and archiving. Phase 2.3, its audit and remediation are approved for supervised local development at commit `76e1256`. Phase 2.4 assignment management passed independent review and local operational closure. Phase 2.5 adds student submissions and a separate grading worker for supervised local development.
 
 ## Project guides
 
 | Document | Contents |
 | --- | --- |
 | [Development checkpoint](docs/DEVELOPMENT_CHECKPOINT.md) | Current handover, scope and verification |
+| [Submissions](docs/SUBMISSIONS.md) | Submission API and result visibility |
+| [Grading worker](docs/GRADING_WORKER.md) | Queue, recovery, scoring and worker operations |
 | [Assignments](docs/ASSIGNMENTS.md) | Assignment contracts, versioning and reference validation |
 | [Contributor instructions](AGENTS.md) | Persistent rules and verification |
 | [Project status](PROJECT_STATUS.md) | Milestones, held-out results and remaining work |
@@ -115,7 +117,11 @@ For an existing database, stop the old API, apply the release schema with `alemb
 
 ## Use assignments
 
-The [assignment API](docs/ASSIGNMENTS.md) supports teacher-owned draft editing, versioning, staff-only reference validation and publication. Students see published versions and public examples within their current classrooms. Phase 2.4 requires revision 0005 and refreshed runtime grants. The primary local database was intentionally left at 0004 during verification. Use the existing private Piston service for reference validation and the full backend suite.
+The [assignment API](docs/ASSIGNMENTS.md) supports teacher-owned draft editing, versioning, staff-only reference validation and publication. Students see published versions and public examples within their current classrooms. Phase 2.4 requires revision 0005 and refreshed runtime grants. Use the existing private Piston service for reference validation and the full backend suite.
+
+## Run the grading worker
+
+Follow the [worker guide](docs/GRADING_WORKER.md) to apply revision 0006, refresh runtime grants, and start the separate process using the locked backend interpreter. The API returns 202 for an accepted [submission](docs/SUBMISSIONS.md) and clients poll for results. Keep Piston and PostgreSQL private. Use the existing local Piston service for the full regression suite.
 
 ## Verify the backend from a clean install
 

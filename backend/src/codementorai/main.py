@@ -10,6 +10,7 @@ from codementorai.api.v1.assignments import router as assignment_router
 from codementorai.api.v1.auth import router as auth_router
 from codementorai.api.v1.classrooms import router as classroom_router
 from codementorai.api.v1.health import router as health_router
+from codementorai.api.v1.submissions import router as submission_router
 from codementorai.auth.security import dummy_hash
 from codementorai.config import Settings
 from codementorai.db.session import Database
@@ -46,4 +47,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(admin_router, prefix="/api/v1")
     app.include_router(classroom_router, prefix="/api/v1")
     app.include_router(assignment_router, prefix="/api/v1")
+    app.include_router(submission_router, prefix="/api/v1")
     return app
