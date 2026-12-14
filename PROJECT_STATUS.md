@@ -97,3 +97,9 @@ Among accepted supported diagnoses, 31/34 were correct (91.18%). That figure use
 2. Add the submission API, durable worker jobs and PostgreSQL-backed CI.
 3. Integrate configurable advisory inference and progressive hints. Verify generic fallback and hidden-data boundaries.
 4. Build the frontend against the reviewed API contract. Verify performance, recovery, access controls and runner isolation before opening a pilot.
+
+### Phase 2.4 independent review follow-up
+
+- LOW-01 · Backlog. `test_pre_removal_code_cannot_restore_access` produced one unexpected teacher 401 during join-code generation. It passed in isolation and in subsequent standard and clean runs. Root cause is unconfirmed. Track recurrence under sustained CI and capture session/fixture state if it recurs. [Independent review](docs/PHASE_2_4_INDEPENDENT_REVIEW.md).
+
+- Operational closure verified on 2026-12-14. Restore-tested the private primary backup, applied 0005, restored the dedicated runtime grants, and confirmed no schema drift. The locked primary API returned 200 for health, readiness, Swagger and OpenAPI. Its assignment route denied anonymous requests.
