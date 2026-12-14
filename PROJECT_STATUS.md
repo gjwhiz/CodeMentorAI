@@ -1,6 +1,6 @@
 # CodeMentorAI project status
 
-**2026-12-12 · Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 accepted · Phase 2.3R2 verified locally, Phase 2.4 pending approval**
+**2026-12-14 · Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 accepted · Phase 2.3 approved at `76e1256`, Phase 2.4 verified locally and awaiting review**
 
 ## Completed milestones
 
@@ -13,7 +13,7 @@
 | Phase 1.6 project foundation | Documented product requirements, application design, backend sequence and artifact policy. Established the local `main` repository and initial source/evidence baseline. The `docs/` directory was empty before this work. The user approved Phase 1.6. |
 | Phase 2.1 backend and database foundation | FastAPI, isolated dependencies, private PostgreSQL, Pydantic settings, SQLAlchemy, Alembic, and automated tests. Accepted and recorded in local checkpoint `81db790`. |
 | Phase 2.2 authentication and RBAC | Administrator provisioning, Argon2id passwords, short-lived JWTs, refresh rotation and replay revocation, active-account and role enforcement, audit events, and a restricted API database role. Accepted and recorded in checkpoint `4f126da`. |
-| Phase 2.3 classroom management | Single-teacher classrooms, scoped reads and writes, enrolment history, rate-limited hashed join codes, archiving and classroom audit events. Implementation changes are uncommitted. |
+| Phase 2.3 classroom management | Single-teacher classrooms, scoped reads and writes, enrolment history, rate-limited hashed join codes, archiving and classroom audit events. Classroom implementation, audit, remediation and final verification are recorded in commit `76e1256`. |
 
 ## Phase 2.1 verification
 
@@ -51,6 +51,13 @@
 - Phase 0 reran successfully with inference **15/15**, hints **36/36**, grading **18/18** and checksums **13/13**. The engine and ML fingerprint and Piston deployment matched their baselines.
 - **GO recommendation for supervised local Phase 2.4 after approval.** [Final review](docs/PHASE_2_3_FINAL_REVIEW.md). M-07 remains a deployment gate. Python 3.12 wheel/metadata assessment found a compatible candidate with patched dnspython, pending actual interpreter and application validation. No upgrade was performed.
 
+## Phase 2.4 assignment management
+
+- Implemented classroom-scoped authoring, staff-only grading configuration, bounded reference validation, immutable publication, version cloning and archive behavior. Students see published versions and public examples while actively enrolled. [API contract](docs/ASSIGNMENTS.md).
+- **79 backend tests passed** in the existing Python 3.10.12 environment with all 42 pins matching and two upstream deprecation warnings. Disposable live HTTP verified publication and confidentiality after real Python 3.12.0 and C 10.2.0 Piston execution. A deliberately incorrect Python reference failed both configured cases.
+- Alembic **0005** passed a disposable upgrade, downgrade and re-upgrade with no detected schema drift. Reprovisioned runtime grants passed readiness. The primary database remains at **0004** and has no assignment tables.
+- Phase 0 regressions passed for inference **15/15**, hints **36/36**, integrated grading **18/18** and frozen hashes **13/13**. No changes to engine/, ml/ or Piston. The approved Phase 2.3 checkpoint is still HEAD. Phase 2.4 changes remain uncommitted for review. [Development checkpoint](docs/DEVELOPMENT_CHECKPOINT.md).
+
 ## Actual held-out benchmark
 
 The [archived log](ml/results/independent/benchmark_log.txt), [per-submission results](ml/results/independent/benchmark_results.csv) and [confusion matrix](ml/results/independent/confusion_matrix.csv) record 69 valid submissions out of 70. The ten named held-out problem families are separate from the frozen reference families. One erroneous leap-year submission passed every test, failed benchmark validity and was excluded from classification accuracy. The Phase 0 verification used the archived benchmark and ran the smoke suites locally.
@@ -86,7 +93,7 @@ Among accepted supported diagnoses, 31/34 were correct (91.18%). That figure use
 
 ## Remaining work
 
-1. Review the Phase 2.3R2 GO recommendation and open deployment gates. Versioned assignments and deterministic grading with a private Piston adapter remain proposed. See the [backend plan](docs/BACKEND_PLAN.md).
+1. Review Phase 2.4 implementation and verification in Phase 2.4R. Deterministic student grading remains future work. See the [backend plan](docs/BACKEND_PLAN.md).
 2. Add the submission API, durable worker jobs and PostgreSQL-backed CI.
 3. Integrate configurable advisory inference and progressive hints. Verify generic fallback and hidden-data boundaries.
 4. Build the frontend against the reviewed API contract. Verify performance, recovery, access controls and runner isolation before opening a pilot.

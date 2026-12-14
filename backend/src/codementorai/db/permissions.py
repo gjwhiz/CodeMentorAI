@@ -9,4 +9,10 @@ RUNTIME_TABLE_PRIVILEGES = {
     "classroom_memberships": ("SELECT", "INSERT", "UPDATE"),
     "classroom_join_codes": ("SELECT", "INSERT", "UPDATE"),
     "auth_audit_events": ("INSERT",),
+    "assignments": ("SELECT", "INSERT", "UPDATE"),
+    "assignment_versions": ("SELECT", "INSERT", "UPDATE"),
+    "assignment_test_cases": ("SELECT", "INSERT", "UPDATE", "DELETE"),
+    "reference_solutions": ("SELECT", "INSERT", "UPDATE", "DELETE"),
+    "concept_tags": ("SELECT", "INSERT"),
+    "assignment_concepts": ("SELECT", "INSERT", "DELETE"),
 }

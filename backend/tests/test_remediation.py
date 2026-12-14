@@ -12,6 +12,7 @@ from psycopg import sql
 from pydantic import SecretStr, ValidationError
 from sqlalchemy.exc import IntegrityError, ProgrammingError, TimeoutError
 
+from codementorai import cli
 from codementorai.api.middleware import RequestMiddleware
 from codementorai.config import Settings
 from codementorai.db.readiness import REQUIRED_REVISION
@@ -51,6 +52,7 @@ def test_old_schema_readiness_recovers(api, database, alembic_config):
         assert api.get("/api/v1/ready").status_code == 503
     finally:
         command.upgrade(alembic_config, REQUIRED_REVISION)
+        cli.configure_local_runtime(database[0])
     assert api.get("/api/v1/ready").status_code == 200
 
 

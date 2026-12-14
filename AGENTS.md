@@ -2,8 +2,10 @@
 
 ## Scope and workflow
 
+- Every development session must read and maintain [DEVELOPMENT_CHECKPOINT.md](docs/DEVELOPMENT_CHECKPOINT.md). Update it before work, after significant stages or architectural decisions, after blockers and testing, and before pausing or completion. Distinguish proposed, implemented, verified and approved work.
+
 - Read [project status](PROJECT_STATUS.md), [requirements](docs/REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md) and the [backend plan](docs/BACKEND_PLAN.md). Check Git status at the root before editing and preserve unrelated work.
-- Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 are accepted. Phase 2.3F covers backend remediation. Review the [remediation report](docs/PHASE_2_3_REMEDIATION.md) and use the documented clean backend install check. Wait for approval before starting assignments, submissions, a frontend, or deployment.
+- Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 are accepted. Phase 2.3F covers backend remediation. Review the [remediation report](docs/PHASE_2_3_REMEDIATION.md) and use the documented clean backend install check. Phase 2.4 assignment management is approved for supervised local development. Wait for explicit approval before starting Phase 2.5, submissions, a frontend, or deployment.
 - Preserve existing files and entry points under `engine/` and `ml/`. Put approved product code in the new application directories and use adapters for Phase 0 behavior.
 - Keep [PROJECT_STATUS.md](PROJECT_STATUS.md) current. Distinguish checks run locally from archived results. Preserve archived benchmark outputs. Remote setup and pushes require explicit approval.
 

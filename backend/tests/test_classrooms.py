@@ -452,7 +452,8 @@ def test_ordering_migration_backfills_members_and_revokes_old_codes(api, people,
     assert api.delete(class_path(classroom) + f"/members/{student['id']}",
                       headers=teacher["headers"]).status_code == 204
     command.downgrade(alembic_config, "0003")
-    command.upgrade(alembic_config, "0004")
+    command.upgrade(alembic_config, "head")
+    cli.configure_local_runtime(database[0])
     command.check(alembic_config)
     with Session(database[1]) as db:
         member = db.scalar(select(ClassroomMembership).where(

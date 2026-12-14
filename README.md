@@ -2,12 +2,14 @@
 
 CodeMentorAI is a programming feedback project. The Phase 0 prototype runs Python and C submissions through Piston, grades them against test cases, and provides progressive hints. A frozen Python model can suggest likely logical errors as optional advice.
 
-Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 are accepted. Phase 2.3 adds teacher-owned classrooms, student enrolment, join codes and archiving. Phase 2.3F hardens the backend and is awaiting review.
+Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 are accepted. Phase 2.3 adds teacher-owned classrooms, student enrolment, join codes and archiving. Phase 2.3, its audit and remediation are approved for supervised local development at commit `76e1256`. Phase 2.4 adds assignment management and is under review.
 
 ## Project guides
 
 | Document | Contents |
 | --- | --- |
+| [Development checkpoint](docs/DEVELOPMENT_CHECKPOINT.md) | Current handover, scope and verification |
+| [Assignments](docs/ASSIGNMENTS.md) | Assignment contracts, versioning and reference validation |
 | [Contributor instructions](AGENTS.md) | Persistent rules and verification |
 | [Project status](PROJECT_STATUS.md) | Milestones, held-out results and remaining work |
 | [Requirements](docs/REQUIREMENTS.md) | Product behavior, privacy and acceptance criteria |
@@ -109,7 +111,11 @@ Change that password after the first login. See the [authentication contract](do
 
 Use the [classroom API](docs/CLASSROOMS.md) with a bearer token. An administrator provisions teacher and student accounts before enrolment. Teachers create and manage their own classrooms, and administrators may create classrooms on their behalf. Students can join with a code or be enrolled by a manager. Classroom APIs appear in the local Swagger UI.
 
-For an existing database, stop the old API, apply revision `0004` with `alembic upgrade head` and rerun `codementorai configure-local-runtime`. Start the updated API after both steps. This upgrade preserves membership history and revokes older join codes, so generate fresh codes for active classrooms.
+For an existing database, stop the old API, apply the release schema with `alembic upgrade head` and rerun `codementorai configure-local-runtime`. Start the updated API after both steps. Revision 0004 preserves membership history and revokes older join codes, so generate fresh codes after upgrading from 0003.
+
+## Use assignments
+
+The [assignment API](docs/ASSIGNMENTS.md) supports teacher-owned draft editing, versioning, staff-only reference validation and publication. Students see published versions and public examples within their current classrooms. Phase 2.4 requires revision 0005 and refreshed runtime grants. The primary local database was intentionally left at 0004 during verification. Use the existing private Piston service for reference validation and the full backend suite.
 
 ## Verify the backend from a clean install
 
