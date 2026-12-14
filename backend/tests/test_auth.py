@@ -308,5 +308,5 @@ def test_alembic_upgrade_and_downgrade(database, alembic_config):
     command.upgrade(config, "head")
     command.check(config)
     with engine.connect() as connection:
-        assert connection.scalar(text("SELECT version_num FROM alembic_version")) == "0006"
+        assert connection.scalar(text("SELECT version_num FROM alembic_version")) == "0007"
     cli.configure_local_runtime(settings)

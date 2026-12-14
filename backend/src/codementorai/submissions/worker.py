@@ -18,6 +18,8 @@ from codementorai.config import Settings
 from codementorai.db.readiness import verify_readiness
 from codementorai.db.session import Database
 from codementorai.logging_config import configure_logging
+from codementorai.diagnostics import service as diagnostics
+from codementorai.diagnostics.models import Diagnosis
 from codementorai.submissions.models import GradingJob, Submission, TestExecution
 from codementorai.submissions.service import ACTIVE
 
@@ -134,6 +136,7 @@ def finish(database: Database, work: Claim, outcomes: list[runner.Execution] | N
         job.available_at = None
         submission.status = "completed"
         submission.completed_at = now
+        db.add(Diagnosis(submission_id=submission.id, created_at=now))
         return True
 
 
@@ -151,12 +154,14 @@ def process_one(database: Database) -> bool:
     return True
 
 
-def consume(database: Database, stopped: Event) -> None:
+def consume(database: Database, stopped: Event, ml_enabled: bool = False) -> None:
     logger.info("grading_worker_started")
     try:
         while not stopped.is_set():
             try:
-                if not process_one(database):
+                graded = process_one(database)
+                diagnosed = not stopped.is_set() and diagnostics.process_one(database, ml_enabled)
+                if not graded and not diagnosed:
                     stopped.wait(0.5)
             except (SQLAlchemyError, ValueError) as exc:
                 # Keep source, statement parameters and exception messages out of logs.
@@ -175,7 +180,7 @@ def main() -> int:
     database = Database(settings)
     try:
         verify_readiness(database, settings)
-        consume(database, stopped)
+        consume(database, stopped, settings.ml_assistance_enabled)
     except Exception as exc:
         logger.error("grading_worker_failed", extra={"error_type": type(exc).__name__})
         return 1

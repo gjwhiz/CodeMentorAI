@@ -10,7 +10,7 @@ from codementorai.db.permissions import RUNTIME_TABLE_PRIVILEGES
 from codementorai.db.session import Database
 
 # Update alongside the application's required schema and migration.
-REQUIRED_REVISION = "0006"
+REQUIRED_REVISION = "0007"
 REQUIRED_GRANTS = json.dumps([
     {"relation": f"public.{table}", "privilege": privilege}
     for table, privileges in RUNTIME_TABLE_PRIVILEGES.items()

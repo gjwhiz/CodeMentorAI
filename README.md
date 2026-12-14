@@ -10,6 +10,7 @@ Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 are accepted. Phase 2.3 adds teacher
 | --- | --- |
 | [Development checkpoint](docs/DEVELOPMENT_CHECKPOINT.md) | Current handover, scope and verification |
 | [Submissions](docs/SUBMISSIONS.md) | Submission API and result visibility |
+| [Diagnostics and hints](docs/DIAGNOSTICS.md) | Frozen model policy, progressive hints and safe fallback |
 | [Grading worker](docs/GRADING_WORKER.md) | Queue, recovery, scoring and worker operations |
 | [Assignments](docs/ASSIGNMENTS.md) | Assignment contracts, versioning and reference validation |
 | [Contributor instructions](AGENTS.md) | Persistent rules and verification |
@@ -121,7 +122,11 @@ The [assignment API](docs/ASSIGNMENTS.md) supports teacher-owned draft editing, 
 
 ## Run the grading worker
 
-Follow the [worker guide](docs/GRADING_WORKER.md) to apply revision 0006, refresh runtime grants, and start the separate process using the locked backend interpreter. The API returns 202 for an accepted [submission](docs/SUBMISSIONS.md) and clients poll for results. Keep Piston and PostgreSQL private. Use the existing local Piston service for the full regression suite.
+Follow the [worker guide](docs/GRADING_WORKER.md) to apply the current Alembic head, refresh runtime grants, and start the separate process using the locked backend interpreter. The API returns 202 for an accepted [submission](docs/SUBMISSIONS.md) and clients poll for results. Keep Piston and PostgreSQL private. Use the existing local Piston service for the full regression suite.
+
+## Use diagnostics and hints
+
+Phase 2.6 uses revision 0007. Migrate and refresh runtime grants before starting the API and worker. Feedback is available independently of ML. Controlled Python diagnostics require the operator setting and classroom opt-in. See the [diagnostics API and policy](docs/DIAGNOSTICS.md).
 
 ## Verify the backend from a clean install
 

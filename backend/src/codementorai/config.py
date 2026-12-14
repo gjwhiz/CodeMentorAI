@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     postgres_db: str = Field(default="codementorai", min_length=1)
     postgres_password: SecretStr = Field(min_length=16)
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
+    ml_assistance_enabled: bool = False
 
     postgres_runtime_user: str = Field(default="codementorai_runtime", min_length=1)
     postgres_runtime_password: SecretStr | None = Field(default=None, min_length=16)

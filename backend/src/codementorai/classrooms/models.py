@@ -28,6 +28,7 @@ class Classroom(Base):
     academic_year: Mapped[int]
     join_order: Mapped[int] = mapped_column(BigInteger, server_default=text("0"))
     archived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    ml_assistance_enabled: Mapped[bool] = mapped_column(server_default=text("false"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utc_now, onupdate=utc_now
