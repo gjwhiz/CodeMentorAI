@@ -1,4 +1,8 @@
 const messages: Record<string, string> = {
+  analytics_query_timeout: 'The analytics query timed out. Narrow the filters and retry.',
+  analytics_date_range: 'Use a valid UTC date range of up to 366 days.',
+  analytics_export_limit: 'This report exceeds 1,000 rows. Narrow the filters and retry.',
+  analytics_classroom_required: 'Choose a classroom to view its analytics.',
   test_position_taken: 'Choose a position that is not already occupied.',
   version_language_locked: 'Remove reference solutions before changing the language.',
   version_published: 'This snapshot is published. Create a new draft to make changes.',

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BookOpen, ChevronLeft, ChevronRight, History, LayoutDashboard, LogOut, Menu, Moon, Settings, Sun, Terminal, Users, X } from 'lucide-react'
+import { ChartNoAxesCombined, BookOpen, ChevronLeft, ChevronRight, History, LayoutDashboard, LogOut, Menu, Moon, Settings, Sun, Terminal, Users, X } from 'lucide-react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { session } from '../app/runtime'
 import type { User } from '../api/contracts'
@@ -25,6 +25,9 @@ export function Shell({ user }: { user: User }) {
     : [{ to: '/', text: 'Overview', Icon: LayoutDashboard }, { to: '/manage/classrooms', text: 'Classrooms', Icon: BookOpen },
       { to: '/manage/submissions', text: 'Submissions', Icon: History },
       ...(user.role === 'admin' ? [{ to: '/manage/accounts', text: 'Accounts', Icon: Users }] : [])]
+  const analytics = { student: ['/progress', 'My progress'], teacher: ['/manage/analytics', 'Classroom analytics'],
+    admin: ['/manage/overview', 'Academic overview'] }[user.role]
+  links.push({ to: analytics[0], text: analytics[1], Icon: ChartNoAxesCombined })
   return <div onKeyDown={(event) => { if (event.key === "Escape" && mobileOpen) setOpenAt(null) }} className={`shell ${collapsed ? 'collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
     <a href="#main" className="skip-link">Skip to content</a>
     {mobileOpen && <button className="scrim" aria-label="Dismiss navigation overlay" tabIndex={-1} onClick={() => setOpenAt(null)} />}

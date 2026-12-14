@@ -1,6 +1,6 @@
 # CodeMentorAI project status
 
-**2026-12-14 · Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 accepted · Phase 2.3 approved at `76e1256`, Phase 2.4 approved and closed locally at `7ae34ae`, Phase 2.5 accepted at `edeecb1`, Phase 2.6 accepted at `94affa5`, Phase 3A approved at `f171732`, Phase 3B verified locally and awaiting approval**
+**2026-12-14 · Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 accepted · Phase 2.3 approved at `76e1256`, Phase 2.4 approved and closed locally at `7ae34ae`, Phase 2.5 accepted at `edeecb1`, Phase 2.6 accepted at `94affa5`, Phase 3A approved at `f171732`, Phase 3B approved at `f77c3b3`, Phase 4 verified locally and awaiting approval**
 
 ## Completed milestones
 
@@ -82,6 +82,11 @@
 - Implemented classroom and enrolment management, assignment authoring and publication, staff submission oversight, and administrator accounts and academic oversight. Account search and classroom submission filters extend existing scoped routes. Primary PostgreSQL remains at **0007**.
 - Verified locally with disposable Chromium workflows and real Python and C Piston grading. Frontend **12/12**, Chromium **3/3**, PostgreSQL backend **113/113**, inference **15/15**, hints **36/36**, integrated grading **18/18**, frozen hashes **13/13**. TypeScript, lint, production build and npm audit passed. [Integrated review](docs/PHASE_3B_REVIEW.md)
 
+## Phase 4 academic analytics
+
+- Added student progress and concept evidence, personalised practice, teacher classroom analytics, aggregate administrator oversight and scoped CSV exports. PostgreSQL derives the metrics from existing records and remains at revision **0007**. [Metric and API guide](docs/ANALYTICS.md)
+- Verified **115/115** PostgreSQL backend, **13/13** frontend and **3/3** Chromium tests. Inference **15/15**, hints **36/36**, integrated grading **18/18** and frozen checksums **13/13**. TypeScript, lint, production build and dependency audit passed. [Integrated review](docs/PHASE_4_REVIEW.md)
+
 ## Actual held-out benchmark
 
 The [archived log](ml/results/independent/benchmark_log.txt), [per-submission results](ml/results/independent/benchmark_results.csv) and [confusion matrix](ml/results/independent/confusion_matrix.csv) record 69 valid submissions out of 70. The ten named held-out problem families are separate from the frozen reference families. One erroneous leap-year submission passed every test, failed benchmark validity and was excluded from classification accuracy. The Phase 0 verification used the archived benchmark and ran the smoke suites locally.
@@ -117,7 +122,7 @@ Among accepted supported diagnoses, 31/34 were correct (91.18%). That figure use
 
 ## Remaining work
 
-1. Review Phase 3B and approve Phase 4 separately. See the [backend plan](docs/BACKEND_PLAN.md).
+1. Review Phase 4 and approve final system testing separately. See the [backend plan](docs/BACKEND_PLAN.md).
 2. Add repeatable PostgreSQL-backed CI and deployment qualification.
 3. Verify performance, recovery, access controls and runner isolation before opening a pilot.
 

@@ -1,3 +1,4 @@
+import { AnalyticsPage } from '../analytics/page'
 import { StaffHome, StaffSubmissionPage, SubmissionList as StaffSubmissions } from '../staff/oversight'
 import { Accounts, UserPage } from '../staff/accounts'
 import { Builder } from '../staff/builder'
@@ -78,10 +79,13 @@ export function App() {
         <Route path="/manage/submissions/:submissionId" element={<StaffSubmissionPage/>}/>
       </Route>
       <Route element={<Staff only="teacher"/>}><Route path="/manage/classrooms/:roomId/new" element={<Builder create/>}/></Route>
+      <Route element={<Staff only="teacher"/>}><Route path="/manage/analytics" element={<AnalyticsPage role="teacher"/>}/></Route>
       <Route element={<Staff only="admin"/>}>
+        <Route path="/manage/overview" element={<AnalyticsPage role="admin"/>}/>
         <Route path="/manage/accounts" element={<Accounts/>}/><Route path="/manage/accounts/:userId" element={<UserPage/>}/>
       </Route>
       <Route element={<Students />}>
+        <Route path="/progress" element={<AnalyticsPage role="student"/>}/>
         <Route path="/classrooms" element={<ClassroomsPage />} />
         <Route path="/classrooms/:classroomId" element={<ClassroomPage />} />
         <Route path="/classrooms/:classroomId/assignments/:assignmentId" element={<AssignmentPage />} />

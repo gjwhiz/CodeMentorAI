@@ -1,20 +1,30 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 
-import {login,join,editAndSubmit} from './helpers'
+import { login, join, editAndSubmit } from './helpers'
 
 interface Fixture {
-  email: string; password: string; newPassword: string
-  teacherEmail: string; teacherPassword: string; joinCodes: Record<string, string>
+  email: string
+  password: string
+  newPassword: string
+  secondEmail: string
+  secondPassword: string
+  teacherEmail: string
+  teacherPassword: string
+  joinCodes: Record<string, string>
 }
 const fixture = () => JSON.parse(readFileSync('tmp/e2e/fixture.json', 'utf8')) as Fixture
 const wrongPython = 'a=list(map(int,input().split()))\ns=5\nfor x in a:\n    s+=x\nprint(s)'
 const correctC = '#include <stdio.h>\nint main(void) { int n; scanf("%d", &n); printf("%d\\n", 2*n); }'
 
-test('student completes password change, enrolment and Python/C grading with progressive hints', async ({ page, context }) => {
+test('student completes password change, enrolment and Python/C grading with progressive hints', async ({
+  page,
+  context,
+  browser,
+}) => {
   const data = fixture()
   const errors: string[] = []
-  page.on('pageerror', error => errors.push(error.message))
+  page.on('pageerror', (error) => errors.push(error.message))
   await login(page, data.email, data.password)
   await expect(page.getByRole('heading', { name: 'Change password' })).toBeVisible()
   await page.goto('/classrooms')
@@ -26,9 +36,16 @@ test('student completes password change, enrolment and Python/C grading with pro
   await expect(page.getByText('Password updated.', { exact: false })).toBeVisible()
   await login(page, data.email, data.newPassword)
   await expect(page.getByRole('heading', { name: 'Welcome, Avery' })).toBeVisible()
-  expect((await context.cookies()).some(cookie => cookie.httpOnly && cookie.name.includes('refresh'))).toBe(true)
-  expect(await page.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)]
-    .some(key => /token|password/i.test(key)))).toBe(false)
+  expect((await context.cookies()).some((cookie) => cookie.httpOnly && cookie.name.includes('refresh'))).toBe(
+    true,
+  )
+  expect(
+    await page.evaluate(() =>
+      [...Object.keys(localStorage), ...Object.keys(sessionStorage)].some((key) =>
+        /token|password/i.test(key),
+      ),
+    ),
+  ).toBe(false)
   await expect(page.getByText('You have not joined a classroom yet.')).toHaveCount(0)
   await page.getByRole('link', { name: 'Classrooms', exact: true }).click()
   await expect(page.getByText('You have not joined a classroom yet.')).toBeVisible()
@@ -69,6 +86,51 @@ test('student completes password change, enrolment and Python/C grading with pro
   await editAndSubmit(page, wrongPython)
   await expect(page.getByText('General or execution-based guidance.')).toBeVisible({ timeout: 30000 })
   await expect(page.getByText('Advisory diagnosis.', { exact: false })).toHaveCount(0)
+  await page.getByRole('link', { name: 'My progress' }).click()
+  await expect(page.getByRole('heading', { name: 'My progress' })).toBeVisible()
+  await expect(page.getByText('Average best score').locator('..')).toContainText('33.3%')
+  await expect(page.getByText('Completed attempts').locator('..')).toContainText('3')
+  await expect(page.getByText('Solved assignments').locator('..')).toContainText('1')
+  await expect(page.getByText(/Practice iteration, where observed scores/)).toHaveCount(2)
+  const historyDownload = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Submission history CSV' }).click()
+  const downloaded = await historyDownload
+  const history = readFileSync((await downloaded.path())!, 'utf8')
+  expect(history).toContain('assignment_id,version_id')
+  expect(history.trim().split(/\r?\n/)).toHaveLength(4)
+  expect(history).not.toContain('17244')
+  await page.screenshot({ path: 'tmp/e2e/student-progress.png', fullPage: true })
+  const learner = await browser.newPage()
+  const teacherPage = await browser.newPage()
+  try {
+    await login(learner, data.secondEmail, data.secondPassword)
+    await expect(learner.getByRole('heading', { name: 'Welcome, Riley' })).toBeVisible()
+    await join(learner, 'Algorithms Lab', data.joinCodes['Algorithms Lab'])
+    await learner.getByRole('link', { name: /Sum a list/ }).click()
+    await editAndSubmit(learner, 'print(sum(map(int,input().split())))')
+    await expect(learner.getByText('100%', { exact: true })).toBeVisible()
+    await login(teacherPage, data.teacherEmail, data.teacherPassword)
+    await expect(teacherPage.getByRole('heading', { name: 'Teacher workspace' })).toBeVisible()
+    await teacherPage.getByRole('link', { name: 'Classroom analytics' }).click()
+    await teacherPage.getByLabel('Classroom', { exact: true }).selectOption({ label: 'Algorithms Lab' })
+    await teacherPage.getByRole('button', { name: 'Apply filters' }).click()
+    await expect(teacherPage.locator('.metric').filter({ hasText: 'Average best score' })).toContainText('66.7%')
+    await expect(teacherPage.getByText('Active students').locator('..')).toContainText('2')
+    await expect(teacherPage.getByRole('rowheader', { name: 'Riley Student' })).toBeVisible()
+    await expect(teacherPage.getByText('Participation 75.0% · Completion 50.0%')).toBeVisible()
+    const pendingReport = teacherPage.waitForEvent('download')
+    await teacherPage.getByRole('button', { name: 'Student performance CSV' }).click()
+    const report = readFileSync((await (await pendingReport).path())!, 'utf8')
+    expect(report).toMatch(/Riley Student,1,1,100/)
+    expect(report).toMatch(/Avery Student,2,1,50/)
+    await teacherPage.getByLabel('Language', { exact: true }).selectOption('c')
+    await teacherPage.getByRole('button', { name: 'Apply filters' }).click()
+    await expect(teacherPage.locator('.metric').filter({ hasText: 'Average best score' })).toContainText('100.0%')
+    await teacherPage.screenshot({ path: 'tmp/e2e/teacher-analytics.png', fullPage: true })
+  } finally {
+    await learner.close()
+    await teacherPage.close()
+  }
   await page.getByRole('link', { name: 'Submissions', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Submission history' })).toBeVisible()
   await expect(page.getByRole('link', { name: /Double an integer/ })).toContainText('100%')

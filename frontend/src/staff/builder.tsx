@@ -305,6 +305,14 @@ function VersionBody({ v, room, latest }: { v: Version; room: Classroom; latest:
       <div className="spread">
         <Badge value={v.status} />
         <div className="actions">
+          {!admin && (
+            <Link
+              className="button secondary"
+              to={prefix + '/analytics?classroom_id=' + room.id + '&assignment_id=' + v.id}
+            >
+              Assignment analytics
+            </Link>
+          )}
           {manage && v.published_at && latest.published_at && (
             <Button
               disabled={action.busy}

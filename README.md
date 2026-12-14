@@ -133,6 +133,10 @@ Follow the [frontend guide](docs/FRONTEND.md) to run the API, worker and Vite ap
 
 Phase 2.6 uses revision 0007. Migrate and refresh runtime grants before starting the API and worker. Feedback is available independently of ML. Controlled Python diagnostics require the operator setting and classroom opt-in. See the [diagnostics API and policy](docs/DIAGNOSTICS.md).
 
+## Academic analytics and reporting
+
+Students can review progress and concept evidence, find eligible practice assignments, and export personal CSV reports. Teachers can analyse owned classrooms, and administrators can view institution-wide summaries. The [analytics guide](docs/ANALYTICS.md) defines the metrics, privacy scope and reports.
+
 ## Verify the backend from a clean install
 
 Run `sh tests/check_clean_install.sh -q` from `backend/` with the local PostgreSQL service healthy and the private environment configured. This runs the same setup command in a temporary venv and uses disposable PostgreSQL databases. The installer prints the venv interpreter and pip paths and installs the exact lock pins. Refresh the lock from an isolated backend interpreter after reviewing selected version changes. Use that interpreter's `-m pip` and distribution inventory when regenerating the lock.

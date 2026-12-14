@@ -311,13 +311,24 @@ function AssignmentList({ room }: { room: Classroom }) {
 }
 function RoomBody({ room }: { room: Classroom }) {
   const [tab, setTab] = useState('Assignments'),
-    action = useAction()
+    action = useAction(),
+    admin = useAdmin()
   return (
     <>
       <Link className="back" to={prefix + '/classrooms'}>
         ← Classrooms
       </Link>
-      <PageHeading title={room.name} text={[room.subject, room.semester, room.academic_year].join(' · ')} />
+      <PageHeading
+        title={room.name}
+        text={[room.subject, room.semester, room.academic_year].join(' · ')}
+        action={
+          !admin && (
+            <Link className="button secondary" to={prefix + '/analytics?classroom_id=' + room.id}>
+              Classroom analytics
+            </Link>
+          )
+        }
+      />
       {room.archived_at && <Badge value="archived" />}
       <p>{room.description}</p>
       <div className="staff-tabs">

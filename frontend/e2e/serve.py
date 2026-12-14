@@ -71,7 +71,7 @@ def account(client, email, password):
 
 
 def setup_assignment(client, base, teacher, title, language, code, inputs):
-    payload = {"title": title, "language": language, "description": (
+    payload = {"title": title, "language": language, "tags": ["iteration"] if language == "python" else ["arithmetic"], "description": (
         "Read the supplied integers and print their sum." if language == "python"
         else "Read one integer and print twice its value."
     ), "starter_code": "# Write your solution\n" if language == "python" else "/* Write your solution */\n",
@@ -92,19 +92,22 @@ def provision(settings, app):
     password, new_password, teacher_password = (token_urlsafe(26) for _ in range(3))
     student_email = f"student-{token_hex(5)}@example.com"
     teacher_email = f"teacher-{token_hex(5)}@example.com"
+    second_email = f"second-{token_hex(5)}@example.com"
+    second_password = token_urlsafe(26)
     admin_email = f"admin-{token_hex(5)}@example.com"
     admin_password = token_urlsafe(26)
     with DatabaseInstance(settings) as db:
         with db.session.begin() as session:
             for name, email, role, secret in (
                 ("Morgan Admin", admin_email, Role.ADMIN, admin_password),
+                ("Riley Student", second_email, Role.STUDENT, second_password),
                 ("Avery Student", student_email, Role.STUDENT, password),
                 ("Jordan Teacher", teacher_email, Role.TEACHER, teacher_password),
             ):
                 user = create_user(session, CreateUser(
                     email=email, full_name=name, role=role, temporary_password=secret,
                 ), actor_id=None)
-                if role == Role.TEACHER:
+                if role == Role.TEACHER or email == second_email:
                     user.must_change_password = False
 
     with TestClient(app, base_url=ORIGIN) as client:
@@ -124,7 +127,7 @@ def provision(settings, app):
                 setup_assignment(client, base, teacher, "Double an integer", "c", c, [("3", "6"), ("19387", "38774")])
             codes[name] = checked(client.post(base + "/join-code", headers=teacher, json={}), 201)["code"]
 
-    return {"adminEmail": admin_email, "adminPassword": admin_password, "email": student_email, "password": password, "newPassword": new_password,
+    return {"secondEmail": second_email, "secondPassword": second_password, "adminEmail": admin_email, "adminPassword": admin_password, "email": student_email, "password": password, "newPassword": new_password,
             "teacherEmail": teacher_email, "teacherPassword": teacher_password, "joinCodes": codes}
 
 

@@ -221,3 +221,50 @@ Final automated results were 12/12 frontend, 3/3 Chromium, 113/113 PostgreSQL, 1
 Changes are in frontend/src/staff, shell/routing/styles/API client, frontend/e2e and frontend/tests, two FastAPI list routes and one backend test file. Documentation includes the review, checkpoint, frontend guide and API contracts, project status and README. Engine, ML, frozen files and both dependency locks have clean diffs. The two pre-existing review line-ending changes are preserved. HEAD is f171732 on main with an empty index. Phase 3B remains uncommitted.
 
 Resume by checking Git and reading this checkpoint and PHASE_3B_REVIEW. Start the private services using the exact commands in FRONTEND.md. Run the documented frontend verification from frontend and run `tmp/r2-venv/bin/python -B -m pytest -q -p no:cacheprovider` from backend. The latest logs are frontend/tmp/phase3b-final-browser.log and backend/tmp/phase3b-final-pytest.log. This milestone recommends GO for supervised local Phase 4 after user approval. Preserve the production gates and await approval before beginning Phase 4.
+
+## Phase 4 · approved scope and implementation plan
+
+Phase 3B was approved and is already committed as f77c3b3 with the requested message. The two historical line-ending edits are outside the commit. Phase 4 adds deterministic academic analytics, concept evidence, eligible practice recommendations and CSV downloads for existing student, teacher and administrator workspaces. Existing dashboards and API authorization remain the baseline.
+
+Implement scoped PostgreSQL aggregates under the existing FastAPI session and SQLAlchemy connection, with no persistent analytics tables or migration unless necessary. Completed deterministic grades only contribute to academic metrics. Deduplicate by student and logical assignment across versions, use best score for academic summaries, and report first/latest comparisons separately. Solved means a completed passing verdict. Use current authorized published assignments as the completion denominator. Teach concept scores from exact graded-version tags, one student-assignment contribution per concept, with at least two distinct assignments for a band. Apply the proposed 60/80 thresholds as observed evidence. Keep advisory diagnostic categories separate from deterministic verdicts. Recommend only eligible published work, prioritize unsolved work tied to supported gaps and provide explicitly general beginner recommendations when appropriate.
+
+Sequence: inspect records and grants, implement scoped filter/aggregate/export contracts, add accessible charts and report actions to each role, use synthetic PostgreSQL fixtures and real Chromium tests, run all regressions and document results. CSV limits, date bounds, scope validation, formula protection and public-safe fields apply server-side. Reuse the existing local services and private runner. Keep the 128 KiB request limit and dedicated runtime grants. Preserve engine, ML, frozen hashes and historical reports. No model changes, external AI, primary reset, public deployment, remote push or Phase 5. Leave Phase 4 uncommitted. Maintain retention, dependency advisories, runner isolation, shared-module debt and multi-worker testing gates.
+
+| Scope | Initial status |
+| --- | --- |
+| Phase 3B closure and historical diff separation | verified |
+| Student progress, attempt comparisons, trend and language metrics | missing |
+| Concept evidence, insufficiency bands and practice ranking | missing |
+| Teacher participation, scores, distributions, students, diagnostics, activities and filters | missing |
+| Institution summaries | missing |
+| Scoped CSV exports | missing |
+| Role-specific dashboards, accessible charts and download actions | missing |
+| PostgreSQL, Chromium and final regressions | missing |
+| PDF, new models and Phase 5 | deferred |
+
+Acceptance requires known fixture results across roles and languages, confidentiality and isolation checks, verified CSV contents, bounded filters, full local regression and service evidence, ANALYTICS and PHASE_4_REVIEW documentation, and a recommendation for final system testing.
+
+Implemented the initial backend scope and report endpoints using existing tables. Staff completed history follows existing oversight access, while participation and completion denominators use current active roster and published assignments. Student access derives from current membership. Trend uses weekly best-score contributions, and exact-version concept tags keep curriculum topics separate from advisory error categories. Next validate against known PostgreSQL fixtures and build the role pages.
+
+Student, teacher and administrator analytics views are integrated with existing routes and theme tokens. Recharts 3.11.3 is a locked lazy dependency with tabular chart values. Student progress and teacher roster metrics use bounded API results. CSV downloads use the authenticated client. Two initial PostgreSQL tests passed with independently calculated fixtures. Browser coverage now exercises a second learner and confirmed Python/C grades. Next run the full browser and backend suites and check whether any fixture or frontend behavior requires correction.
+
+The first Chromium analytics pass exercised administrator download, student progress/CSV and a second learner's real Python grade, then failed on the teacher classroom selector's accessible name. Added explicit names matching the visible labels. Added teacher deep links, a semantic student performance table and a three-second per-statement database budget for the analytics transaction. Re-run the affected checks before closure.
+
+### Phase 4 final handover
+
+| Requirement | Final status | Evidence |
+| --- | --- | --- |
+| Phase 3B local checkpoint and historical diff separation | verified | f77c3b3 already recorded the requested commit. |
+| Student progress, date/language filtering, history, assignment/version deduplication, first/latest/best and weekly trends | verified | Synthetic PostgreSQL test plus real Chromium student grades and CSV. |
+| Concept weighting, insufficient evidence, bands and eligible recommendations | verified | PostgreSQL exact-version tags, distinct assignment evidence, archive/deadline checks and ranking, plus browser practice reasons. |
+| Teacher classroom, student and assignment metrics, scores, distributions, trends, and evidence-separated errors | verified | Scoped PostgreSQL tests and Chromium teacher metrics, language filter and roster CSV. |
+| Administrator account, classroom, lifecycle, grading and participation aggregation | verified | PostgreSQL tests and real browser overview and CSV. |
+| Report bounds, spreadsheet protection, sensitive omission, role and nested scope | verified | PostgreSQL limits and escaped CSV checks, valid browser downloads by role. |
+| Frontend integration and local regressions | verified | 13 frontend, three Chromium, 115 PostgreSQL, 15 inference, 36 hints, 18 core and 13 frozen hashes passed. TypeScript, lint, build and dependency audit passed. |
+| PDF and Phase 5, model additions and production qualification | deferred | CSV is the approved reporting scope. Additional milestones require approval. |
+
+The earlier browser failures came from ambiguous locators for the classroom select, learner name and average label. The final 3/3 run uses explicitly named selects, the learner row header and scoped score card assertions. It checked 33.3% student average, 66.7% teacher average and a 100% teacher C view, with independent grade counts and matching downloads. Browser data was disposable. Evidence is in frontend/tmp/phase4-final-browser.log, frontend/tmp/e2e and backend/tmp/phase4-final-pytest.log. Piston identity and start time remained stable during Phase 4. Primary PostgreSQL is healthy at 0007 and Alembic detected no drift. FastAPI serves the new route and the frontend proxy, worker and loopback Piston were verified.
+
+Changes are under backend/src/codementorai/analytics, api/v1/analytics.py, main.py, backend/tests/test_analytics.py, frontend/src/analytics, frontend route/shell/staff integration, tests and browser fixtures. Recharts is the only direct dependency addition. Updated README, PROJECT_STATUS and this checkpoint. Added ANALYTICS and PHASE_4_REVIEW. Engine, ML, frozen artifacts and the backend lock have clean diffs. Git remains on main at f77c3b3 with Phase 4 unstaged alongside the two preserved line-ending edits.
+
+Resume by reviewing the Phase 4 report and analytics contract. Exact service start and verification commands are in FRONTEND.md. Reproduce with the locked PostgreSQL suite from backend, npm scripts documented under frontend verification and the Phase 0 commands in AGENTS.md. Browser tests use a separate database and worker. Current limitations include capped dashboard lists, emulated mobile and Chromium coverage, CSV-only reports and existing deployment gates. Recommendation is GO for supervised local final system testing after approval. Await approval before committing Phase 4 or beginning Phase 5.
