@@ -167,3 +167,19 @@ ml/venv/bin/python -B ml/scripts/test_core.py
 ```
 
 Read the printed failure counts. Preserve the archived [held-out benchmark](ml/results/independent/benchmark_log.txt).
+
+## Phase 5 local operations
+
+Phase 5 uses a dedicated CPython 3.12.16 backend prefix and a Python 3.12 dependency lock. The original Python 3.10 environment remains available for rollback. From `backend/`, use an isolated uv installation and:
+
+```sh
+UV_PYTHON_INSTALL_DIR="$PWD/tmp/phase5-python" \
+  UV_PYTHON_BIN_DIR="$PWD/tmp/phase5-tools-bin" uv python install 3.12.16
+BACKEND_PYTHON="$PWD/tmp/phase5-python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12" \
+  BACKEND_LOCK=requirements-py312.lock BACKEND_VENV="$PWD/tmp/phase5-venv" sh setup-venv.sh
+tmp/phase5-venv/bin/python -B -m pytest -q -p no:cacheprovider
+```
+
+The runtime path shown above is the Ubuntu WSL x86-64 build. To roll back, stop only the local API and worker gracefully and use their previous `tmp/r2-venv/bin/python` commands with the same local configuration. Follow the [frontend guide](docs/FRONTEND.md) for current start commands.
+
+Use the [security and retention guide](docs/SECURITY_AND_LIMITATIONS.md) for the separate maintenance identity, dry-run cleanup and runner limits. The [final feature matrix](docs/FINAL_FEATURE_MATRIX.md) records scope and release gaps. The [Phase 5 review](docs/PHASE_5_REVIEW.md) records observed verification.

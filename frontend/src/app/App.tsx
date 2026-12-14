@@ -1,9 +1,8 @@
-import { AnalyticsPage } from '../analytics/page'
 import { StaffHome, StaffSubmissionPage, SubmissionList as StaffSubmissions } from '../staff/oversight'
 import { Accounts, UserPage } from '../staff/accounts'
 import { Builder } from '../staff/builder'
 import { Rooms, RoomPage } from '../staff/classrooms'
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Link, Navigate, Outlet, Route, Routes } from 'react-router'
 import { LayoutDashboard } from 'lucide-react'
 import { session } from './runtime'
@@ -14,6 +13,8 @@ import { ClassroomPage, ClassroomsPage } from '../features/classrooms'
 import { Dashboard } from '../features/dashboard'
 import { AssignmentPage } from '../features/assignments'
 import { HistoryPage, SubmissionPage } from '../features/submissions'
+
+const AnalyticsPage = lazy(async () => ({default: (await import('../analytics/page')).AnalyticsPage}))
 
 function Authenticated() {
   const auth = useSession()
@@ -79,13 +80,13 @@ export function App() {
         <Route path="/manage/submissions/:submissionId" element={<StaffSubmissionPage/>}/>
       </Route>
       <Route element={<Staff only="teacher"/>}><Route path="/manage/classrooms/:roomId/new" element={<Builder create/>}/></Route>
-      <Route element={<Staff only="teacher"/>}><Route path="/manage/analytics" element={<AnalyticsPage role="teacher"/>}/></Route>
+      <Route element={<Staff only="teacher"/>}><Route path="/manage/analytics" element={<Suspense fallback={<Pending/>}><AnalyticsPage role="teacher"/></Suspense>}/></Route>
       <Route element={<Staff only="admin"/>}>
-        <Route path="/manage/overview" element={<AnalyticsPage role="admin"/>}/>
+        <Route path="/manage/overview" element={<Suspense fallback={<Pending/>}><AnalyticsPage role="admin"/></Suspense>}/>
         <Route path="/manage/accounts" element={<Accounts/>}/><Route path="/manage/accounts/:userId" element={<UserPage/>}/>
       </Route>
       <Route element={<Students />}>
-        <Route path="/progress" element={<AnalyticsPage role="student"/>}/>
+        <Route path="/progress" element={<Suspense fallback={<Pending/>}><AnalyticsPage role="student"/></Suspense>}/>
         <Route path="/classrooms" element={<ClassroomsPage />} />
         <Route path="/classrooms/:classroomId" element={<ClassroomPage />} />
         <Route path="/classrooms/:classroomId/assignments/:assignmentId" element={<AssignmentPage />} />

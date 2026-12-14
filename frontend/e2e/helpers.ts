@@ -16,11 +16,18 @@ export async function editAndSubmit(page: Page, code: string, simulateLostRespon
   await expect(editor).toBeAttached()
   await page.locator('.monaco-editor .view-lines').click()
   await page.keyboard.press('ControlOrMeta+a')
-  await page.keyboard.insertText(code)
+  if (code.includes('\n')) {
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+    await page.evaluate(source => navigator.clipboard.writeText(source), code)
+    await page.keyboard.press('ControlOrMeta+v')
+  } else {
+    await page.keyboard.insertText(code)
+  }
   await expect(page.getByRole('button', { name: 'Submit code' })).toBeEnabled()
   let submittedKey: string | undefined
   if (simulateLostResponse) {
     await page.route('**/api/v1/submissions', async route => {
+      expect(route.request().postDataJSON().source_code).toBe(code)
       submittedKey = route.request().headers()['idempotency-key']
       const accepted = await route.fetch()
       expect(accepted.status()).toBe(202)
@@ -33,6 +40,7 @@ export async function editAndSubmit(page: Page, code: string, simulateLostRespon
   await page.getByRole('button', { name: simulateLostResponse ? 'Retry submission' : 'Submit code' }).click()
   const reply = await accepted
   expect(reply.status()).toBe(202)
+  expect(reply.request().postDataJSON().source_code).toBe(code)
   if (simulateLostResponse) {
     expect(submittedKey).toBeTruthy()
     expect(reply.request().headers()['idempotency-key']).toBe(submittedKey)

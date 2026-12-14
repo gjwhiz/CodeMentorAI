@@ -40,7 +40,8 @@ def isolated_database():
         "postgres_db": name, "postgres_runtime_user": role,
         "postgres_runtime_password": SecretStr(token_urlsafe(32)),
         "auth_jwt_secret": SecretStr(token_urlsafe(48)),
-        "auth_origin": ORIGIN, "auth_cookie_secure": False, "ml_assistance_enabled": True,
+        "auth_origin": ORIGIN, "auth_cookie_secure": False,
+        "ml_assistance_enabled": os.environ.get("CODEMENTOR_TEST_ML", "true") == "true",
     })
     with psycopg.connect(host=local.postgres_host, port=local.postgres_port, dbname=local.postgres_db,
                          user=local.postgres_user, password=local.postgres_password.get_secret_value(),
@@ -151,7 +152,7 @@ def serve():
             "POSTGRES_DB": settings.postgres_db, "POSTGRES_RUNTIME_USER": settings.postgres_runtime_user,
             "POSTGRES_RUNTIME_PASSWORD": settings.postgres_runtime_password.get_secret_value(),
             "AUTH_JWT_SECRET": settings.auth_jwt_secret.get_secret_value(), "AUTH_ORIGIN": ORIGIN,
-            "AUTH_COOKIE_SECURE": "false", "ML_ASSISTANCE_ENABLED": "true",
+            "AUTH_COOKIE_SECURE": "false", "ML_ASSISTANCE_ENABLED": str(settings.ml_assistance_enabled).lower(),
         }
         child = subprocess.Popen([sys.executable, "-B", "-m", "codementorai.submissions.worker"], env=environment)
         # Uvicorn re-raises SIGTERM after its graceful shutdown. Preserve execution

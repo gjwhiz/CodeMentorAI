@@ -16,6 +16,7 @@ from codementorai.auth.models import Role, User
 from codementorai.auth.schemas import CreateUser
 from codementorai.auth.security import hash_password
 from codementorai.config import Settings
+from codementorai.db import maintenance
 from codementorai.db.permissions import RUNTIME_TABLE_PRIVILEGES
 from codementorai.db.session import Database
 
@@ -90,12 +91,25 @@ def main(argv: list[str] | None = None) -> int:
     initial.add_argument("--email", required=True)
     initial.add_argument("--full-name", required=True)
     commands.add_parser("configure-local-runtime", help="Grant local PostgreSQL runtime permissions")
+    commands.add_parser("configure-local-maintenance", help="Provision a distinct local maintenance role")
+    retention = commands.add_parser("retention", help="Inspect or apply one bounded operational retention batch")
+    retention.add_argument("category", choices=maintenance.TARGETS)
+    retention.add_argument("--days", type=int)
+    retention.add_argument("--limit", type=int, default=500)
+    retention.add_argument("--apply", action="store_true")
     args = parser.parse_args(argv)
     try:
         settings = Settings()
         if args.command == "configure-local-runtime":
             configure_local_runtime(settings)
             print("Local runtime role configured.")
+        elif args.command == "configure-local-maintenance":
+            maintenance.configure(settings)
+            print("Local maintenance role configured.")
+        elif args.command == "retention":
+            with maintenance.connect(settings) as connection:
+                count = maintenance.clean(connection, args.category, days=args.days, limit=args.limit, apply=args.apply)
+            print(f"{args.category}: {count} rows " + ("processed." if args.apply else "eligible in this batch."))
         else:
             if not sys.stdin.isatty():
                 raise ValueError("Initial administrator provisioning requires an interactive terminal.")

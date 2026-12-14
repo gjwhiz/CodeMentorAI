@@ -427,6 +427,7 @@ export function AnalyticsPage({ role }: { role: Role }) {
   const search = '?' + filters.toString()
   const tracked = useQuery({
     queryKey: ['analytics', search, offset],
+    refetchOnMount: 'always',
     enabled: role !== 'teacher' || !!classroom,
     queryFn: ({ signal }) =>
       get<Analytics>('/analytics' + search + (filters.size ? '&' : '') + 'offset=' + offset, signal),

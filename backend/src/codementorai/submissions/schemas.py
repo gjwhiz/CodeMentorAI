@@ -61,3 +61,8 @@ class SubmissionResults(SubmissionView):
 
 class StaffSubmissionResults(StaffSubmissionView):
     cases: list[StaffCaseView]
+
+
+class SubmittedSource(BaseModel):
+    language: Language
+    source_code: str

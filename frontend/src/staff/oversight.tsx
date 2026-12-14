@@ -4,6 +4,7 @@ import { Activity, BookOpen, CalendarDays, Users } from 'lucide-react'
 import type { Assignment, Classroom, Diagnostic, User } from '../api/contracts'
 import { Badge, Empty, LabelledDate, PageHeading, Pager } from '../components/ui'
 import { Load, listPath, prefix, useAdmin, useRead } from './shared'
+import { SubmittedSource } from '../features/submissions'
 import type { Member, StaffResults, StaffSubmission } from './types'
 
 export function SubmissionList({
@@ -116,6 +117,7 @@ export function StaffSubmissionPage() {
           </section>
         )}
       </Load>
+      {submissionId && <SubmittedSource key={submissionId} id={submissionId} />}
     </>
   )
 }

@@ -1,5 +1,6 @@
 import asyncio
 import json
+import sys
 from importlib.metadata import version
 from pathlib import Path
 from secrets import token_hex
@@ -20,7 +21,8 @@ from codementorai.main import create_app
 
 
 def test_backend_environment_matches_lock():
-    for line in (Path(__file__).resolve().parents[1] / "requirements.lock").read_text().splitlines():
+    lock = "requirements-py312.lock" if sys.version_info[:2] == (3, 12) else "requirements.lock"
+    for line in (Path(__file__).resolve().parents[1] / lock).read_text().splitlines():
         if line and not line.startswith("#"):
             distribution, expected = line.split("==")
             assert version(distribution) == expected, distribution

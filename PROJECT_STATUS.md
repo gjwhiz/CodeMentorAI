@@ -1,6 +1,6 @@
 # CodeMentorAI project status
 
-**2026-12-14 · Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 accepted · Phase 2.3 approved at `76e1256`, Phase 2.4 approved and closed locally at `7ae34ae`, Phase 2.5 accepted at `edeecb1`, Phase 2.6 accepted at `94affa5`, Phase 3A approved at `f171732`, Phase 3B approved at `f77c3b3`, Phase 4 verified locally and awaiting approval**
+**2026-12-14 · Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 accepted · Phase 2.3 approved at `76e1256`, Phase 2.4 approved and closed locally at `7ae34ae`, Phase 2.5 accepted at `edeecb1`, Phase 2.6 accepted at `94affa5`, Phase 3A approved at `f171732`, Phase 3B approved at `f77c3b3`, Phase 4 approved at `9e41ea8`, Phase 5 verified for supervised local review**
 
 ## Completed milestones
 
@@ -87,6 +87,12 @@
 - Added student progress and concept evidence, personalised practice, teacher classroom analytics, aggregate administrator oversight and scoped CSV exports. PostgreSQL derives the metrics from existing records and remains at revision **0007**. [Metric and API guide](docs/ANALYTICS.md)
 - Verified **115/115** PostgreSQL backend, **13/13** frontend and **3/3** Chromium tests. Inference **15/15**, hints **36/36**, integrated grading **18/18** and frozen checksums **13/13**. TypeScript, lint, production build and dependency audit passed. [Integrated review](docs/PHASE_4_REVIEW.md)
 
+## Phase 5 final system verification
+
+- The local API and worker run on isolated CPython 3.12.16 and the patched 40-pin backend lock. PostgreSQL remains at **0007** with no drift. The previous backend environment remains available for rollback.
+- Added scoped historical source and bounded operational retention. Corrected stale progress on return from grading and split the analytics route from the initial bundle.
+- Verified **120/120** PostgreSQL backend, **13/13** frontend, **3/3** Chromium and **1/1** Firefox smoke. Inference **15/15**, hints **36/36**, integrated grading **18/18**, frozen hashes **13/13**. WebKit lacked host libraries. [Phase 5 review](docs/PHASE_5_REVIEW.md)
+
 ## Actual held-out benchmark
 
 The [archived log](ml/results/independent/benchmark_log.txt), [per-submission results](ml/results/independent/benchmark_results.csv) and [confusion matrix](ml/results/independent/confusion_matrix.csv) record 69 valid submissions out of 70. The ten named held-out problem families are separate from the frozen reference families. One erroneous leap-year submission passed every test, failed benchmark validity and was excluded from classification accuracy. The Phase 0 verification used the archived benchmark and ran the smoke suites locally.
@@ -116,13 +122,13 @@ Among accepted supported diagnoses, 31/34 were correct (91.18%). That figure use
 
 ## Deferred remediation backlog
 
-- M-05 · Before unattended or pilot use, define retention for expired login counters, refresh/session families and join-code digests. Implement cleanup under a dedicated maintenance role and verify replay resistance.
+- M-05 · Bounded operational retention and a distinct role are implemented. Approve schedules and educational retention before unattended or pilot use.
 - L-02 · Before a third domain shares audit and rate limiting, extract neutral primitives while preserving commit/rollback and authorization behavior.
-- M-07 · Before deployment, plan a backend-only Python upgrade or supported alternative to address the two dnspython advisories on the Python 3.10-compatible lock. Rerun the clean-install and advisory checks.
+- M-07 · The active 3.12 backend lock patches the prior dnspython advisories. Keep the original lock for supervised local rollback, and continue periodic advisory checks before deployment.
 
 ## Remaining work
 
-1. Review Phase 4 and approve final system testing separately. See the [backend plan](docs/BACKEND_PLAN.md).
+1. Review Phase 5 for supervised local final demonstration preparation. Preserve the production deployment gates.
 2. Add repeatable PostgreSQL-backed CI and deployment qualification.
 3. Verify performance, recovery, access controls and runner isolation before opening a pilot.
 

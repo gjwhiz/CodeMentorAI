@@ -10,14 +10,14 @@ Use Linux Node.js 24 and npm 11 in WSL. Keep PostgreSQL and Piston private and r
 # API
 cd backend
 AUTH_ORIGIN=http://127.0.0.1:5173 AUTH_COOKIE_SECURE=false ML_ASSISTANCE_ENABLED=false \
-  tmp/r2-venv/bin/python -B -m uvicorn codementorai.main:create_app --factory \
+  tmp/phase5-venv/bin/python -B -m uvicorn codementorai.main:create_app --factory \
   --host 127.0.0.1 --port 8000 --no-access-log --no-proxy-headers
 ```
 
 ```sh
 # Worker
 cd backend
-ML_ASSISTANCE_ENABLED=false tmp/r2-venv/bin/python -u -B -m codementorai.submissions.worker
+ML_ASSISTANCE_ENABLED=false tmp/phase5-venv/bin/python -u -B -m codementorai.submissions.worker
 ```
 
 ```sh
@@ -69,7 +69,12 @@ npm run lint
 npm test
 npm run build
 PLAYWRIGHT_BROWSERS_PATH="$PWD/tmp/browsers" npx playwright install chromium
-PLAYWRIGHT_BROWSERS_PATH="$PWD/tmp/browsers" npm run test:e2e
+PLAYWRIGHT_BROWSERS_PATH="$PWD/tmp/browsers" CODEMENTOR_TEST_PYTHON=3.12 npm run test:e2e
 ```
 
 Playwright starts a disposable API at 8001 and a frontend at 5174, with the existing PostgreSQL and Piston services. Linux Chromium needs its normal system libraries. The verification WSL lacked NSS, NSPR and ALSA, so the Jammy packages were extracted into `tmp/browser-libs/root` without changing the operating system and the tests ran with `LD_LIBRARY_PATH="$PWD/tmp/browser-libs/root/usr/lib/x86_64-linux-gnu"`. Screenshots are generated under `frontend/tmp/e2e/`. The default test worker uses Chrome headless on loopback. See the [student review](PHASE_3A_REVIEW.md) and [management review](PHASE_3B_REVIEW.md) for coverage and limits.
+
+
+For the Firefox compatibility smoke (run with `CODEMENTOR_TEST_ML=false`), install Firefox in the same Playwright browser directory and set `CODEMENTOR_TEST_BROWSER=firefox`. Use the locked backend interpreter by setting `CODEMENTOR_TEST_PYTHON=3.12`. The default browser remains Chromium.
+
+The submission detail page offers an on-demand, read-only source viewer under the existing access rules. Progress refreshes when opened after grading. The chart and analytics routes load separately from the initial shell.

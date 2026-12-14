@@ -116,8 +116,31 @@ export function SubmissionPanel({ id, initial }: { id: string; initial?: Submiss
   </div>
 }
 
+export function SubmittedSource({id}: {id:string}) {
+  const [opened, setOpened] = useState(false)
+  const source = useQuery({
+    queryKey: ['submission-source', id],
+    queryFn: ({signal}) => get<{language: 'python' | 'c'; source_code: string}>(`/submissions/${id}/source`, signal),
+    enabled: opened,
+    gcTime: 0,
+    staleTime: 0,
+  })
+  return <section className="card stack">
+    <div className="spread"><h2>Submitted source</h2>
+      <button type="button" className="button secondary" aria-expanded={opened}
+        onClick={() => setOpened(!opened)}>
+        {opened ? 'Hide submitted source' : 'View submitted source'}
+      </button>
+    </div>
+    {opened && (source.isError ? <Problem error={source.error} retry={() => void source.refetch()}/> :
+      source.data && !source.isFetching ? <pre className="source-viewer" aria-label="Read-only submitted source"
+        tabIndex={0}><code>{source.data.source_code}</code></pre> : <Pending text="Loading submitted source…"/>)}
+  </section>
+}
+
 export function SubmissionPage() {
   const { submissionId } = useParams()
   return <><Link to="/submissions" className="back">← Submission history</Link><PageHeading title="Submission details" />
-    {submissionId && <SubmissionPanel key={submissionId} id={submissionId} />}</>
+    {submissionId && <div className="stack"><SubmissionPanel key={submissionId} id={submissionId} />
+      <SubmittedSource key={submissionId} id={submissionId} /></div>}</>
 }

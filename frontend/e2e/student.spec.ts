@@ -114,7 +114,9 @@ test('student completes password change, enrolment and Python/C grading with pro
     await teacherPage.getByRole('link', { name: 'Classroom analytics' }).click()
     await teacherPage.getByLabel('Classroom', { exact: true }).selectOption({ label: 'Algorithms Lab' })
     await teacherPage.getByRole('button', { name: 'Apply filters' }).click()
-    await expect(teacherPage.locator('.metric').filter({ hasText: 'Average best score' })).toContainText('66.7%')
+    await expect(teacherPage.locator('.metric').filter({ hasText: 'Average best score' })).toContainText(
+      '66.7%',
+    )
     await expect(teacherPage.getByText('Active students').locator('..')).toContainText('2')
     await expect(teacherPage.getByRole('rowheader', { name: 'Riley Student' })).toBeVisible()
     await expect(teacherPage.getByText('Participation 75.0% · Completion 50.0%')).toBeVisible()
@@ -125,16 +127,36 @@ test('student completes password change, enrolment and Python/C grading with pro
     expect(report).toMatch(/Avery Student,2,1,50/)
     await teacherPage.getByLabel('Language', { exact: true }).selectOption('c')
     await teacherPage.getByRole('button', { name: 'Apply filters' }).click()
-    await expect(teacherPage.locator('.metric').filter({ hasText: 'Average best score' })).toContainText('100.0%')
+    await expect(teacherPage.locator('.metric').filter({ hasText: 'Average best score' })).toContainText(
+      '100.0%',
+    )
     await teacherPage.screenshot({ path: 'tmp/e2e/teacher-analytics.png', fullPage: true })
   } finally {
     await learner.close()
     await teacherPage.close()
   }
+  await join(page, 'Algorithms Lab', data.joinCodes['Algorithms Lab'])
+  await page.getByRole('link', { name: /Sum a list/ }).click()
+  const corrected = 'print(sum(map(int,input().split())))'
+  await editAndSubmit(page, corrected)
+  await expect(page.getByText('100%', { exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'My progress' }).click()
+  await expect(page.locator('.metric').filter({ hasText: 'Average best score' })).toContainText('66.7%')
+  await expect(page.locator('.metric').filter({ hasText: 'Solved assignments' })).toContainText('2')
+  await expect(
+    page.locator('.staff-row').filter({ hasText: 'iteration' }).filter({ hasText: '2 assignments' }),
+  ).toContainText('50.0%')
+  await expect(
+    page.getByRole('link', { name: /Sum a list.*General practice|Sum a list.*Practice iteration/ }),
+  ).toHaveCount(0)
   await page.getByRole('link', { name: 'Submissions', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Submission history' })).toBeVisible()
   await expect(page.getByRole('link', { name: /Double an integer/ })).toContainText('100%')
-  await expect(page.getByRole('link', { name: /Sum a list/ })).toHaveCount(1)
+  await expect(page.getByRole('link', { name: /Sum a list/ })).toHaveCount(2)
+  await page.getByRole('link', { name: /Sum a list.*passed/ }).click()
+  await page.getByRole('button', { name: 'View submitted source' }).click()
+  await expect(page.getByLabel('Read-only submitted source')).toHaveText(corrected)
+  await page.getByRole('link', { name: '← Submission history' }).click()
   await page.setViewportSize({ width: 390, height: 844 })
   await page.getByRole('button', { name: 'Open navigation' }).click()
   await expect(page.getByRole('navigation', { name: 'Workspace' })).toBeVisible()

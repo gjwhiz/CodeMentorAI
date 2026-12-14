@@ -57,3 +57,9 @@ def status(submission_id: UUID, db: DB, actor: Reader) -> View:
 @router.get("/{submission_id}/results")
 def results(submission_id: UUID, db: DB, actor: Reader) -> Results:
     return service.results(db, actor, scoped(db, actor, submission_id))
+
+
+@router.get("/{submission_id}/source")
+def source(submission_id: UUID, db: DB, actor: Reader) -> schemas.SubmittedSource:
+    submission = scoped(db, actor, submission_id)
+    return schemas.SubmittedSource(language=submission.language, source_code=submission.source_code)

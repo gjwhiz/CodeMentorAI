@@ -21,6 +21,8 @@ class Settings(BaseSettings):
 
     postgres_runtime_user: str = Field(default="codementorai_runtime", min_length=1)
     postgres_runtime_password: SecretStr | None = Field(default=None, min_length=16)
+    postgres_maintenance_user: str = Field(default="codementorai_maintenance", min_length=1)
+    postgres_maintenance_password: SecretStr | None = Field(default=None, min_length=16)
     auth_jwt_secret: SecretStr | None = Field(default=None, min_length=43)
     auth_origin: str = "https://localhost"
     auth_cookie_secure: bool = True

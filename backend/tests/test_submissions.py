@@ -401,3 +401,83 @@ def test_staff_listing_filters_preserve_scope(api, people, prepared):
     assert must(api.get(path, headers=people["Admin"]["headers"], params={"q": "%"}), 200) == []
     must(api.get(path, headers=people["Admin"]["headers"], params={"q": "bad\x00search"}), 422)
     must(api.get(path, headers=people["Teacher"]["headers"], params={"q": "Student"}), 403)
+
+
+def test_submitted_source_has_existing_submission_scope(api, people, prepared):
+    classroom, _, _, payload = prepared
+    source = payload["source_code"] + "\n# <script>source is text</script>"
+    item = must(submit(api, people["Student"], payload | {"source_code": source}), 202)
+    url = f"{ROOT}/{item['id']}/source"
+    assert "source_code" not in must(api.get(ROOT + "/" + item["id"], headers=people["Student"]["headers"]), 200)
+    for role in ("Student", "Teacher", "Admin"):
+        result = api.get(url, headers=people[role]["headers"])
+        assert result.headers["cache-control"] == "no-store"
+        assert must(result, 200) == {"language": "python", "source_code": source}
+    for role in ("Second", "Other"):
+        must(api.get(url, headers=people[role]["headers"]), 404)
+    must(api.get(url), 401)
+    must(api.delete(class_path(classroom) + "/members/" + people["Student"]["id"],
+                    headers=people["Teacher"]["headers"]), 204)
+    must(api.get(url, headers=people["Student"]["headers"]), 404)
+    must(api.get(url, headers=people["Teacher"]["headers"]), 200)
+
+
+def test_bounded_parallel_mixed_language_grading(api, people, runtime, monkeypatch, record_property):
+    original_runner = runner.execute
+    monkeypatch.setattr(runner, "execute", passing)
+    python_room, _, _, python_payload = publish(api, people, "python")
+    c_room, _, _, c_payload = publish(api, people, "c")
+    must(enrol(api, people["Teacher"], python_room, people["Second"]), 201)
+    must(enrol(api, people["Teacher"], c_room, people["Second"]), 201)
+    monkeypatch.setattr(runner, "execute", original_runner)
+    requests = [(student, payload) for student in ("Student", "Second") for payload in (python_payload, c_payload)]
+    start = monotonic()
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        accepted = list(pool.map(lambda pair: must(submit(api, people[pair[0]], pair[1]), 202), requests))
+        assert len({item["id"] for item in accepted}) == 4
+        assert list(pool.map(lambda _: worker.process_one(runtime), range(4))) == [True] * 4
+    elapsed = monotonic() - start
+    record_property("parallel_fixture_seconds", round(elapsed, 3))
+    print(f"Mixed workload: 4 submissions, 2 worker threads, {elapsed:.2f}s")
+    for item in accepted:
+        record = must(api.get(f"{ROOT}/{item['id']}", headers=people["Teacher"]["headers"]), 200)
+        assert record["status"] == "completed" and record["score"] == 100
+    assert worker.claim(runtime) is None
+
+
+def test_live_database_outage_and_recovery_isolated(database):
+    import psycopg
+    from psycopg import sql
+
+    settings, _ = database
+    assert settings.postgres_db.startswith("codementor_test_")
+    database_name = sql.Identifier(settings.postgres_db)
+    server = uvicorn.Server(uvicorn.Config(create_app(settings), log_level="warning", access_log=False))
+    with socket() as listener, psycopg.connect(
+        host=settings.postgres_host, port=settings.postgres_port, dbname="postgres",
+        user=settings.postgres_user, password=settings.postgres_password.get_secret_value(), autocommit=True,
+    ) as controller:
+        listener.bind(("127.0.0.1", 0))
+        thread = Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
+        thread.start()
+        try:
+            deadline = monotonic() + 8
+            while not server.started and monotonic() < deadline:
+                sleep(0.02)
+            assert server.started
+            with httpx.Client(base_url=f"http://127.0.0.1:{listener.getsockname()[1]}", timeout=6) as client:
+                must(client.get("/api/v1/ready"), 200)
+                controller.execute(sql.SQL("ALTER DATABASE {} ALLOW_CONNECTIONS false").format(database_name))
+                try:
+                    controller.execute("SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname=%s",
+                                       (settings.postgres_db,))
+                    must(client.get("/api/v1/health"), 200)
+                    outage = must(client.get("/api/v1/ready"), 503)
+                    assert outage["error"]["code"] == "database_unavailable"
+                finally:
+                    controller.execute(sql.SQL("ALTER DATABASE {} ALLOW_CONNECTIONS true").format(database_name))
+                must(client.get("/api/v1/ready"), 200)
+        finally:
+            server.should_exit = True
+            thread.join(timeout=5)
+            assert not thread.is_alive()

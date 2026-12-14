@@ -3,9 +3,9 @@
 Run one worker for supervised loopback development. From `backend/`, configure the private environment, apply the release schema, and refresh runtime permissions:
 
 ```sh
-tmp/r2-venv/bin/python -B -m alembic upgrade head
-tmp/r2-venv/bin/codementorai configure-local-runtime
-tmp/r2-venv/bin/python -B -m codementorai.submissions.worker
+tmp/phase5-venv/bin/python -B -m alembic upgrade head
+tmp/phase5-venv/bin/codementorai configure-local-runtime
+tmp/phase5-venv/bin/python -B -m codementorai.submissions.worker
 ```
 
 Use the same locked interpreter as the API. The worker checks schema and grants before polling and uses the existing restricted runtime role. A distinct worker role with column-level grants is a future deployment hardening option. Keep the migration identity out of runtime database connections. Stop the foreground worker with Ctrl-C, or send SIGTERM to the worker process. It stops claiming work and lets the current bounded batch finish. The process emits structured startup, attempt, failure and shutdown events without source, fixture data, raw exceptions, or credentials. Monitor queue age and counts by submission status with an authorized database connection. Use API polling for learners.
@@ -18,4 +18,4 @@ Use the same locked interpreter as the API. The worker checks schema and grants 
 - Recognized Piston timeouts and explicit programming failures complete the job. Python interpreter syntax diagnostics are reported as compile errors. Ambiguous memory kills are reported as runtime errors. Unavailable, malformed or unrecognized runner responses trigger the infrastructure retry path. Only bounded evidence (2,048 characters per stream) is persisted. Future isolated inference can read the internal submission/case evidence and join the immutable fixtures. No model is loaded here.
 - Revision `0006` adds submissions, jobs and case results. A trigger protects accepted source and version identity and enforces publication on insert. Composite foreign keys tie the assignment and language to its version and each case result to an exact submission/version/position. Downgrade drops submission and grading records. Exercise downgrades on disposable databases only.
 
-This is a supervised local worker, with one slot per process and no cluster-wide runner concurrency allocator. A timed-out client call or killed worker can leave Piston executing until its own limits apply. Production still requires runner isolation, retention and cleanup, dependency remediation, and sustained multi-worker testing. Worker supervision, queue retention and alerting are deferred.
+This is a supervised local worker, with one slot per process and no cluster-wide runner concurrency allocator. A timed-out client call or killed worker can leave Piston executing until its own limits apply. Production still requires runner isolation, retention approval and scheduling, and sustained multi-worker testing. Local operators can use the separately authorized [retention CLI](SECURITY_AND_LIMITATIONS.md). Worker supervision and alerting are deferred.

@@ -288,6 +288,16 @@ def test_live_http_real_model_and_piston(people, database, runtime, monkeypatch)
                 assert worker.process_one(runtime) and service.process_one(runtime, True)
                 assert must(client.get(feedback_path(attempt["id"], "feedback"), headers=student["headers"]), 200)["status"] == "fallback"
 
+                with monkeypatch.context() as disabled:
+                    def unexpected_inference(*args):
+                        pytest.fail("Disabled diagnostics invoked the frozen model.")
+
+                    disabled.setattr(adapter, "infer", unexpected_inference)
+                    attempt = must(submit(client, student, payload | {"source_code": WRONG}), 202)
+                    assert worker.process_one(runtime) and service.process_one(runtime, False)
+                    feedback = must(client.get(feedback_path(attempt["id"], "feedback"), headers=student["headers"]), 200)
+                    assert feedback["status"] == "fallback" and not feedback["advisory"]
+
                 def no_process(*args, **kwargs):
                     raise FileNotFoundError
 

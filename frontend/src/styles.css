@@ -183,3 +183,4 @@ fieldset{min-width:0}
 .analytics-table table { min-width: 27rem; width: 100%; border-collapse: collapse; }
 .analytics-table th, .analytics-table td { text-align: left; border-bottom: 1px solid var(--line); padding: 10px; }
 .analytics-table thead { background: var(--surface-soft); }
+.source-viewer { max-height: 32rem; overflow: auto; padding: 14px; background: var(--surface-soft); border: 1px solid var(--line); border-radius: var(--radius); }
