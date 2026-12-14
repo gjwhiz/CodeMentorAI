@@ -1,6 +1,6 @@
 # CodeMentorAI project status
 
-**2026-12-14 · Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 accepted · Phase 2.3 approved at `76e1256`, Phase 2.4 approved and closed locally at `7ae34ae`, Phase 2.5 accepted at `edeecb1`, Phase 2.6 verified locally and awaiting approval**
+**2026-12-14 · Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 accepted · Phase 2.3 approved at `76e1256`, Phase 2.4 approved and closed locally at `7ae34ae`, Phase 2.5 accepted at `edeecb1`, Phase 2.6 accepted at `94affa5`, Phase 3A verified locally and awaiting approval**
 
 ## Completed milestones
 
@@ -71,6 +71,12 @@
 - Full locked PostgreSQL suite **112 passed**, with 19 diagnostic cases. Live Piston and HTTP verified actual model feedback for a Python wrong answer, correct Python feedback, C fallback and grade preservation during simulated adapter unavailability. Phase 0 remained **15/15**, **36/36**, **18/18** and **13/13** hashes.
 - Primary backup restored before upgrade. Revision **0007** is head without schema drift. Runtime grants, API and worker were verified. Operator ML is off in the running primary services. Phase 2.6 remains uncommitted and frontend work has not started. [Integrated review](docs/PHASE_2_6_REVIEW.md)
 
+## Phase 3A student frontend
+
+- Implemented the React/TypeScript student workspace, authentication and responsive role shells, enrolment, assignments, Monaco coding, actual grading and submissions, and progressive AI Mentor feedback. Teacher and administrator management screens are deferred. [Frontend guide](docs/FRONTEND.md)
+- Verified reproducible dependency installation, audit, type check, lint, production build, **9/9** frontend tests and **2/2** Chromium workflows. Real browser tests used disposable data and actual Python and C Piston grading. [Integrated review](docs/PHASE_3A_REVIEW.md)
+- Minimal backend compatibility guard binds new browser requests to the displayed published version under the existing admission lock. Existing clients can omit the field. Backend **112/112**; Phase 0 **15/15**, **36/36**, **18/18**, and hashes **13/13**. Primary revision remains **0007** and local frontend, API and worker are operational. Phase 3A remains uncommitted for review.
+
 ## Actual held-out benchmark
 
 The [archived log](ml/results/independent/benchmark_log.txt), [per-submission results](ml/results/independent/benchmark_results.csv) and [confusion matrix](ml/results/independent/confusion_matrix.csv) record 69 valid submissions out of 70. The ten named held-out problem families are separate from the frozen reference families. One erroneous leap-year submission passed every test, failed benchmark validity and was excluded from classification accuracy. The Phase 0 verification used the archived benchmark and ran the smoke suites locally.
@@ -106,7 +112,7 @@ Among accepted supported diagnoses, 31/34 were correct (91.18%). That figure use
 
 ## Remaining work
 
-1. Review Phase 2.6 and approve any supervised local frontend work. See the [backend plan](docs/BACKEND_PLAN.md).
+1. Review Phase 3A and approve subsequent teacher/administrator work separately. See the [backend plan](docs/BACKEND_PLAN.md).
 2. Add repeatable PostgreSQL-backed CI and deployment qualification.
 3. Integrate configurable advisory inference and progressive hints. Verify generic fallback and hidden-data boundaries.
 4. Build the frontend against the reviewed API contract. Verify performance, recovery, access controls and runner isolation before opening a pilot.

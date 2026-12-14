@@ -34,13 +34,15 @@ def accept(db: Session, student: User, payload: schemas.SubmissionInput, key: st
     if existing is not None:
         if (existing.assignment_id, existing.language, existing.source_code) != (
             assignment.id, payload.language, payload.source_code,
-        ):
+        ) or (payload.expected_version_id is not None and payload.expected_version_id != existing.version_id):
             raise ApiError(409, "idempotency_conflict", "This key was used with a different request.")
         return existing
 
     if classroom.archived_at or assignment.archived_at:
         raise ApiError(409, "submission_archived", "This assignment is closed to submissions.")
     version = get_version(db, assignment, student)
+    if payload.expected_version_id is not None and payload.expected_version_id != version.id:
+        raise ApiError(409, "submission_version_changed", "Open the current published assignment version.")
     now = db.scalar(select(func.clock_timestamp()))
     if version.deadline is not None and now >= version.deadline:
         raise ApiError(409, "submission_deadline", "The assignment deadline has passed.")

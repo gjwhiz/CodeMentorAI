@@ -14,6 +14,7 @@ class SubmissionInput(BaseModel):
     classroom_id: UUID
     assignment_id: UUID
     language: Language
+    expected_version_id: UUID | None = None
     source_code: Code
 
     @model_validator(mode="after")

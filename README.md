@@ -12,6 +12,7 @@ Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 are accepted. Phase 2.3 adds teacher
 | [Submissions](docs/SUBMISSIONS.md) | Submission API and result visibility |
 | [Diagnostics and hints](docs/DIAGNOSTICS.md) | Frozen model policy, progressive hints and safe fallback |
 | [Grading worker](docs/GRADING_WORKER.md) | Queue, recovery, scoring and worker operations |
+| [Student frontend](docs/FRONTEND.md) | Start commands, student workflow, and browser verification |
 | [Assignments](docs/ASSIGNMENTS.md) | Assignment contracts, versioning and reference validation |
 | [Contributor instructions](AGENTS.md) | Persistent rules and verification |
 | [Project status](PROJECT_STATUS.md) | Milestones, held-out results and remaining work |
@@ -123,6 +124,10 @@ The [assignment API](docs/ASSIGNMENTS.md) supports teacher-owned draft editing, 
 ## Run the grading worker
 
 Follow the [worker guide](docs/GRADING_WORKER.md) to apply the current Alembic head, refresh runtime grants, and start the separate process using the locked backend interpreter. The API returns 202 for an accepted [submission](docs/SUBMISSIONS.md) and clients poll for results. Keep Piston and PostgreSQL private. Use the existing local Piston service for the full regression suite.
+
+## Open the student workspace
+
+Follow the [frontend guide](docs/FRONTEND.md) to run the API, worker and Vite application on loopback. Vite serves the workspace on port 5173 and forwards API traffic to FastAPI on port 8000. For browser cookie endpoints, start the backend with `AUTH_ORIGIN=http://127.0.0.1:5173` and `AUTH_COOKIE_SECURE=false`. The default grading worker remains ML-disabled.
 
 ## Use diagnostics and hints
 

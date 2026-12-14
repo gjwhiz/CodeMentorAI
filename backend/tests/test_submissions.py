@@ -106,6 +106,11 @@ def test_atomic_idempotent_acceptance_and_exact_version(api, people, prepared, d
     must(api.post(draft + "/publish", headers=teacher), 200)
     assert must(submit(api, student, payload), 202)["version_id"] == fork["version_id"]
     assert must(submit(api, student, payload, "same-key"), 202)["version_id"] == accepted["version_id"]
+    guarded = payload | {"expected_version_id": accepted["version_id"]}
+    assert must(submit(api, student, guarded), 409)["error"]["code"] == "submission_version_changed"
+    assert must(submit(api, student, guarded, "same-key"), 202)["version_id"] == accepted["version_id"]
+    assert must(submit(api, student, guarded | {"expected_version_id": fork["version_id"]}, "same-key"),
+                409)["error"]["code"] == "idempotency_conflict"
     with pytest.raises(IntegrityError), database[1].begin() as conn:
         conn.execute(text("UPDATE submissions SET source_code = 'modified' WHERE id = :id"),
                      {"id": accepted["id"]})
