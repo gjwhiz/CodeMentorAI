@@ -1,4 +1,19 @@
 const messages: Record<string, string> = {
+  test_position_taken: 'Choose a position that is not already occupied.',
+  version_language_locked: 'Remove reference solutions before changing the language.',
+  version_published: 'This snapshot is published. Create a new draft to make changes.',
+  publication_requirements: 'Add public and hidden tests and validate a passing reference for this configuration.',
+  validation_stale: 'The grading configuration changed during validation. Validate the current version again.',
+  draft_unavailable: 'Open the existing draft before creating another version.',
+  assignment_archived: 'This assignment has been archived.',
+  classroom_archived: 'This classroom has been archived.',
+  classroom_owner_inactive: 'The responsible teacher is inactive.',
+  last_admin: 'An active administrator must remain.',
+  email_unavailable: 'An account already uses this email.',
+  student_has_memberships: 'Remove active classroom memberships before changing this role.',
+  teacher_owns_classrooms: 'Archive owned classrooms before changing this role.',
+  already_enrolled: 'This student already has an active enrolment.',
+  password_reuse: 'Choose a different password.',
   authentication_failed: 'Sign-in failed or your session expired. Check your credentials and try again.',
   password_change_required: 'Change your temporary password to continue.',
   join_code_unavailable: 'This join code is invalid, expired, or no longer available.',
@@ -17,6 +32,7 @@ export class ApiError extends Error {
       401: 'Your session has expired. Sign in again.',
       403: 'You do not have permission to access this item.',
       404: 'This item is missing or you no longer have access.',
+      409: 'This change conflicts with the current record. Refresh and check its state.',
       413: 'The request exceeds the size limit.',
       422: 'Some values were rejected. Check your entries and try again.',
       429: 'Too many requests. Wait a moment and try again.',
@@ -29,7 +45,7 @@ export async function request(path: string, options: RequestInit = {}, token?: s
   if (options.body) headers.set('Content-Type', 'application/json')
   if (token) headers.set('Authorization', `Bearer ${token}`)
   if (browserAuth) headers.set('X-CSRF-Protection', '1')
-  const timeout = AbortSignal.timeout(15000)
+  const timeout = AbortSignal.timeout(path.endsWith('/validate') ? 55000 : 15000)
   const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout
   let response: Response
   try {

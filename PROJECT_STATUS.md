@@ -1,6 +1,6 @@
 # CodeMentorAI project status
 
-**2026-12-14 · Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 accepted · Phase 2.3 approved at `76e1256`, Phase 2.4 approved and closed locally at `7ae34ae`, Phase 2.5 accepted at `edeecb1`, Phase 2.6 accepted at `94affa5`, Phase 3A verified locally and awaiting approval**
+**2026-12-14 · Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 accepted · Phase 2.3 approved at `76e1256`, Phase 2.4 approved and closed locally at `7ae34ae`, Phase 2.5 accepted at `edeecb1`, Phase 2.6 accepted at `94affa5`, Phase 3A approved at `f171732`, Phase 3B verified locally and awaiting approval**
 
 ## Completed milestones
 
@@ -75,7 +75,12 @@
 
 - Implemented the React/TypeScript student workspace, authentication and responsive role shells, enrolment, assignments, Monaco coding, actual grading and submissions, and progressive AI Mentor feedback. Teacher and administrator management screens are deferred. [Frontend guide](docs/FRONTEND.md)
 - Verified reproducible dependency installation, audit, type check, lint, production build, **9/9** frontend tests and **2/2** Chromium workflows. Real browser tests used disposable data and actual Python and C Piston grading. [Integrated review](docs/PHASE_3A_REVIEW.md)
-- Minimal backend compatibility guard binds new browser requests to the displayed published version under the existing admission lock. Existing clients can omit the field. Backend **112/112**; Phase 0 **15/15**, **36/36**, **18/18**, and hashes **13/13**. Primary revision remains **0007** and local frontend, API and worker are operational. Phase 3A remains uncommitted for review.
+- Minimal backend compatibility guard binds new browser requests to the displayed published version under the existing admission lock. Existing clients can omit the field. Backend **112/112**; Phase 0 **15/15**, **36/36**, **18/18**, and hashes **13/13**. Primary revision remains **0007** and local frontend, API and worker are operational. Phase 3A was approved and committed locally at `f171732`.
+
+## Phase 3B teacher and administrator workspaces
+
+- Implemented classroom and enrolment management, assignment authoring and publication, staff submission oversight, and administrator accounts and academic oversight. Account search and classroom submission filters extend existing scoped routes. Primary PostgreSQL remains at **0007**.
+- Verified locally with disposable Chromium workflows and real Python and C Piston grading. Frontend **12/12**, Chromium **3/3**, PostgreSQL backend **113/113**, inference **15/15**, hints **36/36**, integrated grading **18/18**, frozen hashes **13/13**. TypeScript, lint, production build and npm audit passed. [Integrated review](docs/PHASE_3B_REVIEW.md)
 
 ## Actual held-out benchmark
 
@@ -112,10 +117,9 @@ Among accepted supported diagnoses, 31/34 were correct (91.18%). That figure use
 
 ## Remaining work
 
-1. Review Phase 3A and approve subsequent teacher/administrator work separately. See the [backend plan](docs/BACKEND_PLAN.md).
+1. Review Phase 3B and approve Phase 4 separately. See the [backend plan](docs/BACKEND_PLAN.md).
 2. Add repeatable PostgreSQL-backed CI and deployment qualification.
-3. Integrate configurable advisory inference and progressive hints. Verify generic fallback and hidden-data boundaries.
-4. Build the frontend against the reviewed API contract. Verify performance, recovery, access controls and runner isolation before opening a pilot.
+3. Verify performance, recovery, access controls and runner isolation before opening a pilot.
 
 ### Phase 2.4 independent review follow-up
 

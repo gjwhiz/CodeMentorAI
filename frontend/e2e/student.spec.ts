@@ -1,5 +1,7 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
+
+import {login,join,editAndSubmit} from './helpers'
 
 interface Fixture {
   email: string; password: string; newPassword: string
@@ -9,47 +11,6 @@ const fixture = () => JSON.parse(readFileSync('tmp/e2e/fixture.json', 'utf8')) a
 const wrongPython = 'a=list(map(int,input().split()))\ns=5\nfor x in a:\n    s+=x\nprint(s)'
 const correctC = '#include <stdio.h>\nint main(void) { int n; scanf("%d", &n); printf("%d\\n", 2*n); }'
 
-async function login(page: Page, email: string, password: string) {
-  await page.goto('/login')
-  await page.getByLabel('Email address').fill(email)
-  await page.getByLabel('Password', { exact: true }).fill(password)
-  await page.getByRole('button', { name: 'Sign in', exact: true }).click()
-}
-async function join(page: Page, name: string, code: string) {
-  await page.getByRole('link', { name: 'Classrooms', exact: true }).click()
-  await page.getByLabel('Join code').fill(code)
-  await page.getByRole('button', { name: 'Join classroom' }).click()
-  await expect(page.getByRole('heading', { name })).toBeVisible()
-}
-async function editAndSubmit(page: Page, code: string, simulateLostResponse = false) {
-  const editor = page.getByRole('textbox', { name: 'Source code' })
-  await expect(editor).toBeAttached()
-  await page.locator('.monaco-editor .view-lines').click()
-  await page.keyboard.press('ControlOrMeta+a')
-  await page.keyboard.insertText(code)
-  await expect(page.getByRole('button', { name: 'Submit code' })).toBeEnabled()
-  let submittedKey: string | undefined
-  if (simulateLostResponse) {
-    await page.route('**/api/v1/submissions', async route => {
-      submittedKey = route.request().headers()['idempotency-key']
-      const accepted = await route.fetch()
-      expect(accepted.status()).toBe(202)
-      await route.abort('failed')
-    }, { times: 1 })
-    await page.getByRole('button', { name: 'Submit code' }).click()
-    await expect(page.getByRole('button', { name: 'Retry submission' })).toBeEnabled()
-  }
-  const accepted = page.waitForResponse(response => response.url().endsWith('/api/v1/submissions') && response.request().method() === 'POST')
-  await page.getByRole('button', { name: simulateLostResponse ? 'Retry submission' : 'Submit code' }).click()
-  const reply = await accepted
-  expect(reply.status()).toBe(202)
-  if (simulateLostResponse) {
-    expect(submittedKey).toBeTruthy()
-    expect(reply.request().headers()['idempotency-key']).toBe(submittedKey)
-  }
-  await expect(page.getByRole('heading', { name: 'Grading result' })).toBeVisible()
-  await expect(page.getByText('completed', { exact: true })).toBeVisible({ timeout: 30000 })
-}
 test('student completes password change, enrolment and Python/C grading with progressive hints', async ({ page, context }) => {
   const data = fixture()
   const errors: string[] = []

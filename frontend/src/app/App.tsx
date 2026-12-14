@@ -1,9 +1,13 @@
+import { StaffHome, StaffSubmissionPage, SubmissionList as StaffSubmissions } from '../staff/oversight'
+import { Accounts, UserPage } from '../staff/accounts'
+import { Builder } from '../staff/builder'
+import { Rooms, RoomPage } from '../staff/classrooms'
 import { useEffect } from 'react'
 import { Link, Navigate, Outlet, Route, Routes } from 'react-router'
 import { LayoutDashboard } from 'lucide-react'
 import { session } from './runtime'
 import { LoginPage, PasswordPage, useSession } from '../auth/screens'
-import { Empty, PageHeading, Pending } from '../components/ui'
+import { PageHeading, Pending } from '../components/ui'
 import { Shell } from '../layouts/Shell'
 import { ClassroomPage, ClassroomsPage } from '../features/classrooms'
 import { Dashboard } from '../features/dashboard'
@@ -23,12 +27,17 @@ function Students() {
   return auth.kind === 'authenticated' && auth.user.role === 'student' ? <Outlet /> : <Navigate to="/denied" replace />
 }
 
+function Staff({only}:{only?:'admin'|'teacher'}) {
+  const auth=useSession()
+  if(auth.kind!=='authenticated' || auth.user.role==='student' || (only && auth.user.role!==only)) return <Navigate to="/denied" replace/>
+  return <Outlet/>
+}
+
 function Home() {
   const auth = useSession()
   if (auth.kind !== 'authenticated') return null
   if (auth.user.role === 'student') return <Dashboard user={auth.user} />
-  return <><PageHeading title={auth.user.role === 'teacher' ? 'Teacher workspace' : 'Administrator workspace'} />
-    <Empty text="Your role is recognized. Management screens are scheduled for the next milestone." /></>
+  return <StaffHome />
 }
 
 function Account() {
@@ -61,6 +70,17 @@ export function App() {
       <Route index element={<Home />} />
       <Route path="/account" element={<Account />} />
       <Route path="/denied" element={<Missing denied />} />
+      <Route element={<Staff/>}>
+        <Route path="/manage/classrooms" element={<Rooms/>}/>
+        <Route path="/manage/classrooms/:roomId" element={<RoomPage/>}/>
+        <Route path="/manage/classrooms/:roomId/assignments/:assignmentId" element={<Builder/>}/>
+        <Route path="/manage/submissions" element={<><PageHeading title="Submissions"/><StaffSubmissions/></>}/>
+        <Route path="/manage/submissions/:submissionId" element={<StaffSubmissionPage/>}/>
+      </Route>
+      <Route element={<Staff only="teacher"/>}><Route path="/manage/classrooms/:roomId/new" element={<Builder create/>}/></Route>
+      <Route element={<Staff only="admin"/>}>
+        <Route path="/manage/accounts" element={<Accounts/>}/><Route path="/manage/accounts/:userId" element={<UserPage/>}/>
+      </Route>
       <Route element={<Students />}>
         <Route path="/classrooms" element={<ClassroomsPage />} />
         <Route path="/classrooms/:classroomId" element={<ClassroomPage />} />

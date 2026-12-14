@@ -169,3 +169,10 @@ dialog::backdrop,.scrim { background:#12142b91; }
   .login-aside h1,.login-foot,.login-aside p { display:none; }
 }
 @media(max-width:440px) { .assignment-grid { grid-template-columns:1fr; } .header-account { gap:4px; } .submission-status { gap:6px; } }
+.staff-tabs {display:flex;gap:4px;flex-wrap:wrap;margin:18px 0;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:10px;width:fit-content}
+.staff-tabs button {padding:8px 12px;border-radius:7px;font-weight:650;color:var(--muted)}
+.staff-tabs button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
+.staff-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;text-align:left;gap:10px;border-bottom:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}
+a.staff-row:hover,button.staff-row:hover{color:var(--accent)}
+textarea{width:100%;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:.65rem .75rem;background:var(--surface);color:var(--text);font:inherit}
+fieldset{min-width:0}

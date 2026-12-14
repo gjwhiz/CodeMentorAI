@@ -4,6 +4,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, Header, Query, Response
 
 from codementorai.api.errors import no_cache
+from codementorai.assignments.models import Assignment
 from codementorai.auth.access import DB, Principal, authenticated_user, check_role, lock_account_administration, require_roles
 from codementorai.auth.models import Role, User
 from codementorai.submissions import schemas, service
@@ -29,9 +30,12 @@ def create(payload: schemas.SubmissionInput, response: Response, db: DB, identit
 
 @router.get("")
 def listing(db: DB, actor: Reader, assignment_id: UUID | None = None,
+            classroom_id: UUID | None = None,
             limit: Annotated[int, Query(ge=1, le=100)] = 50,
             offset: Annotated[int, Query(ge=0, le=10000)] = 0) -> list[View]:
     query = service.selection(actor)
+    if classroom_id is not None:
+        query = query.where(Assignment.classroom_id == classroom_id)
     if assignment_id is not None:
         query = query.where(Submission.assignment_id == assignment_id)
     page = query.order_by(Submission.created_at.desc(), Submission.id).limit(limit).offset(offset)

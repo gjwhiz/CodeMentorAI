@@ -2,10 +2,11 @@ from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query
-from sqlalchemy import select
+from pydantic import AfterValidator
+from sqlalchemy import or_, select
 
 from codementorai.api.errors import ApiError, no_cache
-from codementorai.api.validation import MAX_OFFSET
+from codementorai.api.validation import MAX_OFFSET, single_line
 from codementorai.auth import accounts
 from codementorai.auth.access import (
     DB, Principal, authenticated_user, authorize_admin_mutation, check_role, require_roles,
@@ -34,10 +35,14 @@ def create_user(payload: CreateUser, db: DB, identity: Principal) -> UserView:
 @router.get("", dependencies=admin_only)
 def list_users(
     db: DB,
+    q: Annotated[str, Query(max_length=120), AfterValidator(single_line)] = "",
     limit: Annotated[int, Query(ge=1, le=100)] = 50,
     offset: Annotated[int, Query(ge=0, le=MAX_OFFSET)] = 0,
 ) -> list[UserView]:
-    users = db.scalars(select(User).order_by(User.created_at, User.id).offset(offset).limit(limit))
+    query = select(User)
+    if q:
+        query = query.where(or_(User.full_name.icontains(q, autoescape=True), User.email.icontains(q, autoescape=True)))
+    users = db.scalars(query.order_by(User.created_at, User.id).offset(offset).limit(limit))
     return [UserView.model_validate(user) for user in users]
 
 

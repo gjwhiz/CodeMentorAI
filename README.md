@@ -125,9 +125,9 @@ The [assignment API](docs/ASSIGNMENTS.md) supports teacher-owned draft editing, 
 
 Follow the [worker guide](docs/GRADING_WORKER.md) to apply the current Alembic head, refresh runtime grants, and start the separate process using the locked backend interpreter. The API returns 202 for an accepted [submission](docs/SUBMISSIONS.md) and clients poll for results. Keep Piston and PostgreSQL private. Use the existing local Piston service for the full regression suite.
 
-## Open the student workspace
+## Open the academic workspace
 
-Follow the [frontend guide](docs/FRONTEND.md) to run the API, worker and Vite application on loopback. Vite serves the workspace on port 5173 and forwards API traffic to FastAPI on port 8000. For browser cookie endpoints, start the backend with `AUTH_ORIGIN=http://127.0.0.1:5173` and `AUTH_COOKIE_SECURE=false`. The default grading worker remains ML-disabled.
+Follow the [frontend guide](docs/FRONTEND.md) to run the API, worker and Vite application on loopback. Vite serves the workspace on port 5173 and forwards API traffic to FastAPI on port 8000. For browser cookie endpoints, start the backend with `AUTH_ORIGIN=http://127.0.0.1:5173` and `AUTH_COOKIE_SECURE=false`. The default grading worker remains ML-disabled. Teachers manage classrooms, author and validate immutable assignment versions, and review grades. Administrators manage accounts and oversee academic records. See the [management verification report](docs/PHASE_3B_REVIEW.md).
 
 ## Use diagnostics and hints
 

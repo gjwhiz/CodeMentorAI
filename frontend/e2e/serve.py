@@ -92,9 +92,12 @@ def provision(settings, app):
     password, new_password, teacher_password = (token_urlsafe(26) for _ in range(3))
     student_email = f"student-{token_hex(5)}@example.com"
     teacher_email = f"teacher-{token_hex(5)}@example.com"
+    admin_email = f"admin-{token_hex(5)}@example.com"
+    admin_password = token_urlsafe(26)
     with DatabaseInstance(settings) as db:
         with db.session.begin() as session:
             for name, email, role, secret in (
+                ("Morgan Admin", admin_email, Role.ADMIN, admin_password),
                 ("Avery Student", student_email, Role.STUDENT, password),
                 ("Jordan Teacher", teacher_email, Role.TEACHER, teacher_password),
             ):
@@ -121,7 +124,7 @@ def provision(settings, app):
                 setup_assignment(client, base, teacher, "Double an integer", "c", c, [("3", "6"), ("19387", "38774")])
             codes[name] = checked(client.post(base + "/join-code", headers=teacher, json={}), 201)["code"]
 
-    return {"email": student_email, "password": password, "newPassword": new_password,
+    return {"adminEmail": admin_email, "adminPassword": admin_password, "email": student_email, "password": password, "newPassword": new_password,
             "teacherEmail": teacher_email, "teacherPassword": teacher_password, "joinCodes": codes}
 
 

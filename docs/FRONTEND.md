@@ -1,6 +1,6 @@
-# Student frontend
+# Academic workspace frontend
 
-The React/TypeScript workspace uses Vite, Tailwind CSS, React Router, TanStack Query, Lucide icons, and Monaco bundled locally with Python and C language definitions. Shared tokens, form controls, navigation, status badges and panels support light and dark themes. Student routes use live APIs. Teacher and administrator shells provide account settings and indicate the remaining management work.
+The React/TypeScript workspace uses Vite, Tailwind CSS, React Router, TanStack Query, Lucide icons, and Monaco bundled locally with Python and C language definitions. Shared tokens, form controls, navigation, status badges and panels support light and dark themes. Student routes use live APIs. Teacher and administrator workspaces use the same session, theme and protected shell.
 
 ## Run locally
 
@@ -27,7 +27,7 @@ npm ci
 npm run dev
 ```
 
-Open [the student workspace](http://127.0.0.1:5173/). Use that exact origin. Vite forwards `/api/v1` to loopback FastAPI and preserves the browser Origin and CSRF header. Keep all three services on loopback. Use a single browser origin per local API/cookie setup. A supported browser with Web Locks is required for safe cross-tab refresh. A changed frontend port requires the corresponding `AUTH_ORIGIN`; `FRONTEND_PORT` and `BACKEND_PORT` configure the Vite proxy. [Vite requirements](https://vite.dev/guide/), [Web Locks API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Locks_API).
+Open [the academic workspace](http://127.0.0.1:5173/). Use that exact origin. Vite forwards `/api/v1` to loopback FastAPI and preserves the browser Origin and CSRF header. Keep all three services on loopback. Use a single browser origin per local API/cookie setup. A supported browser with Web Locks is required for safe cross-tab refresh. A changed frontend port requires the corresponding `AUTH_ORIGIN`; `FRONTEND_PORT` and `BACKEND_PORT` configure the Vite proxy. [Vite requirements](https://vite.dev/guide/), [Web Locks API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Locks_API).
 
 For the workspace-local tools installed during Phase 3A, substitute:
 
@@ -50,9 +50,13 @@ Submit sends a per-attempt idempotency key and the expected published version. T
 
 ## Local demonstration
 
-Use the existing backend administrator provisioning command and [administrator API](AUTHENTICATION.md) to create demo teacher and student accounts. Give the student their privately generated temporary password. With the teacher account, use the existing [classroom](CLASSROOMS.md) and [assignment](ASSIGNMENTS.md) APIs in local Swagger to create a classroom, issue a join code, add public and hidden cases and a reference, validate the reference, and publish. The student signs in through the frontend, changes the temporary password, and uses the join code. Keep demo data isolated. The browser harness automates the procedure with a disposable database, generated credentials, and a separate worker. It cleans up after itself.
+Provision the initial administrator with the existing backend CLI, then sign in through the browser. Use **Accounts → New account** to provision a teacher and student and deliver temporary credentials privately. Both change their password on first login. An administrator can copy the account UUID from the detail page for manual enrolment or classroom creation on behalf of a teacher. Teachers can search within a classroom roster.
 
-For an approved demonstration only, set `ML_ASSISTANCE_ENABLED=true` in both API and worker commands, restart those processes, and have the owning teacher opt in through `PUT /api/v1/classrooms/{id}/ml-assistance`. Use only eligible Python wrong answers. Return both processes to the default false afterwards. With the gate disabled the student still receives generic or deterministic guidance. Use [diagnostics policy](DIAGNOSTICS.md) for details.
+The teacher creates a classroom and generates a join code under **Access**. Share the code privately. Generation replaces the previous code. Leaving the tab discards the displayed value. Under **Assignments**, create a draft, add public and hidden tests, add a reference in Monaco, then validate and publish from **Publication**. **Versions** opens exact historical snapshots. Fork a published snapshot to prepare changes privately. The student joins and submits through the existing workspace. Teachers can review results by classroom or assignment. Administrators have read-only assignment oversight. Historical submitted source is outside the API contract.
+
+Staff dashboards show up to six classrooms, twenty latest assignment versions and one hundred roster members per classroom. Administrator role and status summaries cover the first hundred accounts. Use paginated listings for larger sets. Staff results identify students and version snapshots by UUID. Use **Refresh results** for a pending grade or diagnosis. Keep passwords, join codes and private fixtures out of screenshots and logs.
+
+For an approved demonstration only, set `ML_ASSISTANCE_ENABLED=true` in both API and worker commands, restart those processes, and have the owning teacher opt in through classroom **Access → Enable classroom assistance**. Use only eligible Python wrong answers. Return both processes to the default false afterwards. With the gate disabled the student still receives generic or deterministic guidance. Use [diagnostics policy](DIAGNOSTICS.md) for details.
 
 ## Verification commands
 
@@ -68,4 +72,4 @@ PLAYWRIGHT_BROWSERS_PATH="$PWD/tmp/browsers" npx playwright install chromium
 PLAYWRIGHT_BROWSERS_PATH="$PWD/tmp/browsers" npm run test:e2e
 ```
 
-Playwright starts a disposable API at 8001 and a frontend at 5174, with the existing PostgreSQL and Piston services. Linux Chromium needs its normal system libraries. The verification WSL lacked NSS, NSPR and ALSA, so the Jammy packages were extracted into `tmp/browser-libs/root` without changing the operating system and the tests ran with `LD_LIBRARY_PATH="$PWD/tmp/browser-libs/root/usr/lib/x86_64-linux-gnu"`. Screenshots are generated under `frontend/tmp/e2e/`. The default test worker uses Chrome headless on loopback. See [integrated review](PHASE_3A_REVIEW.md) for coverage and limits.
+Playwright starts a disposable API at 8001 and a frontend at 5174, with the existing PostgreSQL and Piston services. Linux Chromium needs its normal system libraries. The verification WSL lacked NSS, NSPR and ALSA, so the Jammy packages were extracted into `tmp/browser-libs/root` without changing the operating system and the tests ran with `LD_LIBRARY_PATH="$PWD/tmp/browser-libs/root/usr/lib/x86_64-linux-gnu"`. Screenshots are generated under `frontend/tmp/e2e/`. The default test worker uses Chrome headless on loopback. See the [student review](PHASE_3A_REVIEW.md) and [management review](PHASE_3B_REVIEW.md) for coverage and limits.

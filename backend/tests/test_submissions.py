@@ -387,3 +387,17 @@ def test_real_http_piston_and_worker_process(people, database):
                 server.should_exit = True
                 thread.join(timeout=5)
                 assert not thread.is_alive()
+
+def test_staff_listing_filters_preserve_scope(api, people, prepared):
+    item = created(api, people, prepared)
+    params = {"classroom_id": prepared[0]["id"]}
+    assert [s["id"] for s in must(api.get(ROOT, headers=people["Teacher"]["headers"], params=params), 200)] == [item["id"]]
+    assert must(api.get(ROOT, headers=people["Other"]["headers"], params=params), 200) == []
+    assert must(api.get(ROOT, headers=people["Admin"]["headers"], params={"classroom_id": str(uuid4())}), 200) == []
+    path = "/api/v1/admin/users"
+    found = must(api.get(path, headers=people["Admin"]["headers"], params={"q": "TEACHER"}), 200)
+    assert any(row["id"] == people["Teacher"]["id"] for row in found)
+    assert all("teacher" in (row["full_name"] + row["email"]).lower() for row in found)
+    assert must(api.get(path, headers=people["Admin"]["headers"], params={"q": "%"}), 200) == []
+    must(api.get(path, headers=people["Admin"]["headers"], params={"q": "bad\x00search"}), 422)
+    must(api.get(path, headers=people["Teacher"]["headers"], params={"q": "Student"}), 403)

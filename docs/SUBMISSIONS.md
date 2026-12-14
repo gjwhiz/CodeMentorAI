@@ -5,7 +5,7 @@ Phase 2.5 accepts student code and queues deterministic grading. Requests use th
 | Route | Contract |
 | --- | --- |
 | `POST /` | Active student only. JSON contains UUID `classroom_id`, UUID `assignment_id`, `language` (`python` or `c`), and nonblank `source_code` (up to 20,000 characters, using existing text validation). Clients can supply optional UUID `expected_version_id` for admission against the version they display. Required `Idempotency-Key` header accepts 1–80 ASCII letters, digits, dots, underscores, or hyphens. Returns 202, a submission summary, and `Location` pointing to status. |
-| `GET /` | List accessible summaries, newest first. Optional `assignment_id`, `limit` 1–100 (default 50), and `offset` 0–10,000 (default 0). |
+| `GET /` | List accessible summaries, newest first. Optional `classroom_id` and `assignment_id` narrow the existing role and ownership scope before pagination. Inaccessible classroom IDs return an empty list. Optional `limit` 1–100 (default 50), and `offset` 0–10,000 (default 0). |
 | `GET /{submission_id}` | Read a single accessible submission summary. |
 | `GET /{submission_id}/results` | Read the same summary plus ordered `cases` with case position, input, expected output, and verdict. Array is empty until successful job completion. Staff additionally see case visibility. |
 

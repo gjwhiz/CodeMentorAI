@@ -14,7 +14,7 @@ All paths start with `/api/v1`. Protected requests use `Authorization: Bearer <a
 | `GET /auth/me` | Returns the caller's account projection. A temporary-password account can use this route. |
 | `POST /auth/change-password` | `current_password` and `new_password`. Returns 204, revokes all sessions and clears the cookie. Log in again with the new password. |
 | `POST /admin/users` | `full_name`, `email`, `role`, and `temporary_password`. Returns 201 with the new account. |
-| `GET /admin/users` | Lists accounts. Optional `limit` is 1–100, with a default of 50. Optional `offset` starts at zero. |
+| `GET /admin/users` | Lists accounts. Optional `q` matches a case-insensitive literal substring of the name or email (maximum 120 characters) before pagination. Optional `limit` is 1–100, with a default of 50. Optional `offset` starts at zero. |
 | `GET/PATCH /admin/users/{user_id}` | Reads or updates an account. PATCH accepts `full_name`, `email`, `role`, and `is_active`. |
 | `POST /admin/users/{user_id}/reset-password` | Takes `temporary_password`, revokes existing sessions and returns 204. |
 
