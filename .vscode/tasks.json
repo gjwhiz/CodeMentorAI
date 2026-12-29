@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CodeMentor AI: Start",
+      "type": "process",
+      "command": "${workspaceFolder}/scripts/start.sh",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "CodeMentor AI: Stop",
+      "type": "process",
+      "command": "${workspaceFolder}/scripts/stop.sh",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "CodeMentor AI: Restart",
+      "type": "process",
+      "command": "${workspaceFolder}/scripts/restart.sh",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "CodeMentor AI: Check Status",
+      "type": "process",
+      "command": "${workspaceFolder}/scripts/status.sh",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

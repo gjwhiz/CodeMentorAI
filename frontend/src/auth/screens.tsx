@@ -3,6 +3,7 @@ import { Link, Navigate } from 'react-router'
 import { ArrowRight, Terminal } from 'lucide-react'
 import { session } from '../app/runtime'
 import { Pending, Problem } from '../components/ui'
+import { MIN_NEW_PASSWORD_LENGTH, MAX_PASSWORD_LENGTH, NEW_PASSWORD_REQUIREMENT } from './passwordPolicy'
 
 export const useSession = () => useSyncExternalStore(session.subscribe, session.getSnapshot)
 
@@ -63,8 +64,9 @@ export function PasswordPage() {
     <Problem error={error} />
     <form className="stack" onSubmit={submit}>
       <label>Current password<input name="current" type="password" autoComplete="current-password" required /></label>
-      <label>New password<input name="new" type="password" autoComplete="new-password" minLength={15} maxLength={128} required /></label>
-      <label>Confirm new password<input name="confirm" type="password" autoComplete="new-password" minLength={15} maxLength={128} required /></label>
+      <p id="new-password-requirement" className="muted small">{NEW_PASSWORD_REQUIREMENT}</p>
+      <label>New password<input aria-describedby="new-password-requirement" name="new" type="password" autoComplete="new-password" minLength={MIN_NEW_PASSWORD_LENGTH} maxLength={MAX_PASSWORD_LENGTH} required /></label>
+      <label>Confirm new password<input name="confirm" type="password" autoComplete="new-password" minLength={MIN_NEW_PASSWORD_LENGTH} maxLength={MAX_PASSWORD_LENGTH} required /></label>
       <button className="button primary" disabled={busy}>{busy ? 'Updating…' : 'Update password'}</button>
     </form>
     {state.user.must_change_password

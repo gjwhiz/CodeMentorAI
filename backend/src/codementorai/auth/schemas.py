@@ -18,8 +18,12 @@ def normalise_email(value: str) -> str:
 
 Email = Annotated[str, StringConstraints(strip_whitespace=True, max_length=254), AfterValidator(single_line), AfterValidator(normalise_email)]
 FullName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120), AfterValidator(single_line)]
-Password = Annotated[SecretStr, Field(min_length=1, max_length=128), AfterValidator(secret_text)]
-NewPassword = Annotated[SecretStr, Field(min_length=15, max_length=128), AfterValidator(secret_text)]
+MIN_NEW_PASSWORD_LENGTH = 8
+MAX_PASSWORD_LENGTH = 128
+Password = Annotated[SecretStr, Field(min_length=1, max_length=MAX_PASSWORD_LENGTH), AfterValidator(secret_text)]
+NewPassword = Annotated[
+    SecretStr, Field(min_length=MIN_NEW_PASSWORD_LENGTH, max_length=MAX_PASSWORD_LENGTH), AfterValidator(secret_text)
+]
 
 
 class Input(BaseModel):

@@ -35,7 +35,25 @@ Phase 0, Phase 1.6, Phase 2.1 and Phase 2.2 are accepted. Phase 2.3 adds teacher
 | [ml/knowledge_base/](ml/knowledge_base/) | Progressive hints |
 | [ml/data/](ml/data/), [ml/validation/](ml/validation/), [ml/results/](ml/results/) | Datasets, held-out fixtures and recorded benchmark evidence |
 
-## Start the local backend
+## Run the local stack from VS Code WSL
+
+Open the repository in VS Code's WSL workspace. Run these commands from the repository root:
+
+```bash
+./scripts/start.sh
+./scripts/status.sh
+./scripts/restart.sh
+./scripts/stop.sh
+```
+
+Or choose **Tasks: Run Task** and select **CodeMentor AI: Start**, **Stop**, **Restart**, or **Check Status**. After startup, open [the workspace](http://127.0.0.1:5173/) or the [API docs](http://127.0.0.1:8000/docs).
+
+The scripts use the existing Python 3.12 environment at `backend/tmp/phase5-venv`, the workspace Node toolchain in `frontend/tmp/toolchain`, and the installed Vite dependencies. They start the existing PostgreSQL and Piston containers with their current volumes and loopback bindings. Prepare these prerequisites and the private backend configuration using the setup sections below and the [frontend guide](docs/FRONTEND.md). If an app process was launched manually, stop it from its original terminal before using these commands.
+
+Startup waits for PostgreSQL health, the Piston runtime API, backend readiness, the worker startup event, and the frontend and its API proxy. Check `tmp/local-stack/api.log`, `worker.log`, and `frontend.log` for the latest launches. Repeating Start reuses the running processes. Stop waits for the worker to finish its current bounded grading attempt before stopping the containers. Use `ML_ASSISTANCE_ENABLED=true ./scripts/restart.sh` for a supervised advisory ML session. A plain restart restores the default ML-disabled setting.
+
+## Set up the local backend
+
 
 Run from the repository root in Ubuntu WSL with Python 3.10.12, the Ubuntu venv package, Docker with Compose, and curl. Install into the separate backend environment.
 
@@ -103,7 +121,7 @@ PostgreSQL is published at `127.0.0.1:55432`. Change `POSTGRES_PORT` in `.env` i
 
 ## Provision the initial administrator
 
-Run this once from `backend/` in an interactive terminal. Substitute your own email and name. The CLI prompts for the temporary password and its confirmation without echoing either value.
+Run this once from `backend/` in an interactive terminal. Substitute your own email and name. The CLI prompts for an 8–128 character temporary password and its confirmation without echoing either value.
 
 ```bash
 .venv/bin/codementorai init-admin --email admin@example.com --full-name "Initial Administrator"

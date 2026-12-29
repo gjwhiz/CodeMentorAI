@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { get, session } from '../app/runtime'
 import { Pending, Problem } from '../components/ui'
 import { useSession } from '../auth/screens'
+import { MAX_PASSWORD_LENGTH, MIN_NEW_PASSWORD_LENGTH } from '../auth/passwordPolicy'
 
 export const prefix = '/manage'
 export function useAdmin() {
@@ -110,8 +111,8 @@ export function Field({
           required={required}
           min={type === 'number' ? min : undefined}
           max={type === 'number' ? max : undefined}
-          minLength={type === 'password' ? 15 : undefined}
-          maxLength={type === 'number' ? undefined : max}
+          minLength={type === 'password' ? MIN_NEW_PASSWORD_LENGTH : undefined}
+          maxLength={type === 'password' ? MAX_PASSWORD_LENGTH : type === 'number' ? undefined : max}
           autoComplete={type === 'password' ? 'new-password' : undefined}
         />
       )}

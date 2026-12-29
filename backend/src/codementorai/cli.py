@@ -13,7 +13,7 @@ from codementorai.api.errors import ApiError
 from codementorai.auth.access import lock_account_administration
 from codementorai.auth.accounts import create_user
 from codementorai.auth.models import Role, User
-from codementorai.auth.schemas import CreateUser
+from codementorai.auth.schemas import CreateUser, MAX_PASSWORD_LENGTH, MIN_NEW_PASSWORD_LENGTH
 from codementorai.auth.security import hash_password
 from codementorai.config import Settings
 from codementorai.db import maintenance
@@ -115,7 +115,9 @@ def main(argv: list[str] | None = None) -> int:
                 raise ValueError("Initial administrator provisioning requires an interactive terminal.")
             with warnings.catch_warnings():
                 warnings.simplefilter("error", GetPassWarning)
-                password = getpass("Temporary password: ")
+                password = getpass(
+                    f"Temporary password ({MIN_NEW_PASSWORD_LENGTH} to {MAX_PASSWORD_LENGTH} characters): "
+                )
                 confirmation = getpass("Confirm temporary password: ")
             if password != confirmation:
                 raise ValueError("Passwords do not match.")

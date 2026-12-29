@@ -281,15 +281,17 @@ def test_csrf_and_cookie_attributes(api, database):
 
 def test_interactive_initial_admin_cli_and_role_privileges(database, monkeypatch, capsys):
     settings, engine = database
-    values = iter([TEMPORARY, TEMPORARY, TEMPORARY, TEMPORARY])
+    short, minimum = "Seven-7", "NewPass8"
+    values = iter([short, short, minimum, minimum, minimum, minimum])
     monkeypatch.setattr(cli, "Settings", lambda: settings)
     monkeypatch.setattr(cli.sys, "stdin", SimpleNamespace(isatty=lambda: True))
     monkeypatch.setattr(cli, "getpass", lambda prompt: next(values))
     args = ["init-admin", "--email", ADMIN, "--full-name", "Initial Administrator"]
+    assert cli.main(args) == 1
     assert cli.main(args) == 0
     assert cli.main(args) == 1
     output = capsys.readouterr()
-    assert TEMPORARY not in output.out + output.err
+    assert all(value not in output.out + output.err for value in (short, minimum))
     with engine.connect() as connection:
         assert connection.execute(text(
             "SELECT has_schema_privilege(:role, 'public', 'CREATE'), "
@@ -310,3 +312,48 @@ def test_alembic_upgrade_and_downgrade(database, alembic_config):
     with engine.connect() as connection:
         assert connection.scalar(text("SELECT version_num FROM alembic_version")) == "0007"
     cli.configure_local_runtime(settings)
+
+
+def test_new_password_length_boundaries_in_account_lifecycle(api, admin):
+    short = "Seven-7"
+    temporary = "NewPass8"
+    permanent = "FreshPwd"
+    replacement = "ResetPwd"
+    max_length = "p" * 128
+    too_long = max_length + "p"
+    headers = bearer(admin)
+
+    def rejected(response, supplied):
+        assert response.status_code == 422
+        assert response.json() == {"error": {
+            "code": "invalid_password_length",
+            "message": "Use 8 to 128 characters for a new password.",
+        }}
+        assert supplied not in response.text
+
+    create = {"email": STUDENT, "full_name": "Password Boundary", "role": "student"}
+    for password in (short, too_long):
+        rejected(api.post("/api/v1/admin/users", headers=headers,
+                          json=create | {"temporary_password": password}), password)
+    account = api.post("/api/v1/admin/users", headers=headers,
+                       json=create | {"temporary_password": temporary})
+    assert account.status_code == 201
+    student = access(login(api, STUDENT, temporary))
+    assert me(api, student).json()["must_change_password"]
+
+    for password in (short, too_long):
+        rejected(change_password(api, student, old=temporary, new=password), password)
+    assert change_password(api, student, old=temporary, new=permanent).status_code == 204
+    assert me(api, student).status_code == 401
+    student = access(login(api, STUDENT, permanent))
+    assert not me(api, student).json()["must_change_password"]
+
+    reset_url = f"/api/v1/admin/users/{account.json()['id']}/reset-password"
+    for password in (short, too_long):
+        rejected(api.post(reset_url, headers=headers, json={"temporary_password": password}), password)
+    assert api.post(reset_url, headers=headers, json={"temporary_password": replacement}).status_code == 204
+    assert me(api, student).status_code == 401
+    student = access(login(api, STUDENT, replacement))
+    assert me(api, student).json()["must_change_password"]
+    assert change_password(api, student, old=replacement, new=max_length).status_code == 204
+    assert not me(api, access(login(api, STUDENT, max_length))).json()["must_change_password"]

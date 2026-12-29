@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from starlette.exceptions import HTTPException
 
+from codementorai.auth.schemas import MAX_PASSWORD_LENGTH, MIN_NEW_PASSWORD_LENGTH
 from codementorai.logging_config import request_log_fields
 
 logger = logging.getLogger(__name__)
@@ -66,6 +67,13 @@ def register_error_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(request: Request, exc: RequestValidationError):
+        for issue in exc.errors():
+            if (issue["loc"] in (("body", "new_password"), ("body", "temporary_password"))
+                    and issue["type"] in {"too_short", "too_long"}):
+                return error_response(
+                    422, "invalid_password_length",
+                    f"Use {MIN_NEW_PASSWORD_LENGTH} to {MAX_PASSWORD_LENGTH} characters for a new password.",
+                )
         return error_response(422, "invalid_request", "Request validation failed.")
 
     @app.exception_handler(HTTPException)

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import { randomBytes } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { login, join, editAndSubmit } from './helpers'
@@ -6,12 +6,18 @@ import { login, join, editAndSubmit } from './helpers'
 const secret = () => randomBytes(24).toString('hex')
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const click = (page: Page, name: string) => button(page, name).click()
+async function fillBoundaryPassword(input: Locator, password: string) {
+  await input.pressSequentially(password.slice(0, 7))
+  await expect.poll(() => input.evaluate((element: HTMLInputElement) => element.validity.tooShort)).toBe(true)
+  await input.pressSequentially(password.slice(7))
+  await expect.poll(() => input.evaluate((element: HTMLInputElement) => element.validity.valid)).toBe(true)
+}
 async function activate(page: Page, email: string, temporary: string) {
-  const permanent = secret()
+  const permanent = secret().slice(0, 8)
   await login(page, email, temporary)
   await page.getByLabel('Current password').fill(temporary)
-  await page.getByLabel('New password', { exact: true }).fill(permanent)
-  await page.getByLabel('Confirm new password').fill(permanent)
+  await fillBoundaryPassword(page.getByLabel('New password', { exact: true }), permanent)
+  await fillBoundaryPassword(page.getByLabel('Confirm new password'), permanent)
   await click(page, 'Update password')
   await expect(page.getByText('Password updated.', { exact: false })).toBeVisible()
   await login(page, email, permanent)
@@ -21,11 +27,11 @@ async function newUser(page: Page, role: string, name: string) {
   await page.goto('/manage/accounts')
   await click(page, 'New account')
   const email = role + '-' + secret().slice(0, 8) + '@example.com',
-    pw = secret()
+    pw = secret().slice(0, 8)
   await page.getByLabel('Full name').fill(name)
   await page.getByLabel('Email address').fill(email)
   await page.getByLabel('Role', { exact: true }).selectOption(role)
-  await page.getByLabel('Temporary password', { exact: true }).fill(pw)
+  await fillBoundaryPassword(page.getByLabel('Temporary password', { exact: true }), pw)
   await click(page, 'Create account')
   await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
   return { email, pw, id: await page.locator('code').innerText() }
@@ -111,8 +117,8 @@ test('administrator provisions staff and learners; teacher publishes Python and 
   await page.getByLabel('Full name').fill('Ada Scholar')
   await click(page, 'Save account')
   await expect(page.getByRole('heading', { name: 'Ada Scholar' })).toBeVisible()
-  student.pw = secret()
-  await page.getByLabel('New temporary password').fill(student.pw)
+  student.pw = secret().slice(0, 8)
+  await fillBoundaryPassword(page.getByLabel('New temporary password'), student.pw)
   await click(page, 'Reset password')
   await expect(page.getByText(/Password reset. Deliver/)).toBeVisible()
   await click(page, 'Deactivate account')

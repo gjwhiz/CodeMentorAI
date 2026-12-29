@@ -1,3 +1,5 @@
+import { NEW_PASSWORD_REQUIREMENT } from '../auth/passwordPolicy'
+
 const messages: Record<string, string> = {
   analytics_query_timeout: 'The analytics query timed out. Narrow the filters and retry.',
   analytics_date_range: 'Use a valid UTC date range of up to 366 days.',
@@ -19,6 +21,7 @@ const messages: Record<string, string> = {
   already_enrolled: 'This student already has an active enrolment.',
   password_reuse: 'Choose a different password.',
   authentication_failed: 'Sign-in failed or your session expired. Check your credentials and try again.',
+  invalid_password_length: NEW_PASSWORD_REQUIREMENT,
   password_change_required: 'Change your temporary password to continue.',
   join_code_unavailable: 'This join code is invalid, expired, or no longer available.',
   submission_deadline: 'The deadline for this assignment has passed.',

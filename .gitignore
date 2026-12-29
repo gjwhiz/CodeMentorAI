@@ -51,7 +51,8 @@ secrets/
 postgres-data/
 
 # Editor files, temporary files and generated logs
-.vscode/
+**/.vscode/*
+!/.vscode/tasks.json
 .idea/
 .DS_Store
 Thumbs.db

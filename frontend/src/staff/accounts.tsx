@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import type { User } from '../api/contracts'
+import { NEW_PASSWORD_REQUIREMENT } from '../auth/passwordPolicy'
 import { Badge, Empty, PageHeading, Pager } from '../components/ui'
 import { Button, Field, Load, Search, listPath, prefix, useAction, useRead, values, write } from './shared'
 function AccountForm({ user }: { user?: User }) {
@@ -32,7 +33,10 @@ function AccountForm({ user }: { user?: User }) {
       <Field name="email" label="Email address" type="email" value={user?.email} max={254} required />
       <Field name="role" label="Role" options={['student', 'teacher', 'admin']} value={user?.role} />
       {!user && (
-        <Field name="temporary_password" label="Temporary password" type="password" max={128} required />
+        <>
+          <Field name="temporary_password" label="Temporary password" type="password" required />
+          <p className="muted small">{NEW_PASSWORD_REQUIREMENT}</p>
+        </>
       )}
       {action.feedback}
       <Button submit disabled={action.busy}>
@@ -132,9 +136,9 @@ function AccountDetail({ u }: { u: User }) {
             name="temporary_password"
             type="password"
             label="New temporary password"
-            max={128}
             required
           />
+          <p className="muted small">{NEW_PASSWORD_REQUIREMENT}</p>
           <Button submit disabled={action.busy}>
             Reset password
           </Button>
